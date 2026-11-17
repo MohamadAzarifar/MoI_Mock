@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "settings",
+    "id": "app",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "seedVersion": 1,
+    "userId": "",
+    "onboarded": false,
+    "clockOffset": 0,
+    "theme": "system",
+    "textScale": 1.0,
+    "highContrast": false,
+    "reduceMotion": false,
+    "latency": 0,
+    "forcedError": "",
+    "paymentFails": false,
+    "scenario": "J-03",
+    "scenarioStep": 0,
+    "sequence": 300,
+    "searchHistory": []
+  },
+  {
+    "kind": "profile",
+    "id": "USR-DEMO-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "محمد رضایی",
+    "firstName": "محمد",
+    "residenceRegionId": "TEH-CITY-D06",
+    "regionId": "TEH-CITY-D06",
+    "interests": [
+      "خدمات محلی"
+    ],
+    "notifications": true
+  },
+  {
+    "kind": "profile",
+    "id": "USR-DEMO-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "سارا احمدی",
+    "firstName": "سارا",
+    "residenceRegionId": "TEH-CITY-D02",
+    "regionId": "TEH-CITY-D02",
+    "interests": [
+      "خدمات محلی"
+    ],
+    "notifications": true
+  }
+]

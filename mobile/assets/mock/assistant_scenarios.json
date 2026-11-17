@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "scenario",
+    "id": "AJ-01",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "کشف خدمت"
+  },
+  {
+    "kind": "scenario",
+    "id": "AJ-02",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "تکمیل کمک‌شده فرم"
+  },
+  {
+    "kind": "scenario",
+    "id": "AJ-03",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "پیگیری پرونده"
+  },
+  {
+    "kind": "scenario",
+    "id": "AJ-04",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "گزارش مشکل محلی"
+  }
+]

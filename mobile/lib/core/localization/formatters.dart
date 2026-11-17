@@ -1,0 +1,49 @@
+import 'catalog.dart';
+import 'package:shamsi_date/shamsi_date.dart';
+import '../../domain/rules/rules.dart';
+
+String fa(Object? value) {
+  var result = '$value';
+  for (var i = 0; i < 10; i++) {
+    result = result.replaceAll('$i', L.message018[i]);
+  }
+  return result;
+}
+
+String displayDate(String iso, {bool time = false}) {
+  if (iso.isEmpty) return '—';
+  final date = DateTime.parse(
+    iso,
+  ).toUtc().add(const Duration(hours: 3, minutes: 30));
+  final j = Jalali.fromDateTime(date);
+  final d =
+      '${j.year}/${j.month.toString().padLeft(2, '0')}/${j.day.toString().padLeft(2, '0')}';
+  return fa(
+    time
+        ? '$d · ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}'
+        : d,
+  );
+}
+
+String statusLabel(String status) =>
+    const {
+      'draft': L.message019,
+      'submitted': L.message020,
+      'routed': L.message021,
+      'underReview': L.message022,
+      'actionRequired': L.message023,
+      'resolved': L.message024,
+      'closed': L.message025,
+      'cancelled': L.message026,
+      'confirmed': L.message027,
+      'rescheduled': L.message028,
+      'completed': L.message029,
+      'success': L.message030,
+      'failed': L.message031,
+      'pending': L.message032,
+      'active': L.message033,
+      'full': L.message034,
+    }[status] ??
+    status;
+String errorMessage(Object error) =>
+    error is DemoFailure ? error.message : L.message035;

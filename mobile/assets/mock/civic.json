@@ -1,0 +1,143 @@
+[
+  {
+    "kind": "poll",
+    "id": "POLL-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اولویت بهبود محله شما چیست؟",
+    "regionId": "TEH-CITY-D06",
+    "options": [
+      "فضای سبز",
+      "پیاده‌راه",
+      "خدمات محله"
+    ],
+    "counts": [
+      12,
+      8,
+      5
+    ],
+    "startsAt": "2026-11-14T05:30:00Z",
+    "endsAt": "2026-11-22T05:30:00Z",
+    "publisher": "دبیرخانه مشارکت (نمونه)",
+    "description": "هدف نمونه: شناخت ترجیح محلی. نتایج تنها برای نمایش محاسبه می‌شوند.",
+    "allowChange": false,
+    "isOfficial": false
+  },
+  {
+    "kind": "poll",
+    "id": "POLL-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "کدام فعالیت فرهنگی جذاب‌تر است؟",
+    "regionId": "",
+    "options": [
+      "فضای سبز",
+      "پیاده‌راه",
+      "خدمات محله"
+    ],
+    "counts": [
+      12,
+      8,
+      5
+    ],
+    "startsAt": "2026-11-14T05:30:00Z",
+    "endsAt": "2026-11-16T05:30:00Z",
+    "publisher": "دبیرخانه مشارکت (نمونه)",
+    "description": "هدف نمونه: شناخت ترجیح محلی. نتایج تنها برای نمایش محاسبه می‌شوند.",
+    "allowChange": false,
+    "isOfficial": false
+  },
+  {
+    "kind": "poll",
+    "id": "POLL-003",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "بهترین زمان نشست محله چیست؟",
+    "regionId": "",
+    "options": [
+      "صبح",
+      "عصر",
+      "آخر هفته"
+    ],
+    "counts": [
+      12,
+      8,
+      5
+    ],
+    "startsAt": "2026-11-14T05:30:00Z",
+    "endsAt": "2026-11-24T05:30:00Z",
+    "publisher": "دبیرخانه مشارکت (نمونه)",
+    "description": "هدف نمونه: شناخت ترجیح محلی. نتایج تنها برای نمایش محاسبه می‌شوند.",
+    "allowChange": false,
+    "isOfficial": false
+  },
+  {
+    "kind": "vote",
+    "id": "VOTE-SEED",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "ownerId": "USR-DEMO-001",
+    "pollId": "POLL-003",
+    "option": 1
+  },
+  {
+    "kind": "suggestion",
+    "id": "SUG-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "ownerId": "USR-DEMO-001",
+    "caseId": "CASE-DEMO-000083",
+    "title": "پیشنهاد مسیر پیاده‌روی",
+    "description": "پیشنهاد نمونه برای بهبود دسترسی شهروندان",
+    "regionId": "TEH-CITY-D06"
+  },
+  {
+    "kind": "suggestion",
+    "id": "SUG-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "ownerId": "USR-DEMO-002",
+    "caseId": "CASE-DEMO-000084",
+    "title": "پیشنهاد کتابخانه محله",
+    "description": "پیشنهاد نمونه برای بهبود دسترسی شهروندان",
+    "regionId": "TEH-CITY-D02"
+  },
+  {
+    "kind": "campaign",
+    "id": "VOL-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "همراهان سبز محله",
+    "regionId": "TEH-CITY-D06",
+    "capacity": 10,
+    "registered": 2,
+    "status": "active",
+    "startsAt": "2026-11-21T05:30:00Z",
+    "publisher": "خانه محله (نمونه)",
+    "conditions": "ثبت علاقه‌مندی بدون تعهد واقعی؛ اطلاعات تماس واقعی لازم نیست.",
+    "description": "برنامه کاملاً ساختگی؛ هیچ فردی به فعالیت واقعی متصل نمی‌شود."
+  },
+  {
+    "kind": "campaign",
+    "id": "VOL-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "کتاب‌یاران محله",
+    "regionId": "TEH-CITY-D06",
+    "capacity": 10,
+    "registered": 10,
+    "status": "full",
+    "startsAt": "2026-11-21T05:30:00Z",
+    "publisher": "خانه محله (نمونه)",
+    "conditions": "ثبت علاقه‌مندی بدون تعهد واقعی؛ اطلاعات تماس واقعی لازم نیست.",
+    "description": "برنامه کاملاً ساختگی؛ هیچ فردی به فعالیت واقعی متصل نمی‌شود."
+  }
+]

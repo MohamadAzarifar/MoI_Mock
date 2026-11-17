@@ -1,0 +1,4220 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_fa.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('fa')];
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نسخه نمایشی — اطلاعات، پرونده‌ها، هشدارها و تراکنش‌ها ساختگی هستند و هیچ اقدامی در سامانه‌های واقعی ثبت نمی‌شود.'**
+  String get message001;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'از دستیار بپرس'**
+  String get message002;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دولت من'**
+  String get message003;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازگشت'**
+  String get message004;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خانه'**
+  String get message005;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل اطلاعات لازم است'**
+  String get message006;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعاتی برای نمایش وجود ندارد.'**
+  String get message007;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده خدمات'**
+  String get message008;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوی عنوان یا شناسه'**
+  String get message009;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاک‌کردن جست‌وجو'**
+  String get message010;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات بارگذاری نشد'**
+  String get message011;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش دوباره'**
+  String get message012;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رفع خطای تمرینی'**
+  String get message013;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کنترل دمو'**
+  String get message014;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'لغو'**
+  String get message015;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید'**
+  String get message016;
+
+  /// UI and local simulator: lib/core/design_system/components.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شناسه کپی شد.'**
+  String get message017;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'۰۱۲۳۴۵۶۷۸۹'**
+  String get message018;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس'**
+  String get message019;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت‌شده'**
+  String get message020;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارجاع‌شده'**
+  String get message021;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال بررسی'**
+  String get message022;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نیازمند اقدام'**
+  String get message023;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رسیدگی پایان‌یافته'**
+  String get message024;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مختومه'**
+  String get message025;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'لغوشده'**
+  String get message026;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تأییدشده'**
+  String get message027;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان تغییر کرده'**
+  String get message028;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل‌شده'**
+  String get message029;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'موفق'**
+  String get message030;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ناموفق'**
+  String get message031;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در انتظار'**
+  String get message032;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فعال'**
+  String get message033;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظرفیت تکمیل'**
+  String get message034;
+
+  /// UI and local simulator: lib/core/localization/formatters.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره یا خواندن اطلاعات انجام نشد. دوباره تلاش کنید.'**
+  String get message035;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این مسیر در نسخه نمایشی پیدا نشد'**
+  String get message036;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازگشت به خانه'**
+  String get message037;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات'**
+  String get message038;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کارتابل'**
+  String get message039;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه من'**
+  String get message040;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار'**
+  String get message041;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پروفایل و تنظیمات'**
+  String get message042;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان‌ها'**
+  String get message043;
+
+  /// UI and local simulator: lib/app/router.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنما'**
+  String get message044;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زباله'**
+  String get message045;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پسماند'**
+  String get message046;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'روشنایی'**
+  String get message047;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'معبر'**
+  String get message048;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش مشکل'**
+  String get message049;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فضای سبز'**
+  String get message050;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت'**
+  String get message051;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری'**
+  String get message052;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رهگیری'**
+  String get message053;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فرم'**
+  String get message054;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل کن'**
+  String get message055;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست ثبت کن'**
+  String get message056;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع کن'**
+  String get message057;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت'**
+  String get message058;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مراجعه'**
+  String get message059;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نزدیک'**
+  String get message060;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آدرس'**
+  String get message061;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکز'**
+  String get message062;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدار'**
+  String get message063;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بحران'**
+  String get message064;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعیه'**
+  String get message065;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت'**
+  String get message066;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مدارک'**
+  String get message067;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مجوز'**
+  String get message068;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات'**
+  String get message069;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کجا'**
+  String get message070;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اجازه می‌دهید فقط منطقه انتخابی از پروفایل نمونه پیشنهاد شود؟ نام یا اطلاعات شخصی به فرم اضافه نمی‌شود.'**
+  String get message071;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اجازه می‌دهم'**
+  String get message072;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات را خودم وارد می‌کنم'**
+  String get message073;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات کافی در داده‌های نمایشی وجود ندارد یا پرونده متعلق به نشست شما نیست.'**
+  String get message074;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین وضعیت پرونده شما از مخزن مشترک خوانده شد. با بازکردن جزئیات، تاریخچه و اقدام بعدی را ببینید.'**
+  String get message075;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برای پیگیری پرونده وارد نسخه نمایشی شوید.'**
+  String get message076;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این گفت‌وگو متعلق به نشست شما نیست.'**
+  String get message077;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید انجام نشد و هیچ پرونده‌ای ساخته نشد. پیش‌نویس برای اصلاح در کارتابل محفوظ است.'**
+  String get message078;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اجازه استفاده از منطقه نمونه را مشخص کنید.'**
+  String get message079;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود دستی'**
+  String get message080;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان درخواست را بنویسید.'**
+  String get message081;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه را بدون استفاده از پروفایل انتخاب کنید.'**
+  String get message082;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست اطلاعات خدمات محلی'**
+  String get message083;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه نمونه معتبر نیست.'**
+  String get message084;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش مشکل {p0}'**
+  String message085(String p0);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرجع پیشنهادی: {p0}\n{p1}\nپیش‌نویس را بررسی یا اصلاح کنید؛ ثبت فقط در صفحه بازبینی و پس از تأیید شما انجام می‌شود.'**
+  String message086(String p0, String p1);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رد تأیید؛ فعلاً ثبت نشود'**
+  String get message087;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این خدمات در منطقه نمونه انتخاب‌شده در دسترس‌اند.'**
+  String get message088;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان را با حداقل ۳ نویسه بنویسید.'**
+  String get message089;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرح درخواست را بنویسید؛ حداقل ۱۰ نویسه معنادار و حداکثر ۱۰۰۰ نویسه.'**
+  String get message090;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس با همان قواعد فرم خدمت ساخته شد. آن را بازبینی و در صورت نیاز ویرایش کنید.'**
+  String get message091;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فعلاً ثبت نشود'**
+  String get message092;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نشانی نمونه را کامل‌تر بنویسید.'**
+  String get message093;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه این گزارش را انتخاب و تأیید کنید. این مکان، انتخاب دستی شماست.'**
+  String get message094;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'یکی از مناطق نمونه را انتخاب کنید.'**
+  String get message095;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش نمونه درباره {p0} محله ثبت می‌کنم.'**
+  String message096(String p0);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مکان مشکل را به‌صورت دستی بنویسید یا نشانی نمونه را انتخاب کنید. هیچ موقعیت واقعی دریافت نمی‌شود.'**
+  String get message097;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نشانی نمونه فاطمی'**
+  String get message098;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تهران، منطقه ۶، خیابان فاطمی، نزدیک تقاطع کارگر'**
+  String get message099;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز پرونده‌ای برای این شهروند ثبت نشده است.'**
+  String get message100;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کدام پرونده را می‌خواهید پیگیری کنید؟ شناسه را بنویسید یا انتخاب کنید.'**
+  String get message101;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برای کدام خدمت پیش‌نویس بسازیم؟'**
+  String get message102;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پیشنهاد از کاتالوگ محلی دمو آمده است؛ شرایط، مدارک و مرجع نمونه در جزئیات خدمت درج شده‌اند.'**
+  String get message103;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'موضوع و منطقه موردنظر را مشخص کنید.'**
+  String get message104;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش پسماند'**
+  String get message105;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش مشکل پسماند'**
+  String get message106;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکز و زمان ساختگی را در فرم نوبت انتخاب کنید. رزرو پس از بازبینی و تأیید شما انجام می‌شود.'**
+  String get message107;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رزرو نوبت نمایشی'**
+  String get message108;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این مراکز به منطقه انتخابی شما مربوط‌اند. نقشه شماتیک فاقد اعتبار مکانی است.'**
+  String get message109;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدارهای این بخش تمرینی‌اند. منبع: راهنمای نمونه بحران؛ ناشر: گروه محتوای دمو؛ تاریخ نمونه: {p0}. برای تصمیم واقعی به مرجع رسمی مراجعه کنید.'**
+  String message110(String p0);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدارهای تمرینی'**
+  String get message111;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع راهنمای نمونه'**
+  String get message112;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات کافی در داده‌های نمایشی وجود ندارد. من فقط خدمات نمونه، فرم، پرونده‌های خودتان، نوبت و اطلاعات محلی را پوشش می‌دهم و تصمیم حقوقی، انتخاباتی یا امدادی نمی‌گیرم.'**
+  String get message113;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کشف خدمت'**
+  String get message114;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری پرونده'**
+  String get message115;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جمع‌آوری پسماند'**
+  String get message116;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'روشنایی معابر'**
+  String get message117;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خرابی معبر'**
+  String get message118;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'محلی'**
+  String get message119;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب منطقه: {p0}'**
+  String message120(String p0);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب خدمت: {p0}'**
+  String message121(String p0);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری پرونده {p0}'**
+  String message122(String p0);
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اجازه استفاده از منطقه نمونه را می‌دهم.'**
+  String get message123;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات را خودم وارد می‌کنم.'**
+  String get message124;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید نمی‌کنم؛ فعلاً ثبت نشود.'**
+  String get message125;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین وضعیت را بخوان.'**
+  String get message126;
+
+  /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب گزینه'**
+  String get message127;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فرم را تکمیل کن'**
+  String get message128;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت پرونده من چیست؟'**
+  String get message129;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازبینی پیش‌نویس'**
+  String get message130;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار هوشمند دولت من'**
+  String get message131;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخچه گفت‌وگوها'**
+  String get message132;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گفت‌وگوهای این شهروند'**
+  String get message133;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع گفت‌وگوی جدید'**
+  String get message134;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نسخه نمایشی — پاسخ‌های شبیه‌سازی‌شده و بدون ارسال متن به بیرون برنامه'**
+  String get message135;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازگشت به صفحه مبدأ'**
+  String get message136;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'چه کمکی می‌خواهید؟'**
+  String get message137;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل فرم'**
+  String get message138;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش مشکل محلی'**
+  String get message139;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شما'**
+  String get message140;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار نمایشی'**
+  String get message141;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} · ذخیره محلی'**
+  String message142(String p0);
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال آماده‌سازی پاسخ'**
+  String get message143;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کنترل خطای نمایشی'**
+  String get message144;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب عبارت صوتی نمونه'**
+  String get message145;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون ضبط صدا؛ یک عبارت نمونه انتخاب کنید.'**
+  String get message146;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در خیابان ما چند روز است زباله‌ها جمع‌آوری نشده؛ باید به کجا اطلاع بدهم؟'**
+  String get message147;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست من در چه وضعیتی است؟'**
+  String get message148;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نزدیک‌ترین مرکز کجاست؟'**
+  String get message149;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوشتن پیام…'**
+  String get message150;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاک‌کردن پیام'**
+  String get message151;
+
+  /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال پیام'**
+  String get message152;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات من'**
+  String get message153;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کشف، ثبت و پیگیری'**
+  String get message154;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زندگی در منطقه من'**
+  String get message155;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'محله، مراکز و پروژه‌ها'**
+  String get message156;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشارکت شهروندی'**
+  String get message157;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'با هم برای محله بهتر'**
+  String get message158;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'امنیت و بحران'**
+  String get message159;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آگاهی و آمادگی تمرینی'**
+  String get message160;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'امور عمومی کشور'**
+  String get message161;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای عمومی و نمونه'**
+  String get message162;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار هوشمند'**
+  String get message163;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همراه شما در مسیر خدمات'**
+  String get message164;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سلام، {p0}'**
+  String message165(String p0);
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} · یک روز خوب برای محله‌مان'**
+  String message166(String p0);
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه انتخابی شما'**
+  String get message167;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'چه کاری می‌توانم\nبرایتان انجام بدهم؟'**
+  String get message168;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'با دستیار، مسیر خدمات را ساده‌تر پیدا کنید.'**
+  String get message169;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گفت‌وگو با دستیار'**
+  String get message170;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوی خدمات و اطلاعات'**
+  String get message171;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اقدامات سریع'**
+  String get message172;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت مشکل محلی'**
+  String get message173;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری درخواست'**
+  String get message174;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رزرو نوبت'**
+  String get message175;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نزدیک‌ترین مرکز'**
+  String get message176;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات و بخش‌ها'**
+  String get message177;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست‌های اخیر من'**
+  String get message178;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده همه'**
+  String get message179;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز درخواستی ثبت نکرده‌اید'**
+  String get message180;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در منطقه شما'**
+  String get message181;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0}٪ · شاخص تمرینی'**
+  String message182(String p0);
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدارها و اطلاعیه‌ها'**
+  String get message183;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدار تمرینی · {p0}'**
+  String message184(String p0);
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان اعتبار'**
+  String get message185;
+
+  /// UI and local simulator: lib/features/home/presentation/home_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاع‌رسانی تمرینی؛ غیررسمی'**
+  String get message186;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت‌های آزمایشی من'**
+  String get message187;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز پرداخت آزمایشی ندارید.'**
+  String get message188;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت تمرینی دارای هزینه'**
+  String get message189;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} ریال آزمایشی'**
+  String message190(String p0);
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت پیدا نشد'**
+  String get message191;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس مجاز در دسترس نیست.'**
+  String get message192;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت نمایشی'**
+  String get message193;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت تمرینی — هیچ پولی جابه‌جا نمی‌شود؛ هیچ اطلاعات کارت بانکی لازم نیست.'**
+  String get message194;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان هزینه نمونه'**
+  String get message195;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مبلغ فرضی'**
+  String get message196;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شبیه‌سازی نتیجه ناموفق'**
+  String get message197;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی موفق بود.'**
+  String get message198;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره رسید ساختگی'**
+  String get message199;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ'**
+  String get message200;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کپی شماره رسید'**
+  String get message201;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی ناموفق بود. می‌توانید دوباره تلاش کنید.'**
+  String get message202;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال شبیه‌سازی…'**
+  String get message203;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی'**
+  String get message204;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش ناموفق'**
+  String get message205;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده پرونده'**
+  String get message206;
+
+  /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازگشت به بازبینی درخواست'**
+  String get message207;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'قدم‌های کوچک، محله‌ای بهتر'**
+  String get message208;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فرصت‌های مشارکت'**
+  String get message209;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فعالیت‌های من'**
+  String get message210;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مسئله را بگویید و مسیر رسیدگی را ببینید.'**
+  String get message211;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پیشنهاد منطقه‌ای'**
+  String get message212;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'یک ایده برای بهتر شدن محله'**
+  String get message213;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نظرسنجی‌های غیررسمی ({p0})'**
+  String message214(String p0);
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه'**
+  String get message215;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان‌یافته'**
+  String get message216;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان‌یافته — دمو'**
+  String get message217;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فعال — دمو'**
+  String get message218;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فعالیت‌های داوطلبانه ({p0})'**
+  String message219(String p0);
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} ظرفیت ساختگی آزاد'**
+  String message220(String p0);
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} گزارش · {p1} پیشنهاد · {p2} پاسخ'**
+  String message221(String p0, String p1, String p2);
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش‌ها و پیشنهادهای من'**
+  String get message222;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فعالیت ثبت‌شده‌ای ندارید.'**
+  String get message223;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت مشکل'**
+  String get message224;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ‌های من'**
+  String get message225;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ شما ثبت شده است.'**
+  String get message226;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'علاقه‌مندی‌های من'**
+  String get message227;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نظرسنجی پیدا نشد'**
+  String get message228;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نظرسنجی غیررسمی — دمو؛ این پاسخ هیچ ارتباطی با رأی‌گیری رسمی یا انتخابات ندارد.'**
+  String get message229;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برگزارکننده نمونه'**
+  String get message230;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازه نمونه'**
+  String get message231;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} تا {p1}'**
+  String message232(String p0, String p1);
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ شما ثبت شده است'**
+  String get message233;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پاسخ نمونه'**
+  String get message234;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ فقط یک‌بار ذخیره می‌شود.'**
+  String get message235;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پاسخ'**
+  String get message236;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نظرسنجی پایان یافته است.'**
+  String get message237;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پاسخ دوباره مجاز نیست.'**
+  String get message238;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نتیجه محلی ساختگی'**
+  String get message239;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} پاسخ · {p1}٪'**
+  String message240(String p0, String p1);
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برنامه پیدا نشد'**
+  String get message241;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برگزارکننده'**
+  String get message242;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرایط نمونه'**
+  String get message243;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان نمونه'**
+  String get message244;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظرفیت آزاد ساختگی'**
+  String get message245;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'علاقه‌مندی ثبت شد'**
+  String get message246;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هیچ ثبت‌نام واقعی انجام نشده است.'**
+  String get message247;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت علاقه‌مندی'**
+  String get message248;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'لغو علاقه‌مندی'**
+  String get message249;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این اقدام فقط داده محلی و ظرفیت ساختگی را تغییر می‌دهد.'**
+  String get message250;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت علاقه‌مندی نمایشی'**
+  String get message251;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش پیدا نشد'**
+  String get message252;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش متعلق به این شهروند پیدا نشد.'**
+  String get message253;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شناسه پیگیری'**
+  String get message254;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرح'**
+  String get message255;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مکان نمونه'**
+  String get message256;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرجع پیشنهادی'**
+  String get message257;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری در کارتابل'**
+  String get message258;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده گزارش‌های مشابه'**
+  String get message259;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فقط گزارش‌های نمونه متعلق به خودتان نمایش داده می‌شوند؛ هیچ ادغام خودکاری انجام نمی‌شود.'**
+  String get message260;
+
+  /// UI and local simulator: lib/features/civic/presentation/civic_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده گزارش مشابه با اجازه من'**
+  String get message261;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کارتابل من'**
+  String get message262;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه مسیرهای پیگیری، در یک جا'**
+  String get message263;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت‌های من'**
+  String get message264;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت‌های من'**
+  String get message265;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال رسیدگی'**
+  String get message266;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس‌ها'**
+  String get message267;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه قلمروها'**
+  String get message268;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش محلی'**
+  String get message269;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیشنهادها'**
+  String get message270;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حادثه تمرینی'**
+  String get message271;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کمک دستیار'**
+  String get message272;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جدیدترین تغییرات در ابتدا'**
+  String get message273;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویسی برای ادامه ندارید.'**
+  String get message274;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس بدون عنوان'**
+  String get message275;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده‌ای با این فیلتر پیدا نشد.'**
+  String get message276;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده در دسترس نیست'**
+  String get message277;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده پیدا نشد یا متعلق به این شهروند نیست.'**
+  String get message278;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرجع نمونه'**
+  String get message279;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه'**
+  String get message280;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نشانی نمونه'**
+  String get message281;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین به‌روزرسانی'**
+  String get message282;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل اطلاعات'**
+  String get message283;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیحات تکمیلی *'**
+  String get message284;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حداقل ۱۰ نویسه توضیح بنویسید.'**
+  String get message285;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات تکمیلی ثبت شد.'**
+  String get message286;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت توضیحات تکمیلی'**
+  String get message287;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح تکمیلی ثبت‌شده'**
+  String get message288;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخچه رسیدگی'**
+  String get message289;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیوست‌ها و رسیدها'**
+  String get message290;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیوستی برای این پرونده ثبت نشده است.'**
+  String get message291;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیوست نمونه'**
+  String get message292;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر گرافیکی نمونه محله'**
+  String get message293;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی · {p0}'**
+  String message294(String p0);
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده پرداخت آزمایشی'**
+  String get message295;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزیابی نتیجه'**
+  String get message296;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'امتیاز ثبت‌شده: {p0} از ۵ · قابل اصلاح'**
+  String message297(String p0);
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح اختیاری'**
+  String get message298;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزیابی نتیجه ذخیره شد.'**
+  String get message299;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره ارزیابی'**
+  String get message300;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کپی شناسه'**
+  String get message301;
+
+  /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری با دستیار'**
+  String get message302;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب منطقه'**
+  String get message303;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب شما، محتوای محلی را تغییر می‌دهد.'**
+  String get message304;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این انتخاب، محل سکونت یا موقعیت فعلی شما نیست. نقشه و تقسیمات این نسخه نمونه‌اند.'**
+  String get message305;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} ← {p1}\nسطح‌بندی نمایشی؛ منطقه شهری با شهرستان متفاوت است.'**
+  String message306(String p0, String p1);
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه و فهرست مراکز نمونه'**
+  String get message307;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مراکز خدمات محله'**
+  String get message308;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پروژه‌های محلی'**
+  String get message309;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه پروژه‌ها'**
+  String get message310;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال اجرا'**
+  String get message311;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پروژه‌ای با این فیلتر وجود ندارد.'**
+  String get message312;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر منطقه'**
+  String get message313;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعیه‌های محلی'**
+  String get message314;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه نمایشی'**
+  String get message315;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکز نمونه {p0}'**
+  String message316(String p0);
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه محلی'**
+  String get message317;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه نمایشی، فاقد اعتبار مکانی؛ نزدیک‌ترین مرکز صرفاً برچسبی در داده نمونه است.'**
+  String get message318;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه مراکز'**
+  String get message319;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دفاتر خدمات'**
+  String get message320;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مراکز اداری'**
+  String get message321;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرتبط با بحران'**
+  String get message322;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اسکان تمرینی'**
+  String get message323;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقطه انتخاب‌شده در نقشه نمونه'**
+  String get message324;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده جزئیات'**
+  String get message325;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فهرست دسترس‌پذیر همه نقاط'**
+  String get message326;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکزی با این فیلتر وجود ندارد.'**
+  String get message327;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکز پیدا نشد'**
+  String get message328;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ساعات فعالیت نمونه'**
+  String get message329;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرجع'**
+  String get message330;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین به‌روزرسانی نمونه'**
+  String get message331;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات تماس نمونه'**
+  String get message332;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بستن'**
+  String get message333;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نمایش اطلاعات تماس نمونه'**
+  String get message334;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات قابل ارائه'**
+  String get message335;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رزرو نوبت در این مرکز'**
+  String get message336;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پروژه پیدا نشد'**
+  String get message337;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر نمادین پروژه نمونه'**
+  String get message338;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مجری نمونه'**
+  String get message339;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خط زمانی نمونه'**
+  String get message340;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرسش درباره {p0}'**
+  String message341(String p0);
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پرسش یا بازخورد'**
+  String get message342;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعیه پیدا نشد'**
+  String get message343;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ناشر نمونه'**
+  String get message344;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ انتشار'**
+  String get message345;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'محدوده'**
+  String get message346;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سراسری — نمونه'**
+  String get message347;
+
+  /// UI and local simulator: lib/features/area/presentation/area_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع'**
+  String get message348;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبتی رزرو نکرده‌اید.'**
+  String get message349;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر زمان'**
+  String get message350;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'لغو نوبت'**
+  String get message351;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظرفیت ساختگی این زمان آزاد می‌شود.'**
+  String get message352;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رزرو نوبت مراجعه'**
+  String get message353;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر نوبت'**
+  String get message354;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکز نمونه'**
+  String get message355;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'روز و ساعت نمونه'**
+  String get message356;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ابتدا یک مرکز انتخاب کنید.'**
+  String get message357;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان گذشته است'**
+  String get message358;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} ظرفیت آزاد'**
+  String message359(String p0);
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خلاصه نوبت'**
+  String get message360;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت و ساختگی بودن آن را تأیید می‌کنم.'**
+  String get message361;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال رزرو…'**
+  String get message362;
+
+  /// UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید نوبت نمایشی'**
+  String get message363;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مراکز'**
+  String get message364;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پروژه‌ها'**
+  String get message365;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنماها'**
+  String get message366;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعیه‌ها'**
+  String get message367;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده‌های من'**
+  String get message368;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوی سراسری'**
+  String get message369;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت، مرکز، راهنما یا شناسه پرونده'**
+  String get message370;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فقط منطقه انتخابی'**
+  String get message371;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوهای پیشنهادی و اخیر'**
+  String get message372;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست اطلاعات'**
+  String get message373;
+
+  /// UI and local simulator: lib/features/search/presentation/search_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نتیجه‌ای پیدا نشد.'**
+  String get message374;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای آگاهی شهروندی — محتوای نمونه'**
+  String get message375;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هیچ مقرره، تاریخ یا مرجع فرضی در این بخش به‌عنوان اطلاعات رسمی عرضه نمی‌شود.'**
+  String get message376;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات انتخابات'**
+  String get message377;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تشکل‌ها و احزاب'**
+  String get message378;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای امور اتباع'**
+  String get message379;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تقسیمات کشوری'**
+  String get message380;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنما پیدا نشد'**
+  String get message381;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این محتوای نمونه تقویم، حوزه، مرکز اخذ رأی یا مقررات معتبر انتخابات نیست.'**
+  String get message382;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'محتوای آموزشی نمونه و غیررسمی؛ برای تصمیم واقعی به مرجع رسمی مراجعه کنید.'**
+  String get message383;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع و اعتبار محتوا'**
+  String get message384;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0}\nبه‌روزرسانی نمونه: {p1}\nاعتبار نمونه تا {p2}'**
+  String message385(String p0, String p1, String p2);
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مدارک فرضی مثال فرایندی'**
+  String get message386;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرح هدف درخواست، معرفی موضوع و پیوست نمونه اختیاری؛ این فهرست الزام قانونی نیست.'**
+  String get message387;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرسش نمونه درباره تشکل‌ها'**
+  String get message388;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پرسش نمونه'**
+  String get message389;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مراکز اسکان تمرینی'**
+  String get message390;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای استفاده از دمو'**
+  String get message391;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کشور'**
+  String get message392;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'استان'**
+  String get message393;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شهرستان'**
+  String get message394;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شهر'**
+  String get message395;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه شهری'**
+  String get message396;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلس تقسیمات نمایشی'**
+  String get message397;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'داده جغرافیایی نمونه، مرجع رسمی نیست. منطقه شهری با شهرستان متفاوت است.'**
+  String get message398;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوی استان، شهر یا منطقه'**
+  String get message399;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سطح انتخاب‌شده'**
+  String get message400;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازگشت به سطح بالاتر'**
+  String get message401;
+
+  /// UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب این منطقه برای نمایش محتوا'**
+  String get message402;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدارهای این بخش تمرینی‌اند؛ این اپ مرجع اعلام وضعیت اضطراری نیست.'**
+  String get message403;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدارهای تمرینی منطقه'**
+  String get message404;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'معتبر در زمان دمو'**
+  String get message405;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای عمومی نمونه'**
+  String get message406;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شناخت منشأ و اعتبار هشدار'**
+  String get message407;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} نفر · ظرفیت فرضی'**
+  String message408(String p0);
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه شماتیک اسکان'**
+  String get message409;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت گزارش حادثه تمرینی'**
+  String get message410;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدار تمرینی'**
+  String get message411;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هشدار نمونه پیدا نشد.'**
+  String get message412;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شدت ساختگی'**
+  String get message413;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان صدور'**
+  String get message414;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان اعتبار نمونه'**
+  String get message415;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان اعتبار — هیچ اقدام فوری پیشنهاد نمی‌شود.'**
+  String get message416;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعتبار صرفاً در زمان شبیه‌سازی‌شده دمو؛ قابل استفاده واقعی نیست.'**
+  String get message417;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده راهنمای عمومی نمونه'**
+  String get message418;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راه‌های ارتباطی رسمی'**
+  String get message419;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برای شرایط واقعی از کانال‌های رسمی استفاده کنید. این نسخه شماره یا دستور عملیاتی ارائه نمی‌دهد.'**
+  String get message420;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'متوجه شدم'**
+  String get message421;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرکز اسکان پیدا نشد'**
+  String get message422;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'محدوده نمونه'**
+  String get message423;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظرفیت کاملاً فرضی'**
+  String get message424;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان به‌روزرسانی نمونه'**
+  String get message425;
+
+  /// UI and local simulator: lib/features/safety/presentation/safety_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده نقشه نمایشی'**
+  String get message426;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حساب من'**
+  String get message427;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شهروند ساختگی · {p0}'**
+  String message428(String p0);
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه سکونت نمونه'**
+  String get message429;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه فعال'**
+  String get message430;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'علایق من'**
+  String get message431;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات محلی'**
+  String get message432;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'محیط زیست'**
+  String get message433;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فرهنگ'**
+  String get message434;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نشان شمار اعلان‌های درون‌برنامه‌ای'**
+  String get message435;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان‌ها در مرکز اعلان باقی می‌مانند.'**
+  String get message436;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تنظیمات نمایش و دسترس‌پذیری'**
+  String get message437;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سناریوها، زمان و بازنشانی'**
+  String get message438;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درباره نسخه نمایشی و راهنما'**
+  String get message439;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج از نشست نمایشی'**
+  String get message440;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده‌ها و تنظیمات این شهروند حفظ می‌شوند.'**
+  String get message441;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تنظیمات'**
+  String get message442;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زبان نمایش'**
+  String get message443;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فارسی · راست‌به‌چپ'**
+  String get message444;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظاهر برنامه'**
+  String get message445;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سیستم'**
+  String get message446;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'روشن'**
+  String get message447;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریک'**
+  String get message448;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اندازه متن'**
+  String get message449;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0}٪'**
+  String message450(String p0);
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نمونه متن: درخواست شما به‌صورت نمایشی ثبت شد.'**
+  String get message451;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کنتراست بیشتر'**
+  String get message452;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کاهش حرکت'**
+  String get message453;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حریم خصوصی داده‌های محلی'**
+  String get message454;
+
+  /// UI and local simulator: lib/features/profile/presentation/profile_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازنشانی داده‌های دمو'**
+  String get message455;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خانه و منطقه انتخابی را بررسی کنید.'**
+  String get message456;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در دستیار، مشکل جمع‌آوری پسماند را شرح دهید.'**
+  String get message457;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مکان و منطقه را انتخاب کنید؛ پیش‌نویس را بازبینی و تأیید کنید.'**
+  String get message458;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همان پرونده را در کارتابل باز کنید.'**
+  String get message459;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در کنترل دمو، وضعیت پرونده منتخب را به در حال بررسی تغییر دهید.'**
+  String get message460;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان تغییر وضعیت را باز کنید.'**
+  String get message461;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در دستیار آخرین وضعیت پرونده را بخوانید.'**
+  String get message462;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشارکت، بحران تمرینی و راهنماهای عمومی را مرور کنید.'**
+  String get message463;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه تغییرات فقط در همین دستگاه'**
+  String get message464;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سناریوی شاخص: گزارش مشکل با دستیار\n{p0}'**
+  String message465(String p0);
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای ارائه مرحله‌به‌مرحله'**
+  String get message466;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گام {p0} از {p1}'**
+  String message467(String p0, String p1);
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رفتن به صفحه این گام'**
+  String get message468;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گام قبلی'**
+  String get message469;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گام بعدی'**
+  String get message470;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع سناریو از ابتدا'**
+  String get message471;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیشروی پرونده منتخب'**
+  String get message472;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده'**
+  String get message473;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پرونده به وضعیت پایانی رسیده است.'**
+  String get message474;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گذار مجاز بعدی'**
+  String get message475;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح تغییر؛ برای بازگشایی اجباری است'**
+  String get message476;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت، تاریخچه و اعلان به‌روز شد.'**
+  String get message477;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعمال تغییر وضعیت نمایشی'**
+  String get message478;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خطا و بازیابی'**
+  String get message479;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مخزن دارای خطای تمرینی'**
+  String get message480;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون خطا'**
+  String get message481;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرونده‌ها'**
+  String get message482;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت‌ها'**
+  String get message483;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت'**
+  String get message484;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تأخیر نمایشی کوتاه'**
+  String get message485;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'۷۰۰ میلی‌ثانیه؛ قابل خاموش‌شدن'**
+  String get message486;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نتیجه پرداخت ناموفق'**
+  String get message487;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ساعت و اعلان'**
+  String get message488;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان دمو یک روز جلو رفت.'**
+  String get message489;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیشروی زمان دمو: یک روز'**
+  String get message490;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان نمونه ایجاد شد.'**
+  String get message491;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تولید اعلان نمونه'**
+  String get message492;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین رویدادهای محلی'**
+  String get message493;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش رویدادهای مصنوعی به‌صورت JSON کپی شد.'**
+  String get message494;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کپی گزارش رویدادهای دمو'**
+  String get message495;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازنشانی'**
+  String get message496;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تمام تغییرات این جلسه حذف و اطلاعات نمونه اولیه بازسازی می‌شوند.'**
+  String get message497;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازنشانی کامل دمو'**
+  String get message498;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تمام پرونده‌ها، رأی‌ها، نوبت‌ها و گفت‌وگوهای ایجادشده پاک و داده پایه بازسازی می‌شود.'**
+  String get message499;
+
+  /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازنشانی کامل با تأیید'**
+  String get message500;
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} اعلان خوانده‌نشده'**
+  String message501(String p0);
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فقط خوانده‌نشده‌ها'**
+  String get message502;
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رویدادهای من'**
+  String get message503;
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان نمونه'**
+  String get message504;
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'علامت‌گذاری همه به‌عنوان خوانده‌شده'**
+  String get message505;
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلانی در این فهرست نیست.'**
+  String get message506;
+
+  /// UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف اعلان'**
+  String get message507;
+
+  /// UI and local simulator: lib/features/services/presentation/receipt_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رسید درخواست'**
+  String get message508;
+
+  /// UI and local simulator: lib/features/services/presentation/receipt_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رسید مجاز پیدا نشد.'**
+  String get message509;
+
+  /// UI and local simulator: lib/features/services/presentation/receipt_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست به‌صورت نمایشی ثبت شد'**
+  String get message510;
+
+  /// UI and local simulator: lib/features/services/presentation/receipt_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان'**
+  String get message511;
+
+  /// UI and local simulator: lib/features/services/presentation/receipt_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ ثبت'**
+  String get message512;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'از نیاز شما تا یک مسیر روشن'**
+  String get message513;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جست‌وجوی خدمات'**
+  String get message514;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همه انواع'**
+  String get message515;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درون‌برنامه‌ای'**
+  String get message516;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'یکپارچه نمایشی'**
+  String get message517;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای مرجع'**
+  String get message518;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرتب‌سازی'**
+  String get message519;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پربازدید'**
+  String get message520;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'الفبایی'**
+  String get message521;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'جدیدترین نمونه'**
+  String get message522;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات منطقه انتخابی'**
+  String get message523;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0} خدمت نمونه'**
+  String message524(String p0);
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمتی با این فیلتر پیدا نشد.'**
+  String get message525;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاک‌کردن فیلترها'**
+  String get message526;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0}\n{p1} · نمایشی'**
+  String message527(String p0, String p1);
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت پیدا نشد'**
+  String get message528;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در نسخه واقعی، این مرحله به سامانه مرجع متصل می‌شود؛ اینجا به‌صورت محلی شبیه‌سازی شده است.'**
+  String get message529;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت تمرینی؛ این گواهی و هزینه هیچ اعتبار واقعی ندارد.'**
+  String get message530;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مخاطبان'**
+  String get message531;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان تقریبی'**
+  String get message532;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هزینه نمونه'**
+  String get message533;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رایگان در دمو'**
+  String get message534;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرایط و مدارک'**
+  String get message535;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مسیر دریافت خدمت'**
+  String get message536;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'۱. بررسی شرایط\n۲. تکمیل اطلاعات\n۳. بازبینی و تأیید\n۴. رسید و پیگیری'**
+  String get message537;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'آیا اطلاعات به سامانه واقعی ارسال می‌شود؟'**
+  String get message538;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خیر. تمام مراحل در همین دستگاه و با داده ساختگی اجرا می‌شوند.'**
+  String get message539;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع درخواست نمایشی'**
+  String get message540;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود به خدمت'**
+  String get message541;
+
+  /// UI and local simulator: lib/features/services/presentation/service_screens.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل با کمک دستیار'**
+  String get message542;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سد معبر'**
+  String get message543;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سایر'**
+  String get message544;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس متعلق به شما پیدا نشد.'**
+  String get message545;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه نمونه *'**
+  String get message546;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس در دسترس نیست'**
+  String get message547;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس پیدا نشد'**
+  String get message548;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پیش‌نویس قبلاً ثبت شده است'**
+  String get message549;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده همان پرونده'**
+  String get message550;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس لغو شده است'**
+  String get message551;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'موضوع'**
+  String get message552;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مکان'**
+  String get message553;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرح و تصویر'**
+  String get message554;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازبینی و ثبت'**
+  String get message555;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرایط و عنوان'**
+  String get message556;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات درخواست'**
+  String get message557;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه و پیوست'**
+  String get message558;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازبینی و تأیید'**
+  String get message559;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش حادثه تمرینی'**
+  String get message560;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت پیشنهاد'**
+  String get message561;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست خدمت'**
+  String get message562;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گام {p0} از {p1} · {p2}'**
+  String message563(String p0, String p1, String p2);
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این گزارش برای امدادرسانی واقعی ارسال نمی‌شود. فقط یک پرونده محلی تمرینی می‌سازد.'**
+  String get message564;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال پیشنهاد به معنی پذیرش یا الزام دستگاه به اجرا نیست.'**
+  String get message565;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'موضوع مشکل'**
+  String get message566;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شرایط نمونه خدمت را خوانده‌ام.'**
+  String get message567;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه شماتیک؛ فاقد اعتبار مکانی. برای تعیین نقطه نمونه لمس کنید.'**
+  String get message568;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب نقطه نمونه؛ نشانی متنی جایگزین در دسترس است'**
+  String get message569;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'افزودن تصویر نمونه'**
+  String get message570;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر گرافیکی محله ساختگی'**
+  String get message571;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف پیوست'**
+  String get message572;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مرجع پیشنهادی: {p0}'**
+  String message573(String p0);
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پیشنهاد بر اساس موضوع و منطقه نمونه است؛ تعیین صلاحیت رسمی نیست. برای اصلاح موضوع به گام قبل برگردید.'**
+  String get message574;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیوست‌ها'**
+  String get message575;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی و رسید'**
+  String get message576;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات را بررسی و تأیید می‌کنم'**
+  String get message577;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'می‌دانم این گزارش برای امدادرسانی ارسال نمی‌شود.'**
+  String get message578;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه'**
+  String get message579;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال ثبت…'**
+  String get message580;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت نهایی نمایشی'**
+  String get message581;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گام قبل'**
+  String get message582;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره پیش‌نویس و خروج'**
+  String get message583;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف پیش‌نویس'**
+  String get message584;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات این پیش‌نویس حذف می‌شود.'**
+  String get message585;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'لغو و حذف پیش‌نویس'**
+  String get message586;
+
+  /// UI and local simulator: lib/features/services/presentation/application_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییرات به‌طور خودکار در همین دستگاه ذخیره می‌شوند.'**
+  String get message587;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات یکجا'**
+  String get message588;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری شفاف'**
+  String get message589;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'همراهی دستیار هوشمند'**
+  String get message590;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات و اطلاعات منطقه‌تان را در یک تجربه ساده پیدا کنید.'**
+  String get message591;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'هر درخواست یک پرونده دارد؛ مراحل رسیدگی را یکجا ببینید.'**
+  String get message592;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نیازتان را بگویید، پیش‌نویس را بررسی کنید و با تأیید خودتان پیش بروید.'**
+  String get message593;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درگاه یکپارچه خدمات شهروندی'**
+  String get message594;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'به نسخه نمایشی خوش آمدید'**
+  String get message595;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تجربه‌ای یکپارچه برای زندگی شهروندی'**
+  String get message596;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بعدی'**
+  String get message597;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع تجربه'**
+  String get message598;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'قبلی'**
+  String get message599;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رد کردن معرفی'**
+  String get message600;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.'**
+  String get message601;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شهروند نمونه'**
+  String get message602;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود به نسخه نمایشی'**
+  String get message603;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'دولت من · نسخه ۱.۰'**
+  String get message604;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نمونه اثبات مفهوم تجربه یکپارچه شهروندی'**
+  String get message605;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند؛ همه شهروندان، خدمات، پرونده‌ها، مبلغ‌ها و محتوا ساختگی‌اند. دستیار یک شبیه‌ساز قطعی است. این برنامه برای استفاده عمومی واقعی آماده نیست و هیچ اتصال دولتی، پرداخت، احراز هویت یا امدادرسانی ندارد.'**
+  String get message606;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'چطور یک درخواست ثبت کنم؟'**
+  String get message607;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات را باز کنید، شرایط نمونه را بخوانید و فرم را تا بازبینی پیش ببرید. ثبت فقط پس از تأیید شما انجام می‌شود.'**
+  String get message608;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات من کجا می‌ماند؟'**
+  String get message609;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تمام تغییرات فقط در پایگاه داده همین دستگاه نگهداری می‌شوند. خروج از نشست داده را پاک نمی‌کند؛ بازنشانی دمو آن را به داده اولیه برمی‌گرداند.'**
+  String get message610;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'چرا نقشه واقعی نیست؟'**
+  String get message611;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نقشه شماتیک برای نمایش تعامل و انتخاب مرکز است و اعتبار مکانی، مسیریابی یا GPS ندارد.'**
+  String get message612;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'چگونه خطا را برطرف کنم؟'**
+  String get message613;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'در کنترل دمو، مخزن دارای خطای تمرینی را روی بدون خطا بگذارید و دوباره تلاش کنید.'**
+  String get message614;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برای پیگیری خدمت و مشکل برنامه چه کنم؟'**
+  String get message615;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت خدمت نمونه در کارتابل و کنار مرجع مسئول آن است. برای مشکل تجربه برنامه، راهنمای دمو و کنترل خطا را بررسی کنید؛ هیچ پیام پشتیبانی واقعی ارسال نمی‌شود.'**
+  String get message616;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرای راهنمای سناریوی مدیریتی'**
+  String get message617;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حریم خصوصی دمو'**
+  String get message618;
+
+  /// UI and local simulator: lib/features/help/presentation/help_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مجوزهای متن‌باز'**
+  String get message619;
+
+  /// UI and local simulator: lib/main.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درگاه یکپارچه خدمات شهروندی — نسخه نمایشی'**
+  String get message620;
+
+  /// UI and local simulator: lib/main.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خواندن داده محلی انجام نشد. اطلاعات موجود حذف نشده‌اند.'**
+  String get message621;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رزرو نیازمند تأیید است.'**
+  String get message622;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت در این مرکز نمونه ارائه نمی‌شود.'**
+  String get message623;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت لغوشده را دوباره رزرو کنید.'**
+  String get message624;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این بازه را قبلاً رزرو کرده‌اید.'**
+  String get message625;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این بازه زمانی ظرفیت آزاد ندارد یا گذشته است.'**
+  String get message626;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت نمایشی رزرو شد'**
+  String get message627;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان نوبت تغییر کرد'**
+  String get message628;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'لغو نوبت نیازمند تأیید است.'**
+  String get message629;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نوبت نمایشی لغو شد'**
+  String get message630;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظرفیت نمونه آزاد شد.'**
+  String get message631;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی نیازمند تأیید است.'**
+  String get message632;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پیش‌نویس هزینه نمونه قابل پرداخت ندارد.'**
+  String get message633;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'رسید پرداخت آزمایشی ثبت شد.'**
+  String get message634;
+
+  /// UI and local simulator: lib/data/booking_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی موفق'**
+  String get message635;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پیش‌نویس قبلاً ثبت یا لغو شده است.'**
+  String get message636;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف پیش‌نویس به تأیید نیاز دارد.'**
+  String get message637;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست ثبت‌شده را نمی‌توان به عنوان پیش‌نویس حذف کرد.'**
+  String get message638;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'یک منطقه نمونه انتخاب کنید.'**
+  String get message639;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش از ثبت، اطلاعات و محدودیت نمایشی را تأیید کنید.'**
+  String get message640;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پیش‌نویس قابل ثبت نیست.'**
+  String get message641;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'فیلدهای ضروری را بررسی و تکمیل کنید.'**
+  String get message642;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست به‌صورت نمایشی ثبت شد.'**
+  String get message643;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست نمایشی ثبت شد'**
+  String get message644;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت آزمایشی موفق به پرونده پیوست شد.'**
+  String get message645;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست به‌صورت نمایشی ثبت شد؛ پرونده و وضعیت زنده آن را مشاهده کنید.'**
+  String get message646;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل توضیحات درخواست'**
+  String get message647;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت پرونده در کنترل دمو تغییر کرد.'**
+  String get message648;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت پرونده تغییر کرد'**
+  String get message649;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این پرونده نیاز به تکمیل اطلاعات ندارد.'**
+  String get message650;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح تکمیلی باید بین ۱۰ تا ۱۰۰۰ نویسه باشد.'**
+  String get message651;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیحات تکمیلی شهروند ثبت شد.'**
+  String get message652;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیحات تکمیلی دریافت شد'**
+  String get message653;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارزیابی فقط برای پرونده پایان‌یافته با امتیاز ۱ تا ۵ مجاز است.'**
+  String get message654;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس قابل ویرایش نیست.'**
+  String get message655;
+
+  /// UI and local simulator: lib/data/case_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر نمونه محله'**
+  String get message656;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'نسخه داده محلی با این برنامه سازگار نیست.'**
+  String get message657;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات نمونه در دسترس نیست'**
+  String get message658;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'خواندن اطلاعات نمونه با خطای تمرینی روبه‌رو شد. داده‌های شما محفوظ است.'**
+  String get message659;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این اقدام وارد نشست نمایشی شوید.'**
+  String get message660;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان دمو فقط رو به جلو حرکت می‌کند.'**
+  String get message661;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'بازنشانی به تأیید نیاز دارد.'**
+  String get message662;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان نمونه تازه'**
+  String get message663;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'برای مرور مسیرهای نسخه نمایشی به خانه بروید.'**
+  String get message664;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات در داده‌های نمایشی پیدا نشد.'**
+  String get message665;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این اطلاعات متعلق به نشست شما نیست.'**
+  String get message666;
+
+  /// UI and local simulator: lib/data/demo_repository.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'مخزن محلی دمو'**
+  String get message667;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ نظرسنجی نیازمند تأیید است.'**
+  String get message668;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این نظرسنجی فعال نیست.'**
+  String get message669;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'یک گزینه انتخاب کنید.'**
+  String get message670;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'پاسخ شما قبلاً ثبت شده است.'**
+  String get message671;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این اقدام نیازمند تأیید است.'**
+  String get message672;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ظرفیت نمونه این برنامه تکمیل است.'**
+  String get message673;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'گفت‌وگوی تازه'**
+  String get message674;
+
+  /// UI and local simulator: lib/data/engagement_operations.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'سلام! در نسخه نمایشی می‌توانم خدمت پیدا کنم، پیش‌نویس بسازم یا پرونده خودتان را پیگیری کنم.'**
+  String get message675;
+
+  /// UI and local simulator: lib/domain/rules/rules.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'٠١٢٣٤٥٦٧٨٩'**
+  String get message676;
+
+  /// UI and local simulator: lib/domain/rules/rules.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این تغییر وضعیت در سناریوی نمایشی مجاز نیست؛ بازگشایی نیازمند توضیح است.'**
+  String get message677;
+
+  /// UI and local simulator: lib/domain/rules/rules.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'این فیلد را تکمیل کنید.'**
+  String get message678;
+
+  /// UI and local simulator: lib/domain/rules/rules.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح را کامل‌تر بنویسید؛ حداقل {p0} نویسه.'**
+  String message679(String p0);
+
+  /// UI and local simulator: lib/domain/rules/rules.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'متن بیش از حد مجاز است.'**
+  String get message680;
+
+  /// UI and local simulator: lib/domain/rules/rules.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات کافی برای پیشنهاد مرجع وجود ندارد؛ نیازمند بررسی انسانی است.'**
+  String get message681;
+
+  /// Local assistant intent keyword for residential service discovery
+  ///
+  /// In fa, this message translates to:
+  /// **'محل سکونت'**
+  String get residenceIntent;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['fa'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'fa':
+      return AppLocalizationsFa();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

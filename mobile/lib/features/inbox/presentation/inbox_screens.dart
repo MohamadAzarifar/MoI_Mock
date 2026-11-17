@@ -1,0 +1,306 @@
+import '../../../core/localization/catalog.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/design_system/components.dart';
+import '../../../core/localization/formatters.dart';
+import '../../../data/demo_repository.dart';
+import '../../../domain/rules/rules.dart';
+
+class InboxScreen extends StatefulWidget {
+  const InboxScreen({super.key, this.initialTab = 'all'});
+  final String initialTab;
+  @override
+  State<InboxScreen> createState() => _InboxScreenState();
+}
+
+class _InboxScreenState extends State<InboxScreen> {
+  late String tab = widget.initialTab;
+  String query = '', kind = 'all';
+  bool newest = true;
+  @override
+  void didUpdateWidget(covariant InboxScreen old) {
+    super.didUpdateWidget(old);
+    if (old.initialTab != widget.initialTab) tab = widget.initialTab;
+  }
+
+  @override
+  Widget build(BuildContext context) => RepositoryGate(
+    kind: 'case',
+    builder: (repo) {
+      final items = repo.myCases
+          .where(
+            (e) =>
+                (tab == 'all' ||
+                    tab == 'active' &&
+                        [
+                          'submitted',
+                          'routed',
+                          'underReview',
+                        ].contains(e.status) ||
+                    tab == 'actionRequired' && e.status == tab ||
+                    tab == 'closed' &&
+                        [
+                          'resolved',
+                          'closed',
+                          'cancelled',
+                        ].contains(e.status)) &&
+                (kind == 'all' || e.text('caseType') == kind) &&
+                normalizePersian(
+                  '${e.id} ${e.title}',
+                ).contains(normalizePersian(query)),
+          )
+          .toList();
+      if (!newest) {
+        items.sort(
+          (a, b) => a.text('updatedAt').compareTo(b.text('updatedAt')),
+        );
+      }
+      final drafts = repo
+          .all('draft')
+          .where(
+            (e) =>
+                e.status == 'draft' &&
+                normalizePersian(
+                  '${e.id} ${e.title}',
+                ).contains(normalizePersian(query)),
+          )
+          .toList();
+      return PageFrame(
+        title: L.message262,
+        subtitle: L.message263,
+        children: [
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => context.push('/appointments'),
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: const Text(L.message264),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/payments'),
+                icon: const Icon(Icons.receipt_long_outlined),
+                label: const Text(L.message265),
+              ),
+            ],
+          ),
+          ChoiceStrip(
+            values: const {
+              'all': L.message215,
+              'active': L.message266,
+              'actionRequired': L.message023,
+              'closed': L.message025,
+              'drafts': L.message267,
+            },
+            selected: tab,
+            onSelect: (v) => setState(() => tab = v),
+          ),
+          SearchBox(onChanged: (v) => setState(() => query = v)),
+          ChoiceStrip(
+            values: const {
+              'all': L.message268,
+              'serviceApplication': L.message038,
+              'localIssue': L.message269,
+              'suggestion': L.message270,
+              'incidentDemo': L.message271,
+              'assistedApplication': L.message272,
+            },
+            selected: kind,
+            onSelect: (v) => setState(() => kind = v),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text(L.message273),
+            value: newest,
+            onChanged: (v) => setState(() => newest = v),
+          ),
+          if (tab == 'drafts') ...[
+            if (drafts.isEmpty) const EmptyState(message: L.message274),
+            for (final d in drafts)
+              InfoCard(
+                title: d.title.isEmpty ? L.message275 : d.title,
+                subtitle: displayDate(d.text('updatedAt'), time: true),
+                icon: Icons.edit_note,
+                onTap: () => context.push(
+                  '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
+                ),
+              ),
+          ] else ...[
+            if (items.isEmpty) const EmptyState(message: L.message276),
+            ...items.map(CaseCard.new),
+          ],
+        ],
+      );
+    },
+  );
+}
+
+class CaseDetailScreen extends StatefulWidget {
+  const CaseDetailScreen(this.id, {super.key});
+  final String id;
+  @override
+  State<CaseDetailScreen> createState() => _CaseDetailScreenState();
+}
+
+class _CaseDetailScreenState extends State<CaseDetailScreen> {
+  final supplement = TextEditingController(), comment = TextEditingController();
+  final form = GlobalKey<FormState>();
+  int rating = 5;
+  bool busy = false;
+  @override
+  void dispose() {
+    supplement.dispose();
+    comment.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepositoryGate(
+    kind: 'case',
+    builder: (repo) {
+      final c = repo.caseById(widget.id);
+      if (c == null) {
+        return const PageFrame(
+          title: L.message277,
+          children: [EmptyState(message: L.message278)],
+        );
+      }
+      final feedback = repo
+          .all('feedback')
+          .where((e) => e.text('caseId') == c.id)
+          .firstOrNull;
+      return PageFrame(
+        title: c.title,
+        subtitle: fa(c.id),
+        assistant: false,
+        children: [
+          StatusChip(c.status),
+          KeyValue(L.message279, repo.name('authority', c.text('authorityId'))),
+          KeyValue(L.message280, repo.name('region', c.regionId)),
+          KeyValue(L.message255, c.text('description')),
+          if (c.text('location').isNotEmpty)
+            KeyValue(L.message281, c.text('location')),
+          KeyValue(L.message282, displayDate(c.text('updatedAt'), time: true)),
+          if (c.status == 'actionRequired')
+            InfoCard(
+              title: L.message283,
+              subtitle: c.text('actionDescription'),
+              icon: Icons.error_outline,
+              child: Form(
+                key: form,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      key: const Key('supplement'),
+                      controller: supplement,
+                      maxLines: 3,
+                      decoration: const InputDecoration(
+                        labelText: L.message284,
+                      ),
+                      validator: (v) =>
+                          (v ?? '').trim().length < 10 ? L.message285 : null,
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              if (!form.currentState!.validate()) return;
+                              setState(() => busy = true);
+                              await runAction(
+                                context,
+                                () => repo.provideInformation(
+                                  c.id,
+                                  supplement.text,
+                                ),
+                                success: L.message286,
+                              );
+                              if (mounted) setState(() => busy = false);
+                            },
+                      child: const Text(L.message287),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          if (c.text('supplement').isNotEmpty)
+            KeyValue(L.message288, c.text('supplement')),
+          const SectionTitle(L.message289),
+          for (final event in repo.timeline(c.id))
+            InfoCard(
+              title: statusLabel(event.status),
+              subtitle:
+                  '${event.text('message')}\n${displayDate(event.text('occurredAt'), time: true)}\n${repo.name('authority', event.text('authorityId'))}',
+              icon: Icons.timeline,
+            ),
+          const SectionTitle(L.message290),
+          if (c.items('attachments').isEmpty) const Text(L.message291),
+          for (final attachment in c.items('attachments'))
+            InfoCard(
+              title:
+                  repo.get('attachment', attachment as String)?.title ??
+                  L.message292,
+              child: Image.asset(
+                'assets/illustrations/neighborhood.png',
+                height: 120,
+                semanticLabel: L.message293,
+              ),
+            ),
+          for (final payment
+              in repo.all('payment').where((p) => p.text('caseId') == c.id))
+            InfoCard(
+              title: L.message294(statusLabel(payment.status)),
+              subtitle: fa(payment.text('receiptNumber')),
+              onTap: () => context.push('/payments/${payment.text('draftId')}'),
+            ),
+          if (c.number('fee') > 0 && c.text('draftId').isNotEmpty)
+            OutlinedButton(
+              onPressed: () => context.push('/payments/${c.text('draftId')}'),
+              child: const Text(L.message295),
+            ),
+          if (['resolved', 'closed'].contains(c.status)) ...[
+            const SectionTitle(L.message296),
+            if (feedback != null)
+              Text(L.message297(fa(feedback.number('rating')))),
+            Wrap(
+              spacing: 8,
+              children: List.generate(
+                5,
+                (i) => ChoiceChip(
+                  label: Text(fa(i + 1)),
+                  selected: rating == i + 1,
+                  onSelected: (_) => setState(() => rating = i + 1),
+                ),
+              ),
+            ),
+            TextField(
+              controller: comment,
+              maxLines: 2,
+              decoration: const InputDecoration(labelText: L.message298),
+            ),
+            FilledButton(
+              onPressed: () => runAction(
+                context,
+                () => repo.rateCase(c.id, rating, comment.text),
+                success: L.message299,
+              ),
+              child: const Text(L.message300),
+            ),
+          ],
+          OutlinedButton.icon(
+            onPressed: () => copyId(context, c.id),
+            icon: const Icon(Icons.copy),
+            label: const Text(L.message301),
+          ),
+          FilledButton.icon(
+            onPressed: () => context.push(
+              '/assistant?intent=track_case&contextId=${c.id}&contextRoute=${Uri.encodeComponent('/inbox/${c.id}')}',
+            ),
+            icon: const Icon(Icons.auto_awesome_outlined),
+            label: const Text(L.message302),
+          ),
+        ],
+      );
+    },
+  );
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "baseTime": "2026-11-17T05:30:00Z",
+  "files": [
+    "citizens.json",
+    "regions.json",
+    "authorities.json",
+    "services.json",
+    "cases.json",
+    "centers.json",
+    "projects.json",
+    "notices.json",
+    "alerts.json",
+    "civic.json",
+    "guides.json",
+    "assistant_scenarios.json"
+  ]
+}

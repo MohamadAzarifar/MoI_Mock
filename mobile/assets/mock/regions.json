@@ -1,0 +1,102 @@
+[
+  {
+    "kind": "region",
+    "id": "IR",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ایران",
+    "level": "country",
+    "parentId": ""
+  },
+  {
+    "kind": "region",
+    "id": "TEH",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "استان تهران",
+    "level": "province",
+    "parentId": "IR"
+  },
+  {
+    "kind": "region",
+    "id": "TEH-COUNTY",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "شهرستان تهران",
+    "level": "county",
+    "parentId": "TEH"
+  },
+  {
+    "kind": "region",
+    "id": "TEH-CITY",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "شهر تهران",
+    "level": "city",
+    "parentId": "TEH-COUNTY"
+  },
+  {
+    "kind": "region",
+    "id": "TEH-CITY-D06",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "تهران، منطقه ۶",
+    "level": "urbanDistrict",
+    "parentId": "TEH-CITY"
+  },
+  {
+    "kind": "region",
+    "id": "TEH-CITY-D02",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "تهران، منطقه ۲",
+    "level": "urbanDistrict",
+    "parentId": "TEH-CITY"
+  },
+  {
+    "kind": "region",
+    "id": "ISF",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "استان اصفهان",
+    "level": "province",
+    "parentId": "IR"
+  },
+  {
+    "kind": "region",
+    "id": "ISF-COUNTY",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "شهرستان اصفهان",
+    "level": "county",
+    "parentId": "ISF"
+  },
+  {
+    "kind": "region",
+    "id": "ISF-CITY",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "شهر اصفهان",
+    "level": "city",
+    "parentId": "ISF-COUNTY"
+  },
+  {
+    "kind": "region",
+    "id": "ISF-CITY-D01",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اصفهان، منطقه ۱",
+    "level": "urbanDistrict",
+    "parentId": "ISF-CITY"
+  }
+]

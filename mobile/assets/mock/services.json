@@ -1,0 +1,566 @@
+[
+  {
+    "kind": "service",
+    "id": "SRV-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ثبت گزارش مشکل محلی",
+    "domain": "civic",
+    "deliveryMode": "native",
+    "target": "/civic/reports/new",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "ثبت گزارش مشکل محلی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "issue",
+    "popularity": 99,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست اطلاعات خدمات محلی",
+    "domain": "services",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست اطلاعات خدمات محلی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 98,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-003",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رزرو نوبت مراجعه اداری",
+    "domain": "services",
+    "deliveryMode": "integrated",
+    "target": "/appointments/new",
+    "authorityId": "AUTH-CENTER",
+    "description": "رزرو نوبت مراجعه اداری؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 97,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-004",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "پیگیری پرونده شهروندی",
+    "domain": "services",
+    "deliveryMode": "native",
+    "target": "/inbox",
+    "authorityId": "AUTH-CENTER",
+    "description": "پیگیری پرونده شهروندی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 96,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-005",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "مشاهده مراکز خدمات منطقه",
+    "domain": "area",
+    "deliveryMode": "native",
+    "target": "/area/map",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "مشاهده مراکز خدمات منطقه؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 95,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-006",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اطلاع از پروژه‌های محلی",
+    "domain": "area",
+    "deliveryMode": "native",
+    "target": "/area?section=projects",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "اطلاع از پروژه‌های محلی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 94,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-007",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ثبت پیشنهاد منطقه‌ای",
+    "domain": "civic",
+    "deliveryMode": "native",
+    "target": "/civic/suggestions/new",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "ثبت پیشنهاد منطقه‌ای؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 93,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-008",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "شرکت در نظرسنجی عمومی غیررسمی",
+    "domain": "civic",
+    "deliveryMode": "native",
+    "target": "/civic?section=polls",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "شرکت در نظرسنجی عمومی غیررسمی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 92,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-009",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اعلام علاقه‌مندی به داوطلبی",
+    "domain": "civic",
+    "deliveryMode": "native",
+    "target": "/civic?section=volunteer",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "اعلام علاقه‌مندی به داوطلبی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 91,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-010",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "راهنمای ایمنی و بحران",
+    "domain": "safety",
+    "deliveryMode": "federated",
+    "target": "/safety",
+    "authorityId": "AUTH-CENTER",
+    "description": "راهنمای ایمنی و بحران؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 90,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-011",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "راهنمای امور عمومی و تشکل‌ها",
+    "domain": "public",
+    "deliveryMode": "federated",
+    "target": "/public/organizations",
+    "authorityId": "AUTH-CENTER",
+    "description": "راهنمای امور عمومی و تشکل‌ها؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 89,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-012",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اطلس تقسیمات کشوری نمایشی",
+    "domain": "public",
+    "deliveryMode": "integrated",
+    "target": "/public/divisions",
+    "authorityId": "AUTH-CENTER",
+    "description": "اطلس تقسیمات کشوری نمایشی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 88,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-013",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "راهنمای امور اتباع",
+    "domain": "public",
+    "deliveryMode": "federated",
+    "target": "/public/immigration",
+    "authorityId": "AUTH-CENTER",
+    "description": "راهنمای امور اتباع؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 87,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-014",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "راهنمای اطلاعیه‌های انتخابات",
+    "domain": "public",
+    "deliveryMode": "federated",
+    "target": "/public/elections",
+    "authorityId": "AUTH-CENTER",
+    "description": "راهنمای اطلاعیه‌های انتخابات؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 86,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-015",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست گواهی نمونه با هزینه آزمایشی",
+    "domain": "services",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست گواهی نمونه با هزینه آزمایشی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 150000,
+    "schemaId": "application",
+    "popularity": 85,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "schema",
+    "id": "application",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "fields": [
+      {
+        "id": "title",
+        "label": "عنوان درخواست",
+        "required": true,
+        "min": 3,
+        "max": 1000
+      },
+      {
+        "id": "description",
+        "label": "شرح درخواست",
+        "required": true,
+        "min": 10,
+        "max": 1000
+      }
+    ]
+  },
+  {
+    "kind": "schema",
+    "id": "issue",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "fields": [
+      {
+        "id": "title",
+        "label": "عنوان گزارش",
+        "required": true,
+        "min": 3,
+        "max": 1000
+      },
+      {
+        "id": "description",
+        "label": "شرح مشکل",
+        "required": true,
+        "min": 10,
+        "max": 1000
+      },
+      {
+        "id": "location",
+        "label": "نشانی نمونه",
+        "required": true,
+        "min": 5,
+        "max": 1000
+      }
+    ]
+  },
+  {
+    "kind": "schema",
+    "id": "suggestion",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "fields": [
+      {
+        "id": "title",
+        "label": "عنوان پیشنهاد",
+        "required": true,
+        "min": 3,
+        "max": 1000
+      },
+      {
+        "id": "description",
+        "label": "شرح پیشنهاد",
+        "required": true,
+        "min": 10,
+        "max": 1000
+      }
+    ]
+  },
+  {
+    "kind": "schema",
+    "id": "incident",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "fields": [
+      {
+        "id": "title",
+        "label": "نوع حادثه تمرینی",
+        "required": true,
+        "min": 3,
+        "max": 1000
+      },
+      {
+        "id": "description",
+        "label": "شرح حادثه تمرینی",
+        "required": true,
+        "min": 10,
+        "max": 1000
+      }
+    ]
+  }
+]

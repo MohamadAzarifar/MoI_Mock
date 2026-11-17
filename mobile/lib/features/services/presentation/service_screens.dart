@@ -1,0 +1,210 @@
+import '../../../core/localization/catalog.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/design_system/components.dart';
+import '../../../core/localization/formatters.dart';
+import '../../../domain/rules/rules.dart';
+import '../../home/presentation/home_screen.dart';
+
+class ServicesScreen extends StatefulWidget {
+  const ServicesScreen({
+    super.key,
+    this.initialQuery = '',
+    this.initialCategory = 'all',
+  });
+  final String initialQuery, initialCategory;
+  @override
+  State<ServicesScreen> createState() => _ServicesScreenState();
+}
+
+class _ServicesScreenState extends State<ServicesScreen> {
+  late final TextEditingController search = TextEditingController(
+    text: widget.initialQuery,
+  );
+  late String category = widget.initialCategory;
+  String mode = 'all', sort = 'popular';
+  bool local = true;
+  @override
+  void dispose() {
+    search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepositoryGate(
+    kind: 'service',
+    builder: (repo) {
+      final query = normalizePersian(search.text);
+      final items = repo
+          .all('service')
+          .where(
+            (e) =>
+                (category == 'all' || e.text('domain') == category) &&
+                (mode == 'all' || e.text('deliveryMode') == mode) &&
+                (!local || e.items('regionIds').contains(repo.regionId)) &&
+                normalizePersian(
+                  '${e.title} ${e.text('description')} ${e.id}',
+                ).contains(query),
+          )
+          .toList();
+      items.sort(
+        (a, b) => sort == 'alpha'
+            ? a.title.compareTo(b.title)
+            : sort == 'new'
+            ? b.id.compareTo(a.id)
+            : b.number('popularity').compareTo(a.number('popularity')),
+      );
+      return PageFrame(
+        title: L.message153,
+        subtitle: L.message513,
+        children: [
+          SearchBox(
+            controller: search,
+            onChanged: (_) => setState(() {}),
+            hint: L.message514,
+          ),
+          ChoiceStrip(
+            values: {
+              'all': L.message215,
+              for (final e in domains.entries.where(
+                (e) => e.key != 'assistant',
+              ))
+                e.key: e.value.$1,
+            },
+            selected: category,
+            onSelect: (v) => setState(() => category = v),
+          ),
+          ChoiceStrip(
+            values: const {
+              'all': L.message515,
+              'native': L.message516,
+              'integrated': L.message517,
+              'federated': L.message518,
+            },
+            selected: mode,
+            onSelect: (v) => setState(() => mode = v),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  initialValue: sort,
+                  decoration: const InputDecoration(labelText: L.message519),
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'popular',
+                      child: Text(L.message520),
+                    ),
+                    DropdownMenuItem(value: 'alpha', child: Text(L.message521)),
+                    DropdownMenuItem(value: 'new', child: Text(L.message522)),
+                  ],
+                  onChanged: (v) => setState(() => sort = v!),
+                ),
+              ),
+            ],
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text(L.message523),
+            value: local,
+            onChanged: (v) => setState(() => local = v),
+          ),
+          Text(L.message524(fa(items.length))),
+          if (items.isEmpty)
+            EmptyState(
+              message: L.message525,
+              action: L.message526,
+              onAction: () => setState(() {
+                search.clear();
+                category = 'all';
+                mode = 'all';
+              }),
+            ),
+          for (final e in items)
+            InfoCard(
+              key: ValueKey(e.id),
+              title: e.title,
+              subtitle: L.message527(
+                repo.name('authority', e.text('authorityId')),
+                e.text('duration'),
+              ),
+              icon: domains[e.text('domain')]?.$2 ?? Icons.assignment_outlined,
+              onTap: () => context.push('/services/${e.id}'),
+            ),
+        ],
+      );
+    },
+  );
+}
+
+class ServiceDetailScreen extends StatelessWidget {
+  const ServiceDetailScreen(this.id, {super.key});
+  final String id;
+  @override
+  Widget build(BuildContext context) => RepositoryGate(
+    kind: 'service',
+    builder: (repo) {
+      final e = repo.get('service', id);
+      if (e == null) {
+        return const PageFrame(title: L.message528, children: [EmptyState()]);
+      }
+      final target = e.text('target') == 'apply'
+          ? '/services/$id/apply'
+          : e.text('target');
+      return PageFrame(
+        title: e.title,
+        subtitle: fa(e.id),
+        children: [
+          InfoCard(
+            title: repo.name('authority', e.text('authorityId')),
+            subtitle: e.text('description'),
+            icon: Icons.assignment_outlined,
+          ),
+          if (e.text('deliveryMode') != 'native')
+            const DemoLabel(text: L.message529),
+          if (e.number('fee') > 0) const DemoLabel(text: L.message530),
+          KeyValue(L.message531, e.text('audience')),
+          KeyValue(L.message532, e.text('duration')),
+          KeyValue(
+            L.message533,
+            e.number('fee') == 0
+                ? L.message534
+                : L.message190(fa(e.number('fee'))),
+          ),
+          const SectionTitle(L.message535),
+          for (final requirement in [
+            ...e.items('requirements'),
+            ...e.items('documents'),
+          ])
+            Text('• $requirement'),
+          const InfoCard(
+            title: L.message536,
+            subtitle: L.message537,
+            icon: Icons.route_outlined,
+          ),
+          ExpansionTile(
+            key: PageStorageKey('service-faq-$id'),
+            title: const Text(L.message538),
+            children: const [
+              Padding(padding: EdgeInsets.all(16), child: Text(L.message539)),
+            ],
+          ),
+          FilledButton(
+            key: const Key('start-service'),
+            onPressed: () => context.push(target),
+            child: Text(
+              e.text('target') == 'apply' ? L.message540 : L.message541,
+            ),
+          ),
+          OutlinedButton.icon(
+            onPressed: () => context.push(
+              '/assistant?contextId=$id&contextRoute=${Uri.encodeComponent('/services/$id')}&intent=fill_form',
+            ),
+            icon: const Icon(Icons.auto_awesome_outlined),
+            label: const Text(L.message542),
+          ),
+        ],
+      );
+    },
+  );
+}

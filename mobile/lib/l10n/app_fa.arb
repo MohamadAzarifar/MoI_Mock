@@ -1,0 +1,2952 @@
+{
+  "@@locale": "fa",
+  "message001": "نسخه نمایشی — اطلاعات، پرونده‌ها، هشدارها و تراکنش‌ها ساختگی هستند و هیچ اقدامی در سامانه‌های واقعی ثبت نمی‌شود.",
+  "@message001": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message002": "از دستیار بپرس",
+  "@message002": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message003": "دولت من",
+  "@message003": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message004": "بازگشت",
+  "@message004": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message005": "خانه",
+  "@message005": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message006": "تکمیل اطلاعات لازم است",
+  "@message006": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message007": "اطلاعاتی برای نمایش وجود ندارد.",
+  "@message007": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message008": "مشاهده خدمات",
+  "@message008": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message009": "جست‌وجوی عنوان یا شناسه",
+  "@message009": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message010": "پاک‌کردن جست‌وجو",
+  "@message010": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message011": "اطلاعات بارگذاری نشد",
+  "@message011": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message012": "تلاش دوباره",
+  "@message012": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message013": "رفع خطای تمرینی",
+  "@message013": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message014": "کنترل دمو",
+  "@message014": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message015": "لغو",
+  "@message015": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message016": "تأیید",
+  "@message016": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message017": "شناسه کپی شد.",
+  "@message017": {
+    "description": "UI and local simulator: lib/core/design_system/components.dart"
+  },
+  "message018": "۰۱۲۳۴۵۶۷۸۹",
+  "@message018": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message019": "پیش‌نویس",
+  "@message019": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message020": "ثبت‌شده",
+  "@message020": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message021": "ارجاع‌شده",
+  "@message021": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message022": "در حال بررسی",
+  "@message022": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message023": "نیازمند اقدام",
+  "@message023": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message024": "رسیدگی پایان‌یافته",
+  "@message024": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message025": "مختومه",
+  "@message025": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message026": "لغوشده",
+  "@message026": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message027": "تأییدشده",
+  "@message027": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message028": "زمان تغییر کرده",
+  "@message028": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message029": "تکمیل‌شده",
+  "@message029": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message030": "موفق",
+  "@message030": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message031": "ناموفق",
+  "@message031": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message032": "در انتظار",
+  "@message032": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message033": "فعال",
+  "@message033": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message034": "ظرفیت تکمیل",
+  "@message034": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message035": "ذخیره یا خواندن اطلاعات انجام نشد. دوباره تلاش کنید.",
+  "@message035": {
+    "description": "UI and local simulator: lib/core/localization/formatters.dart"
+  },
+  "message036": "این مسیر در نسخه نمایشی پیدا نشد",
+  "@message036": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message037": "بازگشت به خانه",
+  "@message037": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message038": "خدمات",
+  "@message038": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message039": "کارتابل",
+  "@message039": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message040": "منطقه من",
+  "@message040": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message041": "دستیار",
+  "@message041": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message042": "پروفایل و تنظیمات",
+  "@message042": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message043": "اعلان‌ها",
+  "@message043": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message044": "راهنما",
+  "@message044": {
+    "description": "UI and local simulator: lib/app/router.dart"
+  },
+  "message045": "زباله",
+  "@message045": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message046": "پسماند",
+  "@message046": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message047": "روشنایی",
+  "@message047": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message048": "معبر",
+  "@message048": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message049": "گزارش مشکل",
+  "@message049": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message050": "فضای سبز",
+  "@message050": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message051": "وضعیت",
+  "@message051": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message052": "پیگیری",
+  "@message052": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message053": "رهگیری",
+  "@message053": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message054": "فرم",
+  "@message054": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message055": "تکمیل کن",
+  "@message055": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message056": "درخواست ثبت کن",
+  "@message056": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message057": "شروع کن",
+  "@message057": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message058": "نوبت",
+  "@message058": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message059": "مراجعه",
+  "@message059": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message060": "نزدیک",
+  "@message060": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message061": "آدرس",
+  "@message061": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message062": "مرکز",
+  "@message062": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message063": "هشدار",
+  "@message063": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message064": "بحران",
+  "@message064": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message065": "اطلاعیه",
+  "@message065": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message066": "خدمت",
+  "@message066": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message067": "مدارک",
+  "@message067": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message068": "مجوز",
+  "@message068": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message069": "اطلاعات",
+  "@message069": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message070": "کجا",
+  "@message070": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message071": "اجازه می‌دهید فقط منطقه انتخابی از پروفایل نمونه پیشنهاد شود؟ نام یا اطلاعات شخصی به فرم اضافه نمی‌شود.",
+  "@message071": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message072": "اجازه می‌دهم",
+  "@message072": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message073": "اطلاعات را خودم وارد می‌کنم",
+  "@message073": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message074": "اطلاعات کافی در داده‌های نمایشی وجود ندارد یا پرونده متعلق به نشست شما نیست.",
+  "@message074": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message075": "آخرین وضعیت پرونده شما از مخزن مشترک خوانده شد. با بازکردن جزئیات، تاریخچه و اقدام بعدی را ببینید.",
+  "@message075": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message076": "برای پیگیری پرونده وارد نسخه نمایشی شوید.",
+  "@message076": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message077": "این گفت‌وگو متعلق به نشست شما نیست.",
+  "@message077": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message078": "تأیید انجام نشد و هیچ پرونده‌ای ساخته نشد. پیش‌نویس برای اصلاح در کارتابل محفوظ است.",
+  "@message078": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message079": "اجازه استفاده از منطقه نمونه را مشخص کنید.",
+  "@message079": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message080": "ورود دستی",
+  "@message080": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message081": "عنوان درخواست را بنویسید.",
+  "@message081": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message082": "منطقه را بدون استفاده از پروفایل انتخاب کنید.",
+  "@message082": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message083": "درخواست اطلاعات خدمات محلی",
+  "@message083": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message084": "منطقه نمونه معتبر نیست.",
+  "@message084": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message085": "گزارش مشکل {p0}",
+  "@message085": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message086": "مرجع پیشنهادی: {p0}\n{p1}\nپیش‌نویس را بررسی یا اصلاح کنید؛ ثبت فقط در صفحه بازبینی و پس از تأیید شما انجام می‌شود.",
+  "@message086": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "message087": "رد تأیید؛ فعلاً ثبت نشود",
+  "@message087": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message088": "این خدمات در منطقه نمونه انتخاب‌شده در دسترس‌اند.",
+  "@message088": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message089": "عنوان را با حداقل ۳ نویسه بنویسید.",
+  "@message089": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message090": "شرح درخواست را بنویسید؛ حداقل ۱۰ نویسه معنادار و حداکثر ۱۰۰۰ نویسه.",
+  "@message090": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message091": "پیش‌نویس با همان قواعد فرم خدمت ساخته شد. آن را بازبینی و در صورت نیاز ویرایش کنید.",
+  "@message091": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message092": "فعلاً ثبت نشود",
+  "@message092": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message093": "نشانی نمونه را کامل‌تر بنویسید.",
+  "@message093": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message094": "منطقه این گزارش را انتخاب و تأیید کنید. این مکان، انتخاب دستی شماست.",
+  "@message094": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message095": "یکی از مناطق نمونه را انتخاب کنید.",
+  "@message095": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message096": "گزارش نمونه درباره {p0} محله ثبت می‌کنم.",
+  "@message096": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message097": "مکان مشکل را به‌صورت دستی بنویسید یا نشانی نمونه را انتخاب کنید. هیچ موقعیت واقعی دریافت نمی‌شود.",
+  "@message097": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message098": "نشانی نمونه فاطمی",
+  "@message098": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message099": "تهران، منطقه ۶، خیابان فاطمی، نزدیک تقاطع کارگر",
+  "@message099": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message100": "هنوز پرونده‌ای برای این شهروند ثبت نشده است.",
+  "@message100": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message101": "کدام پرونده را می‌خواهید پیگیری کنید؟ شناسه را بنویسید یا انتخاب کنید.",
+  "@message101": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message102": "برای کدام خدمت پیش‌نویس بسازیم؟",
+  "@message102": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message103": "این پیشنهاد از کاتالوگ محلی دمو آمده است؛ شرایط، مدارک و مرجع نمونه در جزئیات خدمت درج شده‌اند.",
+  "@message103": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message104": "موضوع و منطقه موردنظر را مشخص کنید.",
+  "@message104": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message105": "گزارش پسماند",
+  "@message105": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message106": "گزارش مشکل پسماند",
+  "@message106": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message107": "مرکز و زمان ساختگی را در فرم نوبت انتخاب کنید. رزرو پس از بازبینی و تأیید شما انجام می‌شود.",
+  "@message107": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message108": "رزرو نوبت نمایشی",
+  "@message108": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message109": "این مراکز به منطقه انتخابی شما مربوط‌اند. نقشه شماتیک فاقد اعتبار مکانی است.",
+  "@message109": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message110": "هشدارهای این بخش تمرینی‌اند. منبع: راهنمای نمونه بحران؛ ناشر: گروه محتوای دمو؛ تاریخ نمونه: {p0}. برای تصمیم واقعی به مرجع رسمی مراجعه کنید.",
+  "@message110": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message111": "هشدارهای تمرینی",
+  "@message111": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message112": "منبع راهنمای نمونه",
+  "@message112": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message113": "اطلاعات کافی در داده‌های نمایشی وجود ندارد. من فقط خدمات نمونه، فرم، پرونده‌های خودتان، نوبت و اطلاعات محلی را پوشش می‌دهم و تصمیم حقوقی، انتخاباتی یا امدادی نمی‌گیرم.",
+  "@message113": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message114": "کشف خدمت",
+  "@message114": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message115": "پیگیری پرونده",
+  "@message115": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message116": "جمع‌آوری پسماند",
+  "@message116": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message117": "روشنایی معابر",
+  "@message117": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message118": "خرابی معبر",
+  "@message118": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message119": "محلی",
+  "@message119": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message120": "انتخاب منطقه: {p0}",
+  "@message120": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message121": "انتخاب خدمت: {p0}",
+  "@message121": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message122": "پیگیری پرونده {p0}",
+  "@message122": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message123": "اجازه استفاده از منطقه نمونه را می‌دهم.",
+  "@message123": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message124": "اطلاعات را خودم وارد می‌کنم.",
+  "@message124": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message125": "تأیید نمی‌کنم؛ فعلاً ثبت نشود.",
+  "@message125": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message126": "آخرین وضعیت را بخوان.",
+  "@message126": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message127": "انتخاب گزینه",
+  "@message127": {
+    "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
+  },
+  "message128": "فرم را تکمیل کن",
+  "@message128": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message129": "وضعیت پرونده من چیست؟",
+  "@message129": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message130": "بازبینی پیش‌نویس",
+  "@message130": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message131": "دستیار هوشمند دولت من",
+  "@message131": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message132": "تاریخچه گفت‌وگوها",
+  "@message132": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message133": "گفت‌وگوهای این شهروند",
+  "@message133": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message134": "شروع گفت‌وگوی جدید",
+  "@message134": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message135": "نسخه نمایشی — پاسخ‌های شبیه‌سازی‌شده و بدون ارسال متن به بیرون برنامه",
+  "@message135": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message136": "بازگشت به صفحه مبدأ",
+  "@message136": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message137": "چه کمکی می‌خواهید؟",
+  "@message137": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message138": "تکمیل فرم",
+  "@message138": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message139": "گزارش مشکل محلی",
+  "@message139": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message140": "شما",
+  "@message140": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message141": "دستیار نمایشی",
+  "@message141": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message142": "{p0} · ذخیره محلی",
+  "@message142": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message143": "در حال آماده‌سازی پاسخ",
+  "@message143": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message144": "کنترل خطای نمایشی",
+  "@message144": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message145": "انتخاب عبارت صوتی نمونه",
+  "@message145": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message146": "بدون ضبط صدا؛ یک عبارت نمونه انتخاب کنید.",
+  "@message146": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message147": "در خیابان ما چند روز است زباله‌ها جمع‌آوری نشده؛ باید به کجا اطلاع بدهم؟",
+  "@message147": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message148": "درخواست من در چه وضعیتی است؟",
+  "@message148": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message149": "نزدیک‌ترین مرکز کجاست؟",
+  "@message149": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message150": "نوشتن پیام…",
+  "@message150": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message151": "پاک‌کردن پیام",
+  "@message151": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message152": "ارسال پیام",
+  "@message152": {
+    "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
+  },
+  "message153": "خدمات من",
+  "@message153": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message154": "کشف، ثبت و پیگیری",
+  "@message154": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message155": "زندگی در منطقه من",
+  "@message155": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message156": "محله، مراکز و پروژه‌ها",
+  "@message156": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message157": "مشارکت شهروندی",
+  "@message157": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message158": "با هم برای محله بهتر",
+  "@message158": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message159": "امنیت و بحران",
+  "@message159": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message160": "آگاهی و آمادگی تمرینی",
+  "@message160": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message161": "امور عمومی کشور",
+  "@message161": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message162": "راهنمای عمومی و نمونه",
+  "@message162": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message163": "دستیار هوشمند",
+  "@message163": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message164": "همراه شما در مسیر خدمات",
+  "@message164": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message165": "سلام، {p0}",
+  "@message165": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message166": "{p0} · یک روز خوب برای محله‌مان",
+  "@message166": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message167": "منطقه انتخابی شما",
+  "@message167": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message168": "چه کاری می‌توانم\nبرایتان انجام بدهم؟",
+  "@message168": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message169": "با دستیار، مسیر خدمات را ساده‌تر پیدا کنید.",
+  "@message169": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message170": "گفت‌وگو با دستیار",
+  "@message170": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message171": "جست‌وجوی خدمات و اطلاعات",
+  "@message171": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message172": "اقدامات سریع",
+  "@message172": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message173": "ثبت مشکل محلی",
+  "@message173": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message174": "پیگیری درخواست",
+  "@message174": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message175": "رزرو نوبت",
+  "@message175": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message176": "نزدیک‌ترین مرکز",
+  "@message176": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message177": "خدمات و بخش‌ها",
+  "@message177": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message178": "درخواست‌های اخیر من",
+  "@message178": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message179": "مشاهده همه",
+  "@message179": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message180": "هنوز درخواستی ثبت نکرده‌اید",
+  "@message180": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message181": "در منطقه شما",
+  "@message181": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message182": "{p0}٪ · شاخص تمرینی",
+  "@message182": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message183": "هشدارها و اطلاعیه‌ها",
+  "@message183": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message184": "هشدار تمرینی · {p0}",
+  "@message184": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message185": "پایان اعتبار",
+  "@message185": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message186": "اطلاع‌رسانی تمرینی؛ غیررسمی",
+  "@message186": {
+    "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
+  },
+  "message187": "پرداخت‌های آزمایشی من",
+  "@message187": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message188": "هنوز پرداخت آزمایشی ندارید.",
+  "@message188": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message189": "خدمت تمرینی دارای هزینه",
+  "@message189": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message190": "{p0} ریال آزمایشی",
+  "@message190": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message191": "پرداخت پیدا نشد",
+  "@message191": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message192": "پیش‌نویس مجاز در دسترس نیست.",
+  "@message192": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message193": "پرداخت نمایشی",
+  "@message193": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message194": "خدمت تمرینی — هیچ پولی جابه‌جا نمی‌شود؛ هیچ اطلاعات کارت بانکی لازم نیست.",
+  "@message194": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message195": "عنوان هزینه نمونه",
+  "@message195": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message196": "مبلغ فرضی",
+  "@message196": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message197": "شبیه‌سازی نتیجه ناموفق",
+  "@message197": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message198": "پرداخت آزمایشی موفق بود.",
+  "@message198": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message199": "شماره رسید ساختگی",
+  "@message199": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message200": "تاریخ",
+  "@message200": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message201": "کپی شماره رسید",
+  "@message201": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message202": "پرداخت آزمایشی ناموفق بود. می‌توانید دوباره تلاش کنید.",
+  "@message202": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message203": "در حال شبیه‌سازی…",
+  "@message203": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message204": "پرداخت آزمایشی",
+  "@message204": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message205": "تلاش ناموفق",
+  "@message205": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message206": "مشاهده پرونده",
+  "@message206": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message207": "بازگشت به بازبینی درخواست",
+  "@message207": {
+    "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
+  },
+  "message208": "قدم‌های کوچک، محله‌ای بهتر",
+  "@message208": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message209": "فرصت‌های مشارکت",
+  "@message209": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message210": "فعالیت‌های من",
+  "@message210": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message211": "مسئله را بگویید و مسیر رسیدگی را ببینید.",
+  "@message211": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message212": "ثبت پیشنهاد منطقه‌ای",
+  "@message212": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message213": "یک ایده برای بهتر شدن محله",
+  "@message213": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message214": "نظرسنجی‌های غیررسمی ({p0})",
+  "@message214": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message215": "همه",
+  "@message215": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message216": "پایان‌یافته",
+  "@message216": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message217": "پایان‌یافته — دمو",
+  "@message217": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message218": "فعال — دمو",
+  "@message218": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message219": "فعالیت‌های داوطلبانه ({p0})",
+  "@message219": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message220": "{p0} ظرفیت ساختگی آزاد",
+  "@message220": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message221": "{p0} گزارش · {p1} پیشنهاد · {p2} پاسخ",
+  "@message221": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "message222": "گزارش‌ها و پیشنهادهای من",
+  "@message222": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message223": "فعالیت ثبت‌شده‌ای ندارید.",
+  "@message223": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message224": "ثبت مشکل",
+  "@message224": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message225": "پاسخ‌های من",
+  "@message225": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message226": "پاسخ شما ثبت شده است.",
+  "@message226": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message227": "علاقه‌مندی‌های من",
+  "@message227": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message228": "نظرسنجی پیدا نشد",
+  "@message228": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message229": "نظرسنجی غیررسمی — دمو؛ این پاسخ هیچ ارتباطی با رأی‌گیری رسمی یا انتخابات ندارد.",
+  "@message229": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message230": "برگزارکننده نمونه",
+  "@message230": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message231": "بازه نمونه",
+  "@message231": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message232": "{p0} تا {p1}",
+  "@message232": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "message233": "پاسخ شما ثبت شده است",
+  "@message233": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message234": "ثبت پاسخ نمونه",
+  "@message234": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message235": "پاسخ فقط یک‌بار ذخیره می‌شود.",
+  "@message235": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message236": "ثبت پاسخ",
+  "@message236": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message237": "نظرسنجی پایان یافته است.",
+  "@message237": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message238": "ثبت پاسخ دوباره مجاز نیست.",
+  "@message238": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message239": "نتیجه محلی ساختگی",
+  "@message239": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message240": "{p0} پاسخ · {p1}٪",
+  "@message240": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "message241": "برنامه پیدا نشد",
+  "@message241": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message242": "برگزارکننده",
+  "@message242": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message243": "شرایط نمونه",
+  "@message243": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message244": "زمان نمونه",
+  "@message244": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message245": "ظرفیت آزاد ساختگی",
+  "@message245": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message246": "علاقه‌مندی ثبت شد",
+  "@message246": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message247": "هیچ ثبت‌نام واقعی انجام نشده است.",
+  "@message247": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message248": "ثبت علاقه‌مندی",
+  "@message248": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message249": "لغو علاقه‌مندی",
+  "@message249": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message250": "این اقدام فقط داده محلی و ظرفیت ساختگی را تغییر می‌دهد.",
+  "@message250": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message251": "ثبت علاقه‌مندی نمایشی",
+  "@message251": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message252": "گزارش پیدا نشد",
+  "@message252": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message253": "گزارش متعلق به این شهروند پیدا نشد.",
+  "@message253": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message254": "شناسه پیگیری",
+  "@message254": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message255": "شرح",
+  "@message255": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message256": "مکان نمونه",
+  "@message256": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message257": "مرجع پیشنهادی",
+  "@message257": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message258": "پیگیری در کارتابل",
+  "@message258": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message259": "مشاهده گزارش‌های مشابه",
+  "@message259": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message260": "فقط گزارش‌های نمونه متعلق به خودتان نمایش داده می‌شوند؛ هیچ ادغام خودکاری انجام نمی‌شود.",
+  "@message260": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message261": "مشاهده گزارش مشابه با اجازه من",
+  "@message261": {
+    "description": "UI and local simulator: lib/features/civic/presentation/civic_screens.dart"
+  },
+  "message262": "کارتابل من",
+  "@message262": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message263": "همه مسیرهای پیگیری، در یک جا",
+  "@message263": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message264": "نوبت‌های من",
+  "@message264": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message265": "پرداخت‌های من",
+  "@message265": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message266": "در حال رسیدگی",
+  "@message266": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message267": "پیش‌نویس‌ها",
+  "@message267": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message268": "همه قلمروها",
+  "@message268": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message269": "گزارش محلی",
+  "@message269": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message270": "پیشنهادها",
+  "@message270": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message271": "حادثه تمرینی",
+  "@message271": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message272": "کمک دستیار",
+  "@message272": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message273": "جدیدترین تغییرات در ابتدا",
+  "@message273": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message274": "پیش‌نویسی برای ادامه ندارید.",
+  "@message274": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message275": "پیش‌نویس بدون عنوان",
+  "@message275": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message276": "پرونده‌ای با این فیلتر پیدا نشد.",
+  "@message276": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message277": "پرونده در دسترس نیست",
+  "@message277": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message278": "پرونده پیدا نشد یا متعلق به این شهروند نیست.",
+  "@message278": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message279": "مرجع نمونه",
+  "@message279": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message280": "منطقه",
+  "@message280": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message281": "نشانی نمونه",
+  "@message281": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message282": "آخرین به‌روزرسانی",
+  "@message282": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message283": "تکمیل اطلاعات",
+  "@message283": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message284": "توضیحات تکمیلی *",
+  "@message284": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message285": "حداقل ۱۰ نویسه توضیح بنویسید.",
+  "@message285": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message286": "اطلاعات تکمیلی ثبت شد.",
+  "@message286": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message287": "ثبت توضیحات تکمیلی",
+  "@message287": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message288": "توضیح تکمیلی ثبت‌شده",
+  "@message288": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message289": "تاریخچه رسیدگی",
+  "@message289": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message290": "پیوست‌ها و رسیدها",
+  "@message290": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message291": "پیوستی برای این پرونده ثبت نشده است.",
+  "@message291": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message292": "پیوست نمونه",
+  "@message292": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message293": "تصویر گرافیکی نمونه محله",
+  "@message293": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message294": "پرداخت آزمایشی · {p0}",
+  "@message294": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message295": "مشاهده پرداخت آزمایشی",
+  "@message295": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message296": "ارزیابی نتیجه",
+  "@message296": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message297": "امتیاز ثبت‌شده: {p0} از ۵ · قابل اصلاح",
+  "@message297": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message298": "توضیح اختیاری",
+  "@message298": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message299": "ارزیابی نتیجه ذخیره شد.",
+  "@message299": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message300": "ذخیره ارزیابی",
+  "@message300": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message301": "کپی شناسه",
+  "@message301": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message302": "پیگیری با دستیار",
+  "@message302": {
+    "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
+  },
+  "message303": "انتخاب منطقه",
+  "@message303": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message304": "انتخاب شما، محتوای محلی را تغییر می‌دهد.",
+  "@message304": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message305": "این انتخاب، محل سکونت یا موقعیت فعلی شما نیست. نقشه و تقسیمات این نسخه نمونه‌اند.",
+  "@message305": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message306": "{p0} ← {p1}\nسطح‌بندی نمایشی؛ منطقه شهری با شهرستان متفاوت است.",
+  "@message306": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "message307": "نقشه و فهرست مراکز نمونه",
+  "@message307": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message308": "مراکز خدمات محله",
+  "@message308": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message309": "پروژه‌های محلی",
+  "@message309": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message310": "همه پروژه‌ها",
+  "@message310": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message311": "در حال اجرا",
+  "@message311": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message312": "پروژه‌ای با این فیلتر وجود ندارد.",
+  "@message312": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message313": "تغییر منطقه",
+  "@message313": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message314": "اطلاعیه‌های محلی",
+  "@message314": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message315": "نقشه نمایشی",
+  "@message315": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message316": "مرکز نمونه {p0}",
+  "@message316": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message317": "نقشه محلی",
+  "@message317": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message318": "نقشه نمایشی، فاقد اعتبار مکانی؛ نزدیک‌ترین مرکز صرفاً برچسبی در داده نمونه است.",
+  "@message318": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message319": "همه مراکز",
+  "@message319": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message320": "دفاتر خدمات",
+  "@message320": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message321": "مراکز اداری",
+  "@message321": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message322": "مرتبط با بحران",
+  "@message322": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message323": "اسکان تمرینی",
+  "@message323": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message324": "نقطه انتخاب‌شده در نقشه نمونه",
+  "@message324": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message325": "مشاهده جزئیات",
+  "@message325": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message326": "فهرست دسترس‌پذیر همه نقاط",
+  "@message326": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message327": "مرکزی با این فیلتر وجود ندارد.",
+  "@message327": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message328": "مرکز پیدا نشد",
+  "@message328": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message329": "ساعات فعالیت نمونه",
+  "@message329": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message330": "مرجع",
+  "@message330": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message331": "آخرین به‌روزرسانی نمونه",
+  "@message331": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message332": "اطلاعات تماس نمونه",
+  "@message332": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message333": "بستن",
+  "@message333": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message334": "نمایش اطلاعات تماس نمونه",
+  "@message334": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message335": "خدمات قابل ارائه",
+  "@message335": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message336": "رزرو نوبت در این مرکز",
+  "@message336": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message337": "پروژه پیدا نشد",
+  "@message337": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message338": "تصویر نمادین پروژه نمونه",
+  "@message338": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message339": "مجری نمونه",
+  "@message339": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message340": "خط زمانی نمونه",
+  "@message340": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message341": "پرسش درباره {p0}",
+  "@message341": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message342": "ثبت پرسش یا بازخورد",
+  "@message342": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message343": "اطلاعیه پیدا نشد",
+  "@message343": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message344": "ناشر نمونه",
+  "@message344": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message345": "تاریخ انتشار",
+  "@message345": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message346": "محدوده",
+  "@message346": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message347": "سراسری — نمونه",
+  "@message347": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message348": "منبع",
+  "@message348": {
+    "description": "UI and local simulator: lib/features/area/presentation/area_screens.dart"
+  },
+  "message349": "نوبتی رزرو نکرده‌اید.",
+  "@message349": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message350": "تغییر زمان",
+  "@message350": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message351": "لغو نوبت",
+  "@message351": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message352": "ظرفیت ساختگی این زمان آزاد می‌شود.",
+  "@message352": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message353": "رزرو نوبت مراجعه",
+  "@message353": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message354": "تغییر نوبت",
+  "@message354": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message355": "مرکز نمونه",
+  "@message355": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message356": "روز و ساعت نمونه",
+  "@message356": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message357": "ابتدا یک مرکز انتخاب کنید.",
+  "@message357": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message358": "زمان گذشته است",
+  "@message358": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message359": "{p0} ظرفیت آزاد",
+  "@message359": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message360": "خلاصه نوبت",
+  "@message360": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message361": "نوبت و ساختگی بودن آن را تأیید می‌کنم.",
+  "@message361": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message362": "در حال رزرو…",
+  "@message362": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message363": "تأیید نوبت نمایشی",
+  "@message363": {
+    "description": "UI and local simulator: lib/features/appointments/presentation/appointment_screens.dart"
+  },
+  "message364": "مراکز",
+  "@message364": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message365": "پروژه‌ها",
+  "@message365": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message366": "راهنماها",
+  "@message366": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message367": "اطلاعیه‌ها",
+  "@message367": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message368": "پرونده‌های من",
+  "@message368": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message369": "جست‌وجوی سراسری",
+  "@message369": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message370": "خدمت، مرکز، راهنما یا شناسه پرونده",
+  "@message370": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message371": "فقط منطقه انتخابی",
+  "@message371": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message372": "جست‌وجوهای پیشنهادی و اخیر",
+  "@message372": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message373": "درخواست اطلاعات",
+  "@message373": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message374": "نتیجه‌ای پیدا نشد.",
+  "@message374": {
+    "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
+  },
+  "message375": "راهنمای آگاهی شهروندی — محتوای نمونه",
+  "@message375": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message376": "هیچ مقرره، تاریخ یا مرجع فرضی در این بخش به‌عنوان اطلاعات رسمی عرضه نمی‌شود.",
+  "@message376": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message377": "اطلاعات انتخابات",
+  "@message377": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message378": "تشکل‌ها و احزاب",
+  "@message378": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message379": "راهنمای امور اتباع",
+  "@message379": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message380": "تقسیمات کشوری",
+  "@message380": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message381": "راهنما پیدا نشد",
+  "@message381": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message382": "این محتوای نمونه تقویم، حوزه، مرکز اخذ رأی یا مقررات معتبر انتخابات نیست.",
+  "@message382": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message383": "محتوای آموزشی نمونه و غیررسمی؛ برای تصمیم واقعی به مرجع رسمی مراجعه کنید.",
+  "@message383": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message384": "منبع و اعتبار محتوا",
+  "@message384": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message385": "{p0}\nبه‌روزرسانی نمونه: {p1}\nاعتبار نمونه تا {p2}",
+  "@message385": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "message386": "مدارک فرضی مثال فرایندی",
+  "@message386": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message387": "شرح هدف درخواست، معرفی موضوع و پیوست نمونه اختیاری؛ این فهرست الزام قانونی نیست.",
+  "@message387": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message388": "پرسش نمونه درباره تشکل‌ها",
+  "@message388": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message389": "ثبت پرسش نمونه",
+  "@message389": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message390": "مراکز اسکان تمرینی",
+  "@message390": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message391": "راهنمای استفاده از دمو",
+  "@message391": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message392": "کشور",
+  "@message392": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message393": "استان",
+  "@message393": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message394": "شهرستان",
+  "@message394": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message395": "شهر",
+  "@message395": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message396": "منطقه شهری",
+  "@message396": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message397": "اطلس تقسیمات نمایشی",
+  "@message397": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message398": "داده جغرافیایی نمونه، مرجع رسمی نیست. منطقه شهری با شهرستان متفاوت است.",
+  "@message398": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message399": "جست‌وجوی استان، شهر یا منطقه",
+  "@message399": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message400": "سطح انتخاب‌شده",
+  "@message400": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message401": "بازگشت به سطح بالاتر",
+  "@message401": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message402": "انتخاب این منطقه برای نمایش محتوا",
+  "@message402": {
+    "description": "UI and local simulator: lib/features/public_affairs/presentation/public_screens.dart"
+  },
+  "message403": "هشدارهای این بخش تمرینی‌اند؛ این اپ مرجع اعلام وضعیت اضطراری نیست.",
+  "@message403": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message404": "هشدارهای تمرینی منطقه",
+  "@message404": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message405": "معتبر در زمان دمو",
+  "@message405": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message406": "راهنمای عمومی نمونه",
+  "@message406": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message407": "شناخت منشأ و اعتبار هشدار",
+  "@message407": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message408": "{p0} نفر · ظرفیت فرضی",
+  "@message408": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message409": "نقشه شماتیک اسکان",
+  "@message409": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message410": "ثبت گزارش حادثه تمرینی",
+  "@message410": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message411": "هشدار تمرینی",
+  "@message411": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message412": "هشدار نمونه پیدا نشد.",
+  "@message412": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message413": "شدت ساختگی",
+  "@message413": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message414": "زمان صدور",
+  "@message414": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message415": "پایان اعتبار نمونه",
+  "@message415": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message416": "پایان اعتبار — هیچ اقدام فوری پیشنهاد نمی‌شود.",
+  "@message416": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message417": "اعتبار صرفاً در زمان شبیه‌سازی‌شده دمو؛ قابل استفاده واقعی نیست.",
+  "@message417": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message418": "مشاهده راهنمای عمومی نمونه",
+  "@message418": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message419": "راه‌های ارتباطی رسمی",
+  "@message419": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message420": "برای شرایط واقعی از کانال‌های رسمی استفاده کنید. این نسخه شماره یا دستور عملیاتی ارائه نمی‌دهد.",
+  "@message420": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message421": "متوجه شدم",
+  "@message421": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message422": "مرکز اسکان پیدا نشد",
+  "@message422": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message423": "محدوده نمونه",
+  "@message423": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message424": "ظرفیت کاملاً فرضی",
+  "@message424": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message425": "زمان به‌روزرسانی نمونه",
+  "@message425": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message426": "مشاهده نقشه نمایشی",
+  "@message426": {
+    "description": "UI and local simulator: lib/features/safety/presentation/safety_screens.dart"
+  },
+  "message427": "حساب من",
+  "@message427": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message428": "شهروند ساختگی · {p0}",
+  "@message428": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message429": "منطقه سکونت نمونه",
+  "@message429": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message430": "منطقه فعال",
+  "@message430": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message431": "علایق من",
+  "@message431": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message432": "خدمات محلی",
+  "@message432": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message433": "محیط زیست",
+  "@message433": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message434": "فرهنگ",
+  "@message434": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message435": "نشان شمار اعلان‌های درون‌برنامه‌ای",
+  "@message435": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message436": "اعلان‌ها در مرکز اعلان باقی می‌مانند.",
+  "@message436": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message437": "تنظیمات نمایش و دسترس‌پذیری",
+  "@message437": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message438": "سناریوها، زمان و بازنشانی",
+  "@message438": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message439": "درباره نسخه نمایشی و راهنما",
+  "@message439": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message440": "خروج از نشست نمایشی",
+  "@message440": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message441": "پرونده‌ها و تنظیمات این شهروند حفظ می‌شوند.",
+  "@message441": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message442": "تنظیمات",
+  "@message442": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message443": "زبان نمایش",
+  "@message443": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message444": "فارسی · راست‌به‌چپ",
+  "@message444": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message445": "ظاهر برنامه",
+  "@message445": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message446": "سیستم",
+  "@message446": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message447": "روشن",
+  "@message447": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message448": "تاریک",
+  "@message448": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message449": "اندازه متن",
+  "@message449": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message450": "{p0}٪",
+  "@message450": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message451": "نمونه متن: درخواست شما به‌صورت نمایشی ثبت شد.",
+  "@message451": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message452": "کنتراست بیشتر",
+  "@message452": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message453": "کاهش حرکت",
+  "@message453": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message454": "حریم خصوصی داده‌های محلی",
+  "@message454": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message455": "بازنشانی داده‌های دمو",
+  "@message455": {
+    "description": "UI and local simulator: lib/features/profile/presentation/profile_screens.dart"
+  },
+  "message456": "خانه و منطقه انتخابی را بررسی کنید.",
+  "@message456": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message457": "در دستیار، مشکل جمع‌آوری پسماند را شرح دهید.",
+  "@message457": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message458": "مکان و منطقه را انتخاب کنید؛ پیش‌نویس را بازبینی و تأیید کنید.",
+  "@message458": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message459": "همان پرونده را در کارتابل باز کنید.",
+  "@message459": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message460": "در کنترل دمو، وضعیت پرونده منتخب را به در حال بررسی تغییر دهید.",
+  "@message460": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message461": "اعلان تغییر وضعیت را باز کنید.",
+  "@message461": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message462": "در دستیار آخرین وضعیت پرونده را بخوانید.",
+  "@message462": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message463": "مشارکت، بحران تمرینی و راهنماهای عمومی را مرور کنید.",
+  "@message463": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message464": "همه تغییرات فقط در همین دستگاه",
+  "@message464": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message465": "سناریوی شاخص: گزارش مشکل با دستیار\n{p0}",
+  "@message465": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message466": "راهنمای ارائه مرحله‌به‌مرحله",
+  "@message466": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message467": "گام {p0} از {p1}",
+  "@message467": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "message468": "رفتن به صفحه این گام",
+  "@message468": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message469": "گام قبلی",
+  "@message469": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message470": "گام بعدی",
+  "@message470": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message471": "شروع سناریو از ابتدا",
+  "@message471": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message472": "پیشروی پرونده منتخب",
+  "@message472": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message473": "پرونده",
+  "@message473": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message474": "این پرونده به وضعیت پایانی رسیده است.",
+  "@message474": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message475": "گذار مجاز بعدی",
+  "@message475": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message476": "توضیح تغییر؛ برای بازگشایی اجباری است",
+  "@message476": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message477": "وضعیت، تاریخچه و اعلان به‌روز شد.",
+  "@message477": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message478": "اعمال تغییر وضعیت نمایشی",
+  "@message478": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message479": "خطا و بازیابی",
+  "@message479": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message480": "مخزن دارای خطای تمرینی",
+  "@message480": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message481": "بدون خطا",
+  "@message481": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message482": "پرونده‌ها",
+  "@message482": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message483": "نوبت‌ها",
+  "@message483": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message484": "پرداخت",
+  "@message484": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message485": "تأخیر نمایشی کوتاه",
+  "@message485": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message486": "۷۰۰ میلی‌ثانیه؛ قابل خاموش‌شدن",
+  "@message486": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message487": "نتیجه پرداخت ناموفق",
+  "@message487": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message488": "ساعت و اعلان",
+  "@message488": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message489": "زمان دمو یک روز جلو رفت.",
+  "@message489": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message490": "پیشروی زمان دمو: یک روز",
+  "@message490": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message491": "اعلان نمونه ایجاد شد.",
+  "@message491": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message492": "تولید اعلان نمونه",
+  "@message492": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message493": "آخرین رویدادهای محلی",
+  "@message493": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message494": "گزارش رویدادهای مصنوعی به‌صورت JSON کپی شد.",
+  "@message494": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message495": "کپی گزارش رویدادهای دمو",
+  "@message495": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message496": "بازنشانی",
+  "@message496": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message497": "تمام تغییرات این جلسه حذف و اطلاعات نمونه اولیه بازسازی می‌شوند.",
+  "@message497": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message498": "بازنشانی کامل دمو",
+  "@message498": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message499": "تمام پرونده‌ها، رأی‌ها، نوبت‌ها و گفت‌وگوهای ایجادشده پاک و داده پایه بازسازی می‌شود.",
+  "@message499": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message500": "بازنشانی کامل با تأیید",
+  "@message500": {
+    "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
+  },
+  "message501": "{p0} اعلان خوانده‌نشده",
+  "@message501": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message502": "فقط خوانده‌نشده‌ها",
+  "@message502": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart"
+  },
+  "message503": "رویدادهای من",
+  "@message503": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart"
+  },
+  "message504": "اعلان نمونه",
+  "@message504": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart"
+  },
+  "message505": "علامت‌گذاری همه به‌عنوان خوانده‌شده",
+  "@message505": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart"
+  },
+  "message506": "اعلانی در این فهرست نیست.",
+  "@message506": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart"
+  },
+  "message507": "حذف اعلان",
+  "@message507": {
+    "description": "UI and local simulator: lib/features/notifications/presentation/notifications_screen.dart"
+  },
+  "message508": "رسید درخواست",
+  "@message508": {
+    "description": "UI and local simulator: lib/features/services/presentation/receipt_screen.dart"
+  },
+  "message509": "رسید مجاز پیدا نشد.",
+  "@message509": {
+    "description": "UI and local simulator: lib/features/services/presentation/receipt_screen.dart"
+  },
+  "message510": "درخواست به‌صورت نمایشی ثبت شد",
+  "@message510": {
+    "description": "UI and local simulator: lib/features/services/presentation/receipt_screen.dart"
+  },
+  "message511": "عنوان",
+  "@message511": {
+    "description": "UI and local simulator: lib/features/services/presentation/receipt_screen.dart"
+  },
+  "message512": "تاریخ ثبت",
+  "@message512": {
+    "description": "UI and local simulator: lib/features/services/presentation/receipt_screen.dart"
+  },
+  "message513": "از نیاز شما تا یک مسیر روشن",
+  "@message513": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message514": "جست‌وجوی خدمات",
+  "@message514": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message515": "همه انواع",
+  "@message515": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message516": "درون‌برنامه‌ای",
+  "@message516": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message517": "یکپارچه نمایشی",
+  "@message517": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message518": "راهنمای مرجع",
+  "@message518": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message519": "مرتب‌سازی",
+  "@message519": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message520": "پربازدید",
+  "@message520": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message521": "الفبایی",
+  "@message521": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message522": "جدیدترین نمونه",
+  "@message522": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message523": "خدمات منطقه انتخابی",
+  "@message523": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message524": "{p0} خدمت نمونه",
+  "@message524": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message525": "خدمتی با این فیلتر پیدا نشد.",
+  "@message525": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message526": "پاک‌کردن فیلترها",
+  "@message526": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message527": "{p0}\n{p1} · نمایشی",
+  "@message527": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "message528": "خدمت پیدا نشد",
+  "@message528": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message529": "در نسخه واقعی، این مرحله به سامانه مرجع متصل می‌شود؛ اینجا به‌صورت محلی شبیه‌سازی شده است.",
+  "@message529": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message530": "خدمت تمرینی؛ این گواهی و هزینه هیچ اعتبار واقعی ندارد.",
+  "@message530": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message531": "مخاطبان",
+  "@message531": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message532": "زمان تقریبی",
+  "@message532": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message533": "هزینه نمونه",
+  "@message533": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message534": "رایگان در دمو",
+  "@message534": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message535": "شرایط و مدارک",
+  "@message535": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message536": "مسیر دریافت خدمت",
+  "@message536": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message537": "۱. بررسی شرایط\n۲. تکمیل اطلاعات\n۳. بازبینی و تأیید\n۴. رسید و پیگیری",
+  "@message537": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message538": "آیا اطلاعات به سامانه واقعی ارسال می‌شود؟",
+  "@message538": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message539": "خیر. تمام مراحل در همین دستگاه و با داده ساختگی اجرا می‌شوند.",
+  "@message539": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message540": "شروع درخواست نمایشی",
+  "@message540": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message541": "ورود به خدمت",
+  "@message541": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message542": "تکمیل با کمک دستیار",
+  "@message542": {
+    "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
+  },
+  "message543": "سد معبر",
+  "@message543": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message544": "سایر",
+  "@message544": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message545": "پیش‌نویس متعلق به شما پیدا نشد.",
+  "@message545": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message546": "منطقه نمونه *",
+  "@message546": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message547": "پیش‌نویس در دسترس نیست",
+  "@message547": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message548": "پیش‌نویس پیدا نشد",
+  "@message548": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message549": "این پیش‌نویس قبلاً ثبت شده است",
+  "@message549": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message550": "مشاهده همان پرونده",
+  "@message550": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message551": "پیش‌نویس لغو شده است",
+  "@message551": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message552": "موضوع",
+  "@message552": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message553": "مکان",
+  "@message553": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message554": "شرح و تصویر",
+  "@message554": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message555": "بازبینی و ثبت",
+  "@message555": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message556": "شرایط و عنوان",
+  "@message556": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message557": "اطلاعات درخواست",
+  "@message557": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message558": "منطقه و پیوست",
+  "@message558": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message559": "بازبینی و تأیید",
+  "@message559": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message560": "گزارش حادثه تمرینی",
+  "@message560": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message561": "ثبت پیشنهاد",
+  "@message561": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message562": "درخواست خدمت",
+  "@message562": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message563": "گام {p0} از {p1} · {p2}",
+  "@message563": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "message564": "این گزارش برای امدادرسانی واقعی ارسال نمی‌شود. فقط یک پرونده محلی تمرینی می‌سازد.",
+  "@message564": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message565": "ارسال پیشنهاد به معنی پذیرش یا الزام دستگاه به اجرا نیست.",
+  "@message565": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message566": "موضوع مشکل",
+  "@message566": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message567": "شرایط نمونه خدمت را خوانده‌ام.",
+  "@message567": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message568": "نقشه شماتیک؛ فاقد اعتبار مکانی. برای تعیین نقطه نمونه لمس کنید.",
+  "@message568": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message569": "انتخاب نقطه نمونه؛ نشانی متنی جایگزین در دسترس است",
+  "@message569": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message570": "افزودن تصویر نمونه",
+  "@message570": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message571": "تصویر گرافیکی محله ساختگی",
+  "@message571": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message572": "حذف پیوست",
+  "@message572": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message573": "مرجع پیشنهادی: {p0}",
+  "@message573": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message574": "این پیشنهاد بر اساس موضوع و منطقه نمونه است؛ تعیین صلاحیت رسمی نیست. برای اصلاح موضوع به گام قبل برگردید.",
+  "@message574": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message575": "پیوست‌ها",
+  "@message575": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message576": "پرداخت آزمایشی و رسید",
+  "@message576": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message577": "اطلاعات را بررسی و تأیید می‌کنم",
+  "@message577": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message578": "می‌دانم این گزارش برای امدادرسانی ارسال نمی‌شود.",
+  "@message578": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message579": "ادامه",
+  "@message579": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message580": "در حال ثبت…",
+  "@message580": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message581": "ثبت نهایی نمایشی",
+  "@message581": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message582": "گام قبل",
+  "@message582": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message583": "ذخیره پیش‌نویس و خروج",
+  "@message583": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message584": "حذف پیش‌نویس",
+  "@message584": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message585": "اطلاعات این پیش‌نویس حذف می‌شود.",
+  "@message585": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message586": "لغو و حذف پیش‌نویس",
+  "@message586": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message587": "تغییرات به‌طور خودکار در همین دستگاه ذخیره می‌شوند.",
+  "@message587": {
+    "description": "UI and local simulator: lib/features/services/presentation/application_screen.dart"
+  },
+  "message588": "خدمات یکجا",
+  "@message588": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message589": "پیگیری شفاف",
+  "@message589": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message590": "همراهی دستیار هوشمند",
+  "@message590": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message591": "خدمات و اطلاعات منطقه‌تان را در یک تجربه ساده پیدا کنید.",
+  "@message591": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message592": "هر درخواست یک پرونده دارد؛ مراحل رسیدگی را یکجا ببینید.",
+  "@message592": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message593": "نیازتان را بگویید، پیش‌نویس را بررسی کنید و با تأیید خودتان پیش بروید.",
+  "@message593": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message594": "درگاه یکپارچه خدمات شهروندی",
+  "@message594": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message595": "به نسخه نمایشی خوش آمدید",
+  "@message595": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message596": "تجربه‌ای یکپارچه برای زندگی شهروندی",
+  "@message596": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message597": "بعدی",
+  "@message597": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message598": "شروع تجربه",
+  "@message598": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message599": "قبلی",
+  "@message599": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message600": "رد کردن معرفی",
+  "@message600": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message601": "اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.",
+  "@message601": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message602": "شهروند نمونه",
+  "@message602": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message603": "ورود به نسخه نمایشی",
+  "@message603": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message604": "دولت من · نسخه ۱.۰",
+  "@message604": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message605": "نمونه اثبات مفهوم تجربه یکپارچه شهروندی",
+  "@message605": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message606": "رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند؛ همه شهروندان، خدمات، پرونده‌ها، مبلغ‌ها و محتوا ساختگی‌اند. دستیار یک شبیه‌ساز قطعی است. این برنامه برای استفاده عمومی واقعی آماده نیست و هیچ اتصال دولتی، پرداخت، احراز هویت یا امدادرسانی ندارد.",
+  "@message606": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message607": "چطور یک درخواست ثبت کنم؟",
+  "@message607": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message608": "خدمات را باز کنید، شرایط نمونه را بخوانید و فرم را تا بازبینی پیش ببرید. ثبت فقط پس از تأیید شما انجام می‌شود.",
+  "@message608": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message609": "اطلاعات من کجا می‌ماند؟",
+  "@message609": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message610": "تمام تغییرات فقط در پایگاه داده همین دستگاه نگهداری می‌شوند. خروج از نشست داده را پاک نمی‌کند؛ بازنشانی دمو آن را به داده اولیه برمی‌گرداند.",
+  "@message610": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message611": "چرا نقشه واقعی نیست؟",
+  "@message611": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message612": "نقشه شماتیک برای نمایش تعامل و انتخاب مرکز است و اعتبار مکانی، مسیریابی یا GPS ندارد.",
+  "@message612": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message613": "چگونه خطا را برطرف کنم؟",
+  "@message613": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message614": "در کنترل دمو، مخزن دارای خطای تمرینی را روی بدون خطا بگذارید و دوباره تلاش کنید.",
+  "@message614": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message615": "برای پیگیری خدمت و مشکل برنامه چه کنم؟",
+  "@message615": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message616": "وضعیت خدمت نمونه در کارتابل و کنار مرجع مسئول آن است. برای مشکل تجربه برنامه، راهنمای دمو و کنترل خطا را بررسی کنید؛ هیچ پیام پشتیبانی واقعی ارسال نمی‌شود.",
+  "@message616": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message617": "اجرای راهنمای سناریوی مدیریتی",
+  "@message617": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message618": "حریم خصوصی دمو",
+  "@message618": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message619": "مجوزهای متن‌باز",
+  "@message619": {
+    "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
+  },
+  "message620": "درگاه یکپارچه خدمات شهروندی — نسخه نمایشی",
+  "@message620": {
+    "description": "UI and local simulator: lib/main.dart"
+  },
+  "message621": "خواندن داده محلی انجام نشد. اطلاعات موجود حذف نشده‌اند.",
+  "@message621": {
+    "description": "UI and local simulator: lib/main.dart"
+  },
+  "message622": "رزرو نیازمند تأیید است.",
+  "@message622": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message623": "خدمت در این مرکز نمونه ارائه نمی‌شود.",
+  "@message623": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message624": "نوبت لغوشده را دوباره رزرو کنید.",
+  "@message624": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message625": "این بازه را قبلاً رزرو کرده‌اید.",
+  "@message625": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message626": "این بازه زمانی ظرفیت آزاد ندارد یا گذشته است.",
+  "@message626": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message627": "نوبت نمایشی رزرو شد",
+  "@message627": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message628": "زمان نوبت تغییر کرد",
+  "@message628": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message629": "لغو نوبت نیازمند تأیید است.",
+  "@message629": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message630": "نوبت نمایشی لغو شد",
+  "@message630": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message631": "ظرفیت نمونه آزاد شد.",
+  "@message631": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message632": "پرداخت آزمایشی نیازمند تأیید است.",
+  "@message632": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message633": "این پیش‌نویس هزینه نمونه قابل پرداخت ندارد.",
+  "@message633": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message634": "رسید پرداخت آزمایشی ثبت شد.",
+  "@message634": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message635": "پرداخت آزمایشی موفق",
+  "@message635": {
+    "description": "UI and local simulator: lib/data/booking_operations.dart"
+  },
+  "message636": "این پیش‌نویس قبلاً ثبت یا لغو شده است.",
+  "@message636": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message637": "حذف پیش‌نویس به تأیید نیاز دارد.",
+  "@message637": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message638": "درخواست ثبت‌شده را نمی‌توان به عنوان پیش‌نویس حذف کرد.",
+  "@message638": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message639": "یک منطقه نمونه انتخاب کنید.",
+  "@message639": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message640": "پیش از ثبت، اطلاعات و محدودیت نمایشی را تأیید کنید.",
+  "@message640": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message641": "این پیش‌نویس قابل ثبت نیست.",
+  "@message641": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message642": "فیلدهای ضروری را بررسی و تکمیل کنید.",
+  "@message642": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message643": "درخواست به‌صورت نمایشی ثبت شد.",
+  "@message643": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message644": "درخواست نمایشی ثبت شد",
+  "@message644": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message645": "پرداخت آزمایشی موفق به پرونده پیوست شد.",
+  "@message645": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message646": "درخواست به‌صورت نمایشی ثبت شد؛ پرونده و وضعیت زنده آن را مشاهده کنید.",
+  "@message646": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message647": "تکمیل توضیحات درخواست",
+  "@message647": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message648": "وضعیت پرونده در کنترل دمو تغییر کرد.",
+  "@message648": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message649": "وضعیت پرونده تغییر کرد",
+  "@message649": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message650": "این پرونده نیاز به تکمیل اطلاعات ندارد.",
+  "@message650": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message651": "توضیح تکمیلی باید بین ۱۰ تا ۱۰۰۰ نویسه باشد.",
+  "@message651": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message652": "توضیحات تکمیلی شهروند ثبت شد.",
+  "@message652": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message653": "توضیحات تکمیلی دریافت شد",
+  "@message653": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message654": "ارزیابی فقط برای پرونده پایان‌یافته با امتیاز ۱ تا ۵ مجاز است.",
+  "@message654": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message655": "پیش‌نویس قابل ویرایش نیست.",
+  "@message655": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message656": "تصویر نمونه محله",
+  "@message656": {
+    "description": "UI and local simulator: lib/data/case_operations.dart"
+  },
+  "message657": "نسخه داده محلی با این برنامه سازگار نیست.",
+  "@message657": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message658": "اطلاعات نمونه در دسترس نیست",
+  "@message658": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message659": "خواندن اطلاعات نمونه با خطای تمرینی روبه‌رو شد. داده‌های شما محفوظ است.",
+  "@message659": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message660": "برای این اقدام وارد نشست نمایشی شوید.",
+  "@message660": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message661": "زمان دمو فقط رو به جلو حرکت می‌کند.",
+  "@message661": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message662": "بازنشانی به تأیید نیاز دارد.",
+  "@message662": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message663": "اعلان نمونه تازه",
+  "@message663": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message664": "برای مرور مسیرهای نسخه نمایشی به خانه بروید.",
+  "@message664": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message665": "اطلاعات در داده‌های نمایشی پیدا نشد.",
+  "@message665": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message666": "این اطلاعات متعلق به نشست شما نیست.",
+  "@message666": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message667": "مخزن محلی دمو",
+  "@message667": {
+    "description": "UI and local simulator: lib/data/demo_repository.dart"
+  },
+  "message668": "پاسخ نظرسنجی نیازمند تأیید است.",
+  "@message668": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message669": "این نظرسنجی فعال نیست.",
+  "@message669": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message670": "یک گزینه انتخاب کنید.",
+  "@message670": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message671": "پاسخ شما قبلاً ثبت شده است.",
+  "@message671": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message672": "این اقدام نیازمند تأیید است.",
+  "@message672": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message673": "ظرفیت نمونه این برنامه تکمیل است.",
+  "@message673": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message674": "گفت‌وگوی تازه",
+  "@message674": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message675": "سلام! در نسخه نمایشی می‌توانم خدمت پیدا کنم، پیش‌نویس بسازم یا پرونده خودتان را پیگیری کنم.",
+  "@message675": {
+    "description": "UI and local simulator: lib/data/engagement_operations.dart"
+  },
+  "message676": "٠١٢٣٤٥٦٧٨٩",
+  "@message676": {
+    "description": "UI and local simulator: lib/domain/rules/rules.dart"
+  },
+  "message677": "این تغییر وضعیت در سناریوی نمایشی مجاز نیست؛ بازگشایی نیازمند توضیح است.",
+  "@message677": {
+    "description": "UI and local simulator: lib/domain/rules/rules.dart"
+  },
+  "message678": "این فیلد را تکمیل کنید.",
+  "@message678": {
+    "description": "UI and local simulator: lib/domain/rules/rules.dart"
+  },
+  "message679": "توضیح را کامل‌تر بنویسید؛ حداقل {p0} نویسه.",
+  "@message679": {
+    "description": "UI and local simulator: lib/domain/rules/rules.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message680": "متن بیش از حد مجاز است.",
+  "@message680": {
+    "description": "UI and local simulator: lib/domain/rules/rules.dart"
+  },
+  "message681": "اطلاعات کافی برای پیشنهاد مرجع وجود ندارد؛ نیازمند بررسی انسانی است.",
+  "@message681": {
+    "description": "UI and local simulator: lib/domain/rules/rules.dart"
+  },
+  "residenceIntent": "محل سکونت",
+  "@residenceIntent": {
+    "description": "Local assistant intent keyword for residential service discovery"
+  }
+}

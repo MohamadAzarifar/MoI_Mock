@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "project",
+    "id": "PRJ-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "بهسازی پیاده‌راه محله",
+    "regionId": "TEH-CITY-D06",
+    "progress": 65,
+    "status": "active",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "پروژه نمونه برای نمایش پیشرفت و پاسخ‌گویی محلی. درصدها شاخص تمرینی هستند.",
+    "milestones": [
+      "مطالعه نمونه",
+      "آغاز اجرای تمرینی",
+      "ارزیابی و پایان نمونه"
+    ]
+  },
+  {
+    "kind": "project",
+    "id": "PRJ-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "بازآفرینی بوستان کوچک",
+    "regionId": "TEH-CITY-D06",
+    "progress": 100,
+    "status": "completed",
+    "authorityId": "AUTH-TEH-MUN-D06",
+    "description": "پروژه نمونه برای نمایش پیشرفت و پاسخ‌گویی محلی. درصدها شاخص تمرینی هستند.",
+    "milestones": [
+      "مطالعه نمونه",
+      "آغاز اجرای تمرینی",
+      "ارزیابی و پایان نمونه"
+    ]
+  },
+  {
+    "kind": "project",
+    "id": "PRJ-003",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "نوسازی روشنایی معابر",
+    "regionId": "TEH-CITY-D02",
+    "progress": 40,
+    "status": "active",
+    "authorityId": "AUTH-CENTER",
+    "description": "پروژه نمونه برای نمایش پیشرفت و پاسخ‌گویی محلی. درصدها شاخص تمرینی هستند.",
+    "milestones": [
+      "مطالعه نمونه",
+      "آغاز اجرای تمرینی",
+      "ارزیابی و پایان نمونه"
+    ]
+  },
+  {
+    "kind": "project",
+    "id": "PRJ-004",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "بهسازی خانه محله",
+    "regionId": "ISF-CITY-D01",
+    "progress": 25,
+    "status": "active",
+    "authorityId": "AUTH-CENTER",
+    "description": "پروژه نمونه برای نمایش پیشرفت و پاسخ‌گویی محلی. درصدها شاخص تمرینی هستند.",
+    "milestones": [
+      "مطالعه نمونه",
+      "آغاز اجرای تمرینی",
+      "ارزیابی و پایان نمونه"
+    ]
+  }
+]
