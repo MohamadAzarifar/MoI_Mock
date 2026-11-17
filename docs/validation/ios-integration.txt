@@ -1,0 +1,17 @@
+00:00 +0: loading /Users/momos/Documents/ITOrbit/Products/MoI/mobile/integration_test/citizen_journeys_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           41.8s
+00:00 +0: J-01 login, explicit region selection and profile consistency
+00:03 +1: J-02 search, autosaved draft, review, one receipt and inbox
+00:16 +2: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:32 +3: J-04 action-required notification to validated supplement
+00:35 +4: J-05 booking, reschedule and cancellation conserve capacity
+00:43 +5: J-06 simulated failed payment retries to a unique receipt
+00:50 +6: J-07 map pin, center, project feedback and regional filtering
+00:55 +7: J-08 one poll response and a suggestion in activities and inbox
+01:04 +8: J-09 exercise warning, source guide and shelter map
+01:06 +9: J-10 public guides and administrative levels stay explicitly unofficial
+01:12 +10: J-11 resolved feedback is a single editable record
+01:16 +11: J-12 demo-injected failure, retry, recovery and reset
+01:26 +12: (tearDownAll)
+01:28 +12: All tests passed!

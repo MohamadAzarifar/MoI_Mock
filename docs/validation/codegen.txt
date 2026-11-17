@@ -1,0 +1,8 @@
+W These options have been removed and were ignored: --delete-conflicting-outputs
+  0s drift_dev on 204 inputs; integration_test/citizen_journeys_test.dart
+  8s drift_dev on 204 inputs: 1 output; spent 7s analyzing, 1s resolving; lib/app/app.dart
+  11s drift_dev on 204 inputs: 1 skipped, 42 output, 7 same; spent 9s analyzing, 2s resolving; tool/generate_catalog.dart
+  11s drift_dev on 204 inputs: 57 skipped, 84 output, 12 same, 51 no-op; spent 9s analyzing, 2s resolving
+  0s source_gen:combining_builder on 102 inputs; integration_test/citizen_journeys_test.dart
+  0s source_gen:combining_builder on 102 inputs: 63 skipped, 1 same, 38 no-op
+  Built with build_runner/aot in 12s; wrote 97 outputs.

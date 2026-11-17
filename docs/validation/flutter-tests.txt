@@ -1,0 +1,78 @@
+00:00 +0: loading /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart
+00:00 +0: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: Persian normalization covers Arabic letters, diacritics, digits and ZWNJ
+00:00 +1: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-01 discovers existing service and clarifies ambiguous requests
+00:00 +2: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-01 discovers existing service and clarifies ambiguous requests
+00:00 +3: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-01 discovers existing service and clarifies ambiguous requests
+00:00 +4: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: confirmation and incident acknowledgement are mandatory
+00:00 +5: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-02 respects refusal and uses shared validation before creating draft
+00:00 +6: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: discarding a proposal never submits it
+00:00 +7: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-03 reads latest authorized case and never guesses among several
+00:01 +8: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-03 reads latest authorized case and never guesses among several
+00:01 +9: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: poll vote is unique and results derived from votes
+00:01 +10: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-04 builds proposal, explicit submission creates one consistent case
+00:01 +11: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: AJ-04 builds proposal, explicit submission creates one consistent case
+00:01 +12: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: failed payment has no receipt and retry produces one success
+00:01 +13: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: reject and unsupported text never submit a case
+00:01 +14: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: owner isolation covers reads, writes, drafts and notifications
+00:01 +15: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: assistant needs local authenticated owner
+00:01 +16: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/assistant_test.dart: assistant needs local authenticated owner
+00:01 +17: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/unit/repository_test.dart: clock changes expiration without using wall clock
+00:01 +18: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:01 +19: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:01 +20: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:01 +21: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:01 +22: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:01 +23: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:01 +24: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:05 +25: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:05 +26: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:05 +27: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:05 +28: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:06 +29: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:06 +30: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:06 +31: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:06 +32: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:07 +33: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:07 +34: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:07 +35: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:08 +36: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:08 +37: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:08 +38: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:09 +39: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:09 +40: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:09 +41: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:10 +42: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:10 +43: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:10 +44: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:11 +45: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:11 +46: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:11 +47: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: narrow
+00:11 +48: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:12 +49: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:12 +50: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:12 +51: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:13 +52: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:13 +53: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:13 +54: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:14 +55: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:14 +56: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:14 +57: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-03 critical assistant report to receipt, case, event, notification and fresh status
+00:14 +58: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: large_text
+00:15 +59: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: large_text
+00:15 +60: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: large_text
+00:15 +61: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: large_text
+00:15 +62: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: large_text
+00:17 +63: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: large_text
+00:17 +64: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-06 simulated failed payment retries to a unique receipt
+00:18 +65: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: tablet
+00:20 +66: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: tablet
+00:22 +67: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: all routes render without overflow: tablet
+00:22 +68: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-09 exercise warning, source guide and shelter map
+00:23 +69: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: home exposes six domains and tab state is retained
+00:23 +70: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-10 public guides and administrative levels stay explicitly unofficial
+00:23 +71: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-10 public guides and administrative levels stay explicitly unofficial
+00:24 +72: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: forced repository failure recovers without losing data
+00:24 +73: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-11 resolved feedback is a single editable record
+00:25 +74: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/routes_test.dart: application validates input and blocks unchecked confirmation
+00:25 +75: /Users/momos/Documents/ITOrbit/Products/MoI/mobile/test/widget/journeys_test.dart: J-12 demo-injected failure, retry, recovery and reset
+00:26 +76: All tests passed!
