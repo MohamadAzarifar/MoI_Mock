@@ -1,0 +1,382 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:moi/core/localization/formatters.dart';
+import 'package:moi/data/demo_repository.dart';
+import 'package:moi/core/design_system/components.dart';
+import 'helpers.dart';
+
+void registerJourneys({Future<DemoRepository> Function()? create}) {
+  void journey(
+    String name,
+    Future<void> Function(WidgetTester, DemoRepository) body, {
+    String route = '/home',
+    bool signedIn = true,
+  }) {
+    testWidgets(name, (tester) async {
+      final repo = await mountApp(
+        tester,
+        route: route,
+        signedIn: signedIn,
+        create: create,
+      );
+      try {
+        await body(tester, repo);
+        expect(tester.takeException(), isNull);
+      } finally {
+        await unmountApp(tester, repo);
+      }
+    });
+  }
+
+  Future<void> chat(WidgetTester tester, String text) async {
+    for (var i = 0; i < 30; i++) {
+      await settle(tester);
+      if (tester
+              .widget<IconButton>(find.byKey(const Key('chat-send')))
+              .onPressed !=
+          null) {
+        break;
+      }
+    }
+    expect(
+      tester.widget<IconButton>(find.byKey(const Key('chat-send'))).onPressed,
+      isNotNull,
+    );
+    await tester.enterText(find.byKey(const Key('chat-input')), text);
+    await tapKey(tester, 'chat-send');
+  }
+
+  Future<void> finishForm(
+    WidgetTester tester, {
+    String title = 'درخواست اطلاعات محله',
+    String description = 'شرح کامل و ساختگی برای دریافت اطلاعات خدمات محلی',
+  }) async {
+    await tester.enterText(find.byKey(const Key('field-title')), title);
+    await tapText(tester, 'شرایط نمونه خدمت را خوانده‌ام.');
+    await tapKey(tester, 'next-step');
+    await tester.enterText(
+      find.byKey(const Key('field-description')),
+      description,
+    );
+    await tapKey(tester, 'next-step');
+    await tapKey(tester, 'next-step');
+    await tapKey(tester, 'confirm-draft');
+    await tapKey(tester, 'submit-draft');
+  }
+
+  journey(
+    'J-01 login, explicit region selection and profile consistency',
+    (tester, repo) async {
+      await tapKey(tester, 'login');
+      expect(find.text('انتخاب منطقه'), findsWidgets);
+      await tapText(tester, 'تهران، منطقه ۲');
+      expect(repo.regionId, 'TEH-CITY-D02');
+      expect(find.text('سلام، محمد'), findsOneWidget);
+      await go(tester, '/profile');
+      expect(find.text('محمد رضایی'), findsOneWidget);
+      expect(find.text('تهران، منطقه ۲'), findsWidgets);
+      expect(repo.profile!.text('residenceRegionId'), 'TEH-CITY-D06');
+    },
+    route: '/welcome',
+    signedIn: false,
+  );
+  journey('J-02 search, autosaved draft, review, one receipt and inbox', (
+    tester,
+    repo,
+  ) async {
+    final before = repo.myCases.length;
+    await go(tester, '/search');
+    await tester.enterText(find.byType(TextField).first, 'درخواست اطلاعات');
+    await settle(tester);
+    await tapKey(tester, 'search-service-SRV-002');
+    await tapKey(tester, 'start-service');
+    await tester.enterText(
+      find.byKey(const Key('field-title')),
+      'اطلاعات محله من',
+    );
+    await tapText(tester, 'شرایط نمونه خدمت را خوانده‌ام.');
+    await tapKey(tester, 'next-step');
+    await tester.enterText(
+      find.byKey(const Key('field-description')),
+      'درباره خدمات محله به اطلاعات نمونه نیاز دارم.',
+    );
+    await tapKey(tester, 'next-step');
+    await tapText(tester, 'ذخیره پیش‌نویس و خروج');
+    final d = repo.all('draft').firstWhere((d) => d.title == 'اطلاعات محله من');
+    await tapText(tester, 'اطلاعات محله من');
+    expect(
+      repo.get('draft', d.id)!.text('description'),
+      contains('اطلاعات نمونه'),
+    );
+    await tapKey(tester, 'next-step');
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('submit-draft')))
+          .onPressed,
+      isNull,
+    );
+    await tapKey(tester, 'confirm-draft');
+    await tapKey(tester, 'submit-draft');
+    final c = repo.caseById(repo.get('draft', d.id)!.text('caseId'))!;
+    expect(repo.myCases.length, before + 1);
+    expect(find.text(fa(c.id)), findsOneWidget);
+    await tapKey(tester, 'view-case');
+    expect(find.text(c.title), findsWidgets);
+    expect(repo.timeline(c.id).length, 1);
+    await go(tester, '/services/SRV-002/receipt?caseId=${c.id}');
+    expect(repo.myCases.length, before + 1);
+  });
+  journey(
+    'J-03 critical assistant report to receipt, case, event, notification and fresh status',
+    (tester, repo) async {
+      final before = repo.myCases.length;
+      await go(tester, '/assistant');
+      await chat(
+        tester,
+        'در خیابان ما چند روز است زباله‌ها جمع‌آوری نشده؛ باید به کجا اطلاع بدهم؟',
+      );
+      await tapText(tester, 'نشانی نمونه فاطمی');
+      await tapText(tester, 'تهران، منطقه ۶');
+      final conversation = repo.all('conversation').last;
+      final draft = repo.get('draft', conversation.text('pendingDraftId'))!;
+      expect(repo.myCases.length, before);
+      await tapText(tester, draft.title);
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('submit-draft')))
+            .onPressed,
+        isNull,
+      );
+      await tapKey(tester, 'confirm-draft');
+      await tapKey(tester, 'submit-draft');
+      final c = repo.caseById(repo.get('draft', draft.id)!.text('caseId'))!;
+      expect(c.text('authorityId'), 'AUTH-TEH-MUN-D06');
+      expect(repo.myCases.length, before + 1);
+      await tapKey(tester, 'view-case');
+      expect(find.text(fa(c.id)), findsWidgets);
+      await go(tester, '/demo');
+      await selectOption(
+        tester,
+        find.byKey(const Key('demo-case')),
+        '${c.title} · ${fa(c.id)}',
+      );
+      await selectOption(
+        tester,
+        find.byKey(const Key('demo-status')),
+        'در حال بررسی',
+      );
+      await tapText(tester, 'اعمال تغییر وضعیت نمایشی');
+      expect(repo.caseById(c.id)!.status, 'underReview');
+      expect(repo.timeline(c.id).last.status, 'underReview');
+      final notification = repo
+          .all('notification')
+          .lastWhere((n) => n.text('target') == '/inbox/${c.id}');
+      await go(tester, '/notifications');
+      await tapText(tester, notification.title);
+      expect(repo.get('notification', notification.id)!.flag('isRead'), true);
+      await go(tester, '/assistant');
+      await chat(tester, 'وضعیت ${c.id} چیست؟');
+      expect(repo.all('message').last.items('cards').first['id'], c.id);
+      await reveal(tester, find.text('در حال بررسی'));
+      expect(find.text('در حال بررسی'), findsWidgets);
+      expect(repo.myCases.length, before + 1);
+    },
+  );
+  journey('J-04 action-required notification to validated supplement', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/notifications');
+    await tapText(tester, 'اطلاعات تکمیلی لازم است');
+    await reveal(tester, find.byKey(const Key('supplement')));
+    await tester.enterText(
+      find.byKey(const Key('supplement')),
+      'اطلاعات تکمیلی ساختگی برای بررسی بهتر درخواست',
+    );
+    await tapText(tester, 'ثبت توضیحات تکمیلی');
+    expect(repo.caseById('CASE-DEMO-000112')!.status, 'underReview');
+    expect(
+      repo.timeline('CASE-DEMO-000112').last.text('type'),
+      'CaseInformationProvided',
+    );
+    expect(repo.get('notification', 'NTF-001')!.flag('isRead'), true);
+  });
+  journey('J-05 booking, reschedule and cancellation conserve capacity', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/area/centers/CTR-001');
+    await tapText(tester, 'رزرو نوبت در این مرکز');
+    await tapText(
+      tester,
+      displayDate(repo.get('slot', 'SLOT-001-1')!.text('startsAt'), time: true),
+    );
+    await tapText(tester, 'نوبت و ساختگی بودن آن را تأیید می‌کنم.');
+    await tapKey(tester, 'book-appointment');
+    final a = repo.all('appointment').last;
+    expect(repo.get('slot', 'SLOT-001-1')!.number('reserved'), 1);
+    await go(
+      tester,
+      '/appointments/new?appointmentId=${a.id}&centerId=CTR-001&serviceId=SRV-003',
+    );
+    await tapText(
+      tester,
+      displayDate(repo.get('slot', 'SLOT-001-2')!.text('startsAt'), time: true),
+    );
+    await tapText(tester, 'نوبت و ساختگی بودن آن را تأیید می‌کنم.');
+    await tapKey(tester, 'book-appointment');
+    expect(repo.get('appointment', a.id)!.status, 'rescheduled');
+    expect(repo.get('slot', 'SLOT-001-1')!.number('reserved'), 0);
+    await tapText(tester, 'لغو نوبت');
+    await tapText(tester, 'تأیید');
+    expect(repo.get('appointment', a.id)!.status, 'cancelled');
+    expect(repo.get('slot', 'SLOT-001-2')!.number('reserved'), 0);
+  });
+  journey('J-06 simulated failed payment retries to a unique receipt', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/services/SRV-015/apply');
+    await tester.enterText(
+      find.byKey(const Key('field-title')),
+      'گواهی تمرینی',
+    );
+    await tapText(tester, 'شرایط نمونه خدمت را خوانده‌ام.');
+    await tapKey(tester, 'next-step');
+    await tester.enterText(
+      find.byKey(const Key('field-description')),
+      'شرح درخواست گواهی با هزینه کاملاً آزمایشی',
+    );
+    await tapKey(tester, 'next-step');
+    await tapKey(tester, 'next-step');
+    await tapText(tester, 'پرداخت آزمایشی و رسید');
+    await tapText(tester, 'شبیه‌سازی نتیجه ناموفق');
+    await tapText(tester, 'پرداخت آزمایشی');
+    expect(repo.all('payment').last.status, 'failed');
+    expect(repo.all('payment').last.text('receiptNumber'), isEmpty);
+    await tapText(tester, 'شبیه‌سازی نتیجه ناموفق');
+    await tapText(tester, 'پرداخت آزمایشی');
+    expect(repo.all('payment').where((p) => p.status == 'success').length, 1);
+    expect(find.text('پرداخت آزمایشی موفق بود.'), findsOneWidget);
+  });
+  journey('J-07 map pin, center, project feedback and regional filtering', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/area/map');
+    await tester.tap(find.byTooltip(repo.name('center', 'CTR-001')));
+    await settle(tester);
+    await tapText(tester, 'مشاهده جزئیات');
+    expect(find.text(repo.name('center', 'CTR-001')), findsWidgets);
+    await go(tester, '/area/projects/PRJ-001');
+    await tapText(tester, 'ثبت پرسش یا بازخورد');
+    expect(find.byKey(const Key('field-title')), findsOneWidget);
+    await go(tester, '/area/selector');
+    await tapText(tester, 'تهران، منطقه ۲');
+    await go(tester, '/area');
+    expect(repo.local('center').length, 2);
+    expect(repo.local('project').single.id, 'PRJ-003');
+    expect(repo.myCases.length, 4);
+  });
+  journey('J-08 one poll response and a suggestion in activities and inbox', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/civic/polls/POLL-001');
+    await tapText(tester, 'فضای سبز');
+    await tapText(tester, 'ثبت پاسخ');
+    await tapText(tester, 'تأیید');
+    expect(
+      repo.all('vote').where((v) => v.text('pollId') == 'POLL-001').length,
+      1,
+    );
+    expect(find.text('ثبت پاسخ'), findsNothing);
+    await go(tester, '/civic/suggestions/new');
+    await finishForm(tester, title: 'پیشنهاد محله سبز');
+    final c = repo.myCases.firstWhere((c) => c.title == 'پیشنهاد محله سبز');
+    expect(c.text('caseType'), 'suggestion');
+    await go(tester, '/civic');
+    await tapText(tester, 'فعالیت‌های من');
+    await reveal(tester, find.text(c.title));
+    expect(find.text(c.title), findsOneWidget);
+  });
+  journey('J-09 exercise warning, source guide and shelter map', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/safety');
+    expect(
+      find.textContaining('مرجع اعلام وضعیت اضطراری نیست'),
+      findsOneWidget,
+    );
+    await go(tester, '/safety/alerts/ALERT-001');
+    expect(find.text('هشدار تمرینی'), findsOneWidget);
+    await tapText(tester, 'مشاهده راهنمای عمومی نمونه');
+    await tapText(tester, 'مراکز اسکان تمرینی');
+    expect(find.text('نقشه محلی'), findsOneWidget);
+    expect(repo.local('shelter'), isNotEmpty);
+    expect(find.byType(DemoLabel), findsWidgets);
+  });
+  journey(
+    'J-10 public guides and administrative levels stay explicitly unofficial',
+    (tester, repo) async {
+      await go(tester, '/public');
+      await tapText(tester, 'اطلاعات انتخابات');
+      expect(find.textContaining('مقررات معتبر انتخابات نیست'), findsWidgets);
+      await go(tester, '/public/immigration');
+      expect(find.textContaining('هیچ شماره گذرنامه'), findsOneWidget);
+      await go(tester, '/public/divisions');
+      for (final title in [
+        'ایران',
+        'استان تهران',
+        'شهرستان تهران',
+        'شهر تهران',
+        'تهران، منطقه ۶',
+      ]) {
+        await tapText(tester, title);
+      }
+      expect(find.text('منطقه شهری'), findsOneWidget);
+      await tapText(tester, 'انتخاب این منطقه برای نمایش محتوا');
+      expect(repo.regionId, 'TEH-CITY-D06');
+    },
+  );
+  journey('J-11 resolved feedback is a single editable record', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/inbox/CASE-DEMO-000097');
+    await tapText(tester, 'ذخیره ارزیابی');
+    expect(repo.all('feedback').length, 1);
+    await tapText(tester, 'ذخیره ارزیابی');
+    expect(repo.all('feedback').length, 1);
+    await go(tester, '/inbox?tab=closed');
+    await reveal(tester, find.text('پرسش درباره فضای سبز محله'));
+    expect(find.text('پرسش درباره فضای سبز محله'), findsOneWidget);
+  });
+  journey('J-12 demo-injected failure, retry, recovery and reset', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/demo');
+    await selectOption(
+      tester,
+      find.byType(DropdownButtonFormField<String>),
+      'پرونده‌ها',
+    );
+    await go(tester, '/inbox');
+    expect(find.text('تلاش دوباره'), findsOneWidget);
+    await tapText(tester, 'تلاش دوباره');
+    expect(find.text('اطلاعات بارگذاری نشد'), findsOneWidget);
+    await tapText(tester, 'رفع خطای تمرینی');
+    expect(find.text('کارتابل من'), findsOneWidget);
+    expect(repo.myCases.length, 4);
+    await go(tester, '/demo');
+    await tapText(tester, 'پیشروی زمان دمو: یک روز');
+    expect(repo.clock.offsetMinutes, 1440);
+    await tapText(tester, 'بازنشانی کامل با تأیید');
+    await tapText(tester, 'تأیید');
+    expect(repo.clock.offsetMinutes, 0);
+    expect(repo.myCases.length, 4);
+    expect(find.text('سلام، محمد'), findsOneWidget);
+  });
+}
