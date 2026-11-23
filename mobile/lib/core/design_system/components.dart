@@ -238,7 +238,7 @@ class InfoCard extends StatelessWidget {
                 if (trailing != null)
                   trailing!
                 else if (onTap != null)
-                  const Icon(Icons.chevron_left),
+                  const Icon(Icons.chevron_right),
               ],
             ),
             if (child != null) ...[const SizedBox(height: 14), child!],
