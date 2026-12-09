@@ -285,6 +285,11 @@ class AppShell extends ConsumerWidget {
           ),
           actions: [
             IconButton(
+              tooltip: L.message171,
+              onPressed: () => context.push('/search'),
+              icon: const Icon(Icons.search),
+            ),
+            IconButton(
               tooltip: L.message043,
               onPressed: () => context.push('/notifications'),
               icon: Badge(
@@ -300,22 +305,29 @@ class AppShell extends ConsumerWidget {
             ),
           ],
         ),
-        body: Row(
+        body: Column(
           children: [
-            if (wide)
-              NavigationRail(
-                selectedIndex: shell.currentIndex,
-                labelType: NavigationRailLabelType.all,
-                onDestinationSelected: (i) => shell.goBranch(i),
-                destinations: List.generate(
-                  5,
-                  (i) => NavigationRailDestination(
-                    icon: Icon(icons[i]),
-                    label: Text(labels[i]),
-                  ),
-                ),
+            const DemoBanner(),
+            Expanded(
+              child: Row(
+                children: [
+                  if (wide)
+                    NavigationRail(
+                      selectedIndex: shell.currentIndex,
+                      labelType: NavigationRailLabelType.all,
+                      onDestinationSelected: (i) => shell.goBranch(i),
+                      destinations: List.generate(
+                        5,
+                        (i) => NavigationRailDestination(
+                          icon: Icon(icons[i]),
+                          label: Text(labels[i]),
+                        ),
+                      ),
+                    ),
+                  Expanded(child: shell),
+                ],
               ),
-            Expanded(child: shell),
+            ),
           ],
         ),
         bottomNavigationBar: wide

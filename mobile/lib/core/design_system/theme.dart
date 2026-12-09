@@ -5,6 +5,68 @@ abstract final class Brand {
   static const teal = Color(0xFF0D9488);
   static const page = Color(0xFFF6F8FB);
   static const ink = Color(0xFF18283D);
+  static const success = Color(0xFF15803D);
+  static const warning = Color(0xFFB45309);
+  static const danger = Color(0xFFB91C1C);
+  static const spaceXs = 4.0;
+  static const spaceSm = 8.0;
+  static const spaceMd = 12.0;
+  static const spaceLg = 16.0;
+  static const spaceXl = 24.0;
+  static const radiusSm = 8.0;
+  static const radiusMd = 12.0;
+  static const radiusLg = 16.0;
+  static const radiusXl = 24.0;
+}
+
+@immutable
+class BrandTokens extends ThemeExtension<BrandTokens> {
+  const BrandTokens({
+    required this.success,
+    required this.warning,
+    required this.danger,
+    required this.ink,
+  });
+
+  final Color success, warning, danger, ink;
+
+  static const light = BrandTokens(
+    success: Brand.success,
+    warning: Brand.warning,
+    danger: Brand.danger,
+    ink: Brand.ink,
+  );
+
+  static const dark = BrandTokens(
+    success: Color(0xFF4ADE80),
+    warning: Color(0xFFFBBF24),
+    danger: Color(0xFFF87171),
+    ink: Color(0xFFE8EEF7),
+  );
+
+  @override
+  BrandTokens copyWith({
+    Color? success,
+    Color? warning,
+    Color? danger,
+    Color? ink,
+  }) => BrandTokens(
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+    danger: danger ?? this.danger,
+    ink: ink ?? this.ink,
+  );
+
+  @override
+  BrandTokens lerp(ThemeExtension<BrandTokens>? other, double t) {
+    if (other is! BrandTokens) return this;
+    return BrandTokens(
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      danger: Color.lerp(danger, other.danger, t)!,
+      ink: Color.lerp(ink, other.ink, t)!,
+    );
+  }
 }
 
 ThemeData appTheme({bool dark = false, bool highContrast = false}) {
@@ -22,6 +84,7 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
     colorScheme: scheme,
     fontFamily: 'Vazirmatn',
     scaffoldBackgroundColor: dark ? const Color(0xFF101D2B) : Brand.page,
+    extensions: [dark ? BrandTokens.dark : BrandTokens.light],
     textTheme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light)
         .textTheme
         .apply(fontFamily: 'Vazirmatn')
@@ -51,7 +114,7 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
       color: scheme.surface,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(Brand.radiusLg),
         side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .5)),
       ),
     ),
@@ -60,7 +123,7 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
       fillColor: scheme.surface,
       contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(Brand.radiusMd),
         borderSide: BorderSide(color: scheme.outlineVariant),
       ),
     ),
@@ -68,19 +131,27 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 50),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Brand.radiusMd),
+        ),
+        disabledBackgroundColor: scheme.onSurface.withValues(alpha: .18),
+        disabledForegroundColor: scheme.onSurface.withValues(alpha: .55),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Brand.radiusMd),
+        ),
       ),
     ),
     chipTheme: ChipThemeData(
       side: BorderSide.none,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Brand.radiusSm + 2),
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       height: 76,

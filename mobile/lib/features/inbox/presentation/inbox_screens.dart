@@ -2,6 +2,7 @@ import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
 import '../../../domain/rules/rules.dart';
@@ -21,6 +22,13 @@ class _InboxScreenState extends State<InboxScreen> {
   void didUpdateWidget(covariant InboxScreen old) {
     super.didUpdateWidget(old);
     if (old.initialTab != widget.initialTab) tab = widget.initialTab;
+  }
+
+  int get filterCount {
+    var n = 0;
+    if (kind != 'all') n++;
+    if (!newest) n++;
+    return n;
   }
 
   @override
@@ -65,6 +73,19 @@ class _InboxScreenState extends State<InboxScreen> {
                 ).contains(normalizePersian(query)),
           )
           .toList();
+      final kindLabels = const {
+        'serviceApplication': L.message038,
+        'localIssue': L.message269,
+        'suggestion': L.message270,
+        'incidentDemo': L.message271,
+        'assistedApplication': L.message272,
+      };
+      final activeChips = <(String, VoidCallback)>[
+        if (kind != 'all')
+          (kindLabels[kind]!, () => setState(() => kind = 'all')),
+        if (!newest)
+          (L.message691, () => setState(() => newest = true)),
+      ];
       return PageFrame(
         title: L.message262,
         subtitle: L.message263,
@@ -96,24 +117,58 @@ class _InboxScreenState extends State<InboxScreen> {
             onSelect: (v) => setState(() => tab = v),
           ),
           SearchBox(onChanged: (v) => setState(() => query = v)),
-          ChoiceStrip(
-            values: const {
-              'all': L.message268,
-              'serviceApplication': L.message038,
-              'localIssue': L.message269,
-              'suggestion': L.message270,
-              'incidentDemo': L.message271,
-              'assistedApplication': L.message272,
-            },
-            selected: kind,
-            onSelect: (v) => setState(() => kind = v),
+          Row(
+            children: [
+              FilterButton(
+                activeCount: filterCount,
+                onPressed: () {
+                  var draftKind = kind;
+                  var draftNewest = newest;
+                  showFilterSheet(
+                    context: context,
+                    title: L.message682,
+                    onReset: () => setState(() {
+                      kind = 'all';
+                      newest = true;
+                    }),
+                    onApply: () => setState(() {
+                      kind = draftKind;
+                      newest = draftNewest;
+                    }),
+                    children: [
+                      StatefulBuilder(
+                        builder: (context, setSheet) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            ChoiceStrip(
+                              values: const {
+                                'all': L.message268,
+                                'serviceApplication': L.message038,
+                                'localIssue': L.message269,
+                                'suggestion': L.message270,
+                                'incidentDemo': L.message271,
+                                'assistedApplication': L.message272,
+                              },
+                              selected: draftKind,
+                              onSelect: (v) => setSheet(() => draftKind = v),
+                            ),
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text(L.message273),
+                              value: draftNewest,
+                              onChanged: (v) =>
+                                  setSheet(() => draftNewest = v),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ],
           ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text(L.message273),
-            value: newest,
-            onChanged: (v) => setState(() => newest = v),
-          ),
+          ActiveFilterChips(chips: activeChips),
           if (tab == 'drafts') ...[
             if (drafts.isEmpty) const EmptyState(message: L.message274),
             for (final d in drafts)
@@ -169,12 +224,16 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
           .all('feedback')
           .where((e) => e.text('caseId') == c.id)
           .firstOrNull;
+      final events = repo.timeline(c.id);
       return PageFrame(
         title: c.title,
         subtitle: fa(c.id),
         assistant: false,
         children: [
-          StatusChip(c.status),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: StatusChip(c.status),
+          ),
           KeyValue(L.message279, repo.name('authority', c.text('authorityId'))),
           KeyValue(L.message280, repo.name('region', c.regionId)),
           KeyValue(L.message255, c.text('description')),
@@ -186,6 +245,8 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
               title: L.message283,
               subtitle: c.text('actionDescription'),
               icon: Icons.error_outline,
+              color: Brand.warning,
+              borderColor: Brand.warning.withValues(alpha: .45),
               child: Form(
                 key: form,
                 child: Column(
@@ -226,12 +287,18 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
           if (c.text('supplement').isNotEmpty)
             KeyValue(L.message288, c.text('supplement')),
           const SectionTitle(L.message289),
-          for (final event in repo.timeline(c.id))
-            InfoCard(
-              title: statusLabel(event.status),
+          for (var i = 0; i < events.length; i++)
+            TimelineEventCard(
+              title: statusLabel(events[i].status),
               subtitle:
-                  '${event.text('message')}\n${displayDate(event.text('occurredAt'), time: true)}\n${repo.name('authority', event.text('authorityId'))}',
-              icon: Icons.timeline,
+                  '${events[i].text('message')}\n${displayDate(events[i].text('occurredAt'), time: true)}\n${repo.name('authority', events[i].text('authorityId'))}',
+              isFirst: i == 0,
+              isLast: i == events.length - 1,
+              accent: events[i].status == 'actionRequired'
+                  ? Brand.warning
+                  : events[i].status == 'resolved'
+                  ? Brand.success
+                  : null,
             ),
           const SectionTitle(L.message290),
           if (c.items('attachments').isEmpty) const Text(L.message291),

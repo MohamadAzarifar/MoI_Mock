@@ -26,27 +26,28 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         title: L.message003,
         subtitle: L.message594,
         assistant: false,
+        showDemoLabel: true,
         children: [
           Container(
-            padding: const EdgeInsets.all(40),
+            padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
               color: Brand.primary,
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(Brand.radiusXl),
             ),
             child: Column(
               children: [
-                const Icon(Icons.hub_outlined, size: 88, color: Colors.white),
-                const SizedBox(height: 24),
+                const Icon(Icons.hub_outlined, size: 72, color: Colors.white),
+                const SizedBox(height: 18),
                 Text(
                   onboarding ? titles[slide] : L.message595,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 Text(
                   onboarding ? descriptions[slide] : L.message596,
                   textAlign: TextAlign.center,

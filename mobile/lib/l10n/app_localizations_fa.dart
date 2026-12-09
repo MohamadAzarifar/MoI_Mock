@@ -2191,5 +2191,54 @@ class AppLocalizationsFa extends AppLocalizations {
       'اطلاعات کافی برای پیشنهاد مرجع وجود ندارد؛ نیازمند بررسی انسانی است.';
 
   @override
+  String get message682 => 'فیلترها';
+
+  @override
+  String get message683 => 'اعمال فیلتر';
+
+  @override
+  String get message684 => 'حذف فیلترها';
+
+  @override
+  String get message685 => 'نیازمند توجه شما';
+
+  @override
+  String get message686 => 'ادامه دهید';
+
+  @override
+  String message687(String p0) {
+    return 'به‌خاطر منطقه $p0 نمایش داده می‌شود';
+  }
+
+  @override
+  String get message688 => 'کاوش';
+
+  @override
+  String get message689 =>
+      'برای فعال‌شدن ثبت نهایی، تأیید اطلاعات را علامت بزنید';
+
+  @override
+  String get message690 => 'نزدیک شما';
+
+  @override
+  String get message691 => 'مرتب‌سازی از قدیم به جدید';
+
+  @override
+  String get message692 => 'پیش‌نویس ناتمام';
+
+  @override
+  String get message693 => 'فیلترهای فعال';
+
+  @override
+  String get message694 => 'فقط منطقه من';
+
+  @override
+  String get message695 => 'همه انواع تحویل';
+
+  @override
   String get residenceIntent => 'محل سکونت';
+
+  @override
+  String get message696 =>
+      'برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید';
 }

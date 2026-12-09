@@ -2945,8 +2945,73 @@
   "@message681": {
     "description": "UI and local simulator: lib/domain/rules/rules.dart"
   },
+  "message682": "فیلترها",
+  "@message682": {
+    "description": "UX redesign copy"
+  },
+  "message683": "اعمال فیلتر",
+  "@message683": {
+    "description": "UX redesign copy"
+  },
+  "message684": "حذف فیلترها",
+  "@message684": {
+    "description": "UX redesign copy"
+  },
+  "message685": "نیازمند توجه شما",
+  "@message685": {
+    "description": "UX redesign copy"
+  },
+  "message686": "ادامه دهید",
+  "@message686": {
+    "description": "UX redesign copy"
+  },
+  "message687": "به‌خاطر منطقه {p0} نمایش داده می‌شود",
+  "@message687": {
+    "description": "Personalization hint with region name",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message688": "کاوش",
+  "@message688": {
+    "description": "UX redesign copy"
+  },
+  "message689": "برای فعال‌شدن ثبت نهایی، تأیید اطلاعات را علامت بزنید",
+  "@message689": {
+    "description": "UX redesign copy"
+  },
+  "message690": "نزدیک شما",
+  "@message690": {
+    "description": "UX redesign copy"
+  },
+  "message691": "مرتب‌سازی از قدیم به جدید",
+  "@message691": {
+    "description": "UX redesign copy"
+  },
+  "message692": "پیش‌نویس ناتمام",
+  "@message692": {
+    "description": "UX redesign copy"
+  },
+  "message693": "فیلترهای فعال",
+  "@message693": {
+    "description": "UX redesign copy"
+  },
+  "message694": "فقط منطقه من",
+  "@message694": {
+    "description": "UX redesign copy"
+  },
+  "message695": "همه انواع تحویل",
+  "@message695": {
+    "description": "UX redesign copy"
+  },
   "residenceIntent": "محل سکونت",
   "@residenceIntent": {
     "description": "Local assistant intent keyword for residential service discovery"
+  },
+  "message696": "برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید",
+  "@message696": {
+    "description": "UX helper for disabled next on step 0"
   }
 }

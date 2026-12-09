@@ -11,6 +11,20 @@ import 'theme.dart';
 
 const demoDisclaimer = L.message001;
 
+class NavChevron extends StatelessWidget {
+  const NavChevron({super.key, this.size = 22, this.color});
+  final double size;
+  final Color? color;
+  @override
+  Widget build(BuildContext context) => Icon(
+    Directionality.of(context) == TextDirection.rtl
+        ? Icons.chevron_left
+        : Icons.chevron_right,
+    size: size,
+    color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
+  );
+}
+
 class DemoLabel extends StatelessWidget {
   const DemoLabel({super.key, this.text = demoDisclaimer, this.danger = false});
   final String text;
@@ -18,14 +32,14 @@ class DemoLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.all(Brand.spaceMd),
     decoration: BoxDecoration(
       color: danger
           ? Theme.of(context).colorScheme.errorContainer
           : Theme.of(
               context,
             ).colorScheme.secondaryContainer.withValues(alpha: .45),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(Brand.radiusMd),
     ),
     child: Text(
       text,
@@ -40,6 +54,47 @@ class DemoLabel extends StatelessWidget {
   );
 }
 
+class DemoBanner extends StatelessWidget {
+  const DemoBanner({super.key, this.text = demoDisclaimer});
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.secondaryContainer.withValues(alpha: .55),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Brand.spaceLg,
+          vertical: Brand.spaceSm,
+        ),
+        child: Text(
+          text,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 11,
+            height: 1.45,
+            color: scheme.onSurface.withValues(alpha: .85),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class PersonalizationHint extends StatelessWidget {
+  const PersonalizationHint(this.regionName, {super.key});
+  final String regionName;
+  @override
+  Widget build(BuildContext context) => Text(
+    L.message687(regionName),
+    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      height: 1.5,
+    ),
+  );
+}
+
 class PageFrame extends StatelessWidget {
   const PageFrame({
     super.key,
@@ -49,12 +104,16 @@ class PageFrame extends StatelessWidget {
     this.actions = const [],
     this.scrollKey,
     this.assistant = true,
+    this.showDemoLabel = false,
+    this.padding,
   });
   final String title;
   final String? subtitle;
   final List<Widget> children, actions;
   final String? scrollKey;
   final bool assistant;
+  final bool showDemoLabel;
+  final EdgeInsetsGeometry? padding;
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Align(
@@ -63,7 +122,14 @@ class PageFrame extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 840),
         child: ListView(
           key: PageStorageKey(scrollKey ?? title),
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 24),
+          padding:
+              padding ??
+              const EdgeInsetsDirectional.fromSTEB(
+                Brand.spaceLg,
+                20,
+                Brand.spaceLg,
+                Brand.spaceXl,
+              ),
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +162,7 @@ class PageFrame extends StatelessWidget {
             const SizedBox(height: 20),
             for (final child in children) ...[
               child,
-              const SizedBox(height: 16),
+              const SizedBox(height: Brand.spaceLg),
             ],
             if (assistant)
               TextButton.icon(
@@ -106,7 +172,7 @@ class PageFrame extends StatelessWidget {
                 icon: const Icon(Icons.auto_awesome_outlined),
                 label: const Text(L.message002),
               ),
-            const DemoLabel(),
+            if (showDemoLabel) const DemoLabel(),
           ],
         ),
       ),
@@ -145,7 +211,12 @@ class DetailScaffold extends StatelessWidget {
         ),
       ],
     ),
-    body: child,
+    body: Column(
+      children: [
+        const DemoBanner(),
+        Expanded(child: child),
+      ],
+    ),
   );
 }
 
@@ -158,7 +229,7 @@ class SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) => Wrap(
     alignment: WrapAlignment.spaceBetween,
     crossAxisAlignment: WrapCrossAlignment.center,
-    spacing: 16,
+    spacing: Brand.spaceLg,
     children: [
       Text(
         title,
@@ -181,72 +252,197 @@ class InfoCard extends StatelessWidget {
     this.trailing,
     this.child,
     this.color,
+    this.borderColor,
   });
   final String title;
   final String? subtitle;
   final IconData icon;
   final VoidCallback? onTap;
   final Widget? trailing, child;
-  final Color? color;
+  final Color? color, borderColor;
   @override
-  Widget build(BuildContext context) => Card(
-    child: InkWell(
-      borderRadius: BorderRadius.circular(16),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: (color ?? Brand.primary).withValues(alpha: .09),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: color ?? Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          subtitle!,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodySmall?.copyWith(height: 1.6),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (trailing != null)
-                  trailing!
-                else if (onTap != null)
-                  const Icon(Icons.chevron_right),
-              ],
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      shape: borderColor == null
+          ? null
+          : RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Brand.radiusLg),
+              side: BorderSide(color: borderColor!, width: 1.2),
             ),
-            if (child != null) ...[const SizedBox(height: 14), child!],
-          ],
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Brand.radiusLg),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(Brand.spaceLg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: (color ?? Brand.primary).withValues(alpha: .09),
+                      borderRadius: BorderRadius.circular(Brand.radiusMd),
+                    ),
+                    child: Icon(
+                      icon,
+                      color: color ?? scheme.primary,
+                    ),
+                  ),
+                  const SizedBox(width: Brand.spaceMd),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: Brand.spaceXs),
+                          Text(
+                            subtitle!,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodySmall?.copyWith(height: 1.6),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (trailing != null)
+                    trailing!
+                  else if (onTap != null)
+                    const NavChevron(),
+                ],
+              ),
+              if (child != null) ...[
+                const SizedBox(height: 14),
+                child!,
+              ],
+            ],
+          ),
         ),
       ),
-    ),
+    );
+  }
+}
+
+class ServiceTile extends StatelessWidget {
+  const ServiceTile({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.onTap,
+  });
+  final String title, subtitle;
+  final IconData icon;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => InfoCard(
+    title: title,
+    subtitle: subtitle,
+    icon: icon,
+    onTap: onTap,
   );
+}
+
+class DomainTile extends StatelessWidget {
+  const DomainTile({
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.onTap,
+    this.subtitle,
+    this.color,
+    this.tall = false,
+  });
+  final String title;
+  final String? subtitle;
+  final IconData icon;
+  final VoidCallback onTap;
+  final Color? color;
+  final bool tall;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final accent = color ?? scheme.primary;
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Brand.radiusLg),
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.all(tall ? 18 : Brand.spaceLg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: tall ? 48 : 40,
+                height: tall ? 48 : 40,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: .1),
+                  borderRadius: BorderRadius.circular(Brand.radiusMd),
+                ),
+                child: Icon(icon, color: accent),
+              ),
+              SizedBox(height: tall ? Brand.spaceMd : Brand.spaceSm),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  subtitle!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AlertBanner extends StatelessWidget {
+  const AlertBanner({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.expired = false,
+  });
+  final String title, subtitle;
+  final VoidCallback onTap;
+  final bool expired;
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    return InfoCard(
+      title: title,
+      subtitle: subtitle,
+      icon: Icons.shield_outlined,
+      color: expired ? tokens.warning : tokens.danger,
+      borderColor: (expired ? tokens.warning : tokens.danger).withValues(
+        alpha: .45,
+      ),
+      onTap: onTap,
+    );
+  }
 }
 
 class StatusChip extends StatelessWidget {
@@ -273,17 +469,161 @@ class CaseCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(repositoryProvider);
-    return InfoCard(
-      title: entity.title,
-      subtitle:
-          '${fa(entity.id)}\n${repo.name('authority', entity.text('authorityId'))}\n${displayDate(entity.text('updatedAt'))}',
-      icon: Icons.folder_outlined,
-      onTap: () => context.push('/inbox/${entity.id}'),
-      child: Wrap(
-        spacing: 8,
+    final tokens = Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    final urgent = entity.status == 'actionRequired';
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Brand.radiusLg),
+        side: BorderSide(
+          color: urgent
+              ? tokens.warning.withValues(alpha: .55)
+              : Theme.of(context).colorScheme.outlineVariant.withValues(
+                  alpha: .5,
+                ),
+          width: urgent ? 1.2 : 1,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Brand.radiusLg),
+        onTap: () => context.push('/inbox/${entity.id}'),
+        child: Padding(
+          padding: const EdgeInsets.all(Brand.spaceLg),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: (urgent ? tokens.warning : Brand.primary).withValues(
+                    alpha: .1,
+                  ),
+                  borderRadius: BorderRadius.circular(Brand.radiusMd),
+                ),
+                child: Icon(
+                  Icons.folder_outlined,
+                  color: urgent ? tokens.warning : Brand.primary,
+                ),
+              ),
+              const SizedBox(width: Brand.spaceMd),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      entity.title,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    StatusChip(entity.status),
+                    const SizedBox(height: 6),
+                    Text(
+                      '${repo.name('authority', entity.text('authorityId'))} · ${displayDate(entity.text('updatedAt'))}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      fa(entity.id),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    if (urgent) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        L.message006,
+                        style: TextStyle(
+                          color: tokens.warning,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const NavChevron(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class TimelineEventCard extends StatelessWidget {
+  const TimelineEventCard({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.isFirst,
+    required this.isLast,
+    this.accent,
+  });
+  final String title, subtitle;
+  final bool isFirst, isLast;
+  final Color? accent;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = accent ?? scheme.primary;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          StatusChip(entity.status),
-          if (entity.status == 'actionRequired') const Text(L.message006),
+          SizedBox(
+            width: 28,
+            child: Column(
+              children: [
+                Container(
+                  width: 12,
+                  height: 12,
+                  margin: const EdgeInsets.only(top: 4),
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                if (!isLast)
+                  Expanded(
+                    child: Container(
+                      width: 2,
+                      margin: const EdgeInsets.symmetric(vertical: 4),
+                      color: scheme.outlineVariant,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: Brand.spaceSm),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(bottom: isLast ? 0 : Brand.spaceLg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      height: 1.55,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -342,6 +682,46 @@ class SearchBox extends StatelessWidget {
   );
 }
 
+class HomeSearchField extends StatelessWidget {
+  const HomeSearchField({super.key, this.onTap});
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Brand.radiusMd),
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Brand.radiusMd),
+        onTap: onTap ?? () => context.push('/search'),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Brand.spaceLg,
+            vertical: 14,
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.search, color: scheme.onSurfaceVariant),
+              const SizedBox(width: Brand.spaceMd),
+              Expanded(
+                child: Text(
+                  L.message171,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class ChoiceStrip extends StatelessWidget {
   const ChoiceStrip({
     super.key,
@@ -354,8 +734,8 @@ class ChoiceStrip extends StatelessWidget {
   final ValueChanged<String> onSelect;
   @override
   Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 4,
+    spacing: Brand.spaceSm,
+    runSpacing: Brand.spaceXs,
     children: values.entries
         .map(
           (e) => ChoiceChip(
@@ -366,6 +746,270 @@ class ChoiceStrip extends StatelessWidget {
         )
         .toList(),
   );
+}
+
+class FilterButton extends StatelessWidget {
+  const FilterButton({
+    super.key,
+    required this.onPressed,
+    this.activeCount = 0,
+  });
+  final VoidCallback onPressed;
+  final int activeCount;
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    onPressed: onPressed,
+    icon: Badge(
+      isLabelVisible: activeCount > 0,
+      label: Text(fa(activeCount)),
+      child: const Icon(Icons.tune, size: 20),
+    ),
+    label: const Text(L.message682),
+  );
+}
+
+class ActiveFilterChips extends StatelessWidget {
+  const ActiveFilterChips({super.key, required this.chips});
+  final List<(String, VoidCallback)> chips;
+  @override
+  Widget build(BuildContext context) {
+    if (chips.isEmpty) return const SizedBox.shrink();
+    return Wrap(
+      spacing: Brand.spaceSm,
+      runSpacing: Brand.spaceXs,
+      children: [
+        for (final chip in chips)
+          InputChip(
+            label: Text(chip.$1),
+            onDeleted: chip.$2,
+            deleteIconColor: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+      ],
+    );
+  }
+}
+
+Future<void> showFilterSheet({
+  required BuildContext context,
+  required String title,
+  required List<Widget> children,
+  VoidCallback? onReset,
+  VoidCallback? onApply,
+}) {
+  final scheme = Theme.of(context).colorScheme;
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: scheme.surface.withValues(alpha: .97),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(Brand.radiusXl),
+      ),
+    ),
+    builder: (context) => SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: Brand.spaceLg,
+          right: Brand.spaceLg,
+          top: Brand.spaceLg,
+          bottom: MediaQuery.viewInsetsOf(context).bottom + Brand.spaceLg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: Brand.spaceMd),
+                decoration: BoxDecoration(
+                  color: scheme.outlineVariant,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ),
+            ),
+            Text(
+              title,
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: Brand.spaceLg),
+            ...[
+              for (final child in children) ...[
+                child,
+                const SizedBox(height: Brand.spaceLg),
+              ],
+            ],
+            Row(
+              children: [
+                if (onReset != null)
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        onReset();
+                        Navigator.pop(context);
+                      },
+                      child: const Text(L.message684),
+                    ),
+                  ),
+                if (onReset != null && onApply != null)
+                  const SizedBox(width: Brand.spaceSm),
+                if (onApply != null)
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () {
+                        onApply();
+                        Navigator.pop(context);
+                      },
+                      child: const Text(L.message683),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class StickyCtaBar extends StatelessWidget {
+  const StickyCtaBar({
+    super.key,
+    required this.primary,
+    this.secondary,
+    this.helper,
+  });
+  final Widget primary;
+  final Widget? secondary;
+  final Widget? helper;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surface,
+      elevation: 0,
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: scheme.outlineVariant)),
+        ),
+        padding: const EdgeInsets.fromLTRB(
+          Brand.spaceLg,
+          Brand.spaceMd,
+          Brand.spaceLg,
+          Brand.spaceLg,
+        ),
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (helper != null) ...[
+                helper!,
+                const SizedBox(height: Brand.spaceSm),
+              ],
+              primary,
+              if (secondary != null) ...[
+                const SizedBox(height: Brand.spaceSm),
+                secondary!,
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SkeletonList extends StatefulWidget {
+  const SkeletonList({super.key, this.count = 4});
+  final int count;
+  @override
+  State<SkeletonList> createState() => _SkeletonListState();
+}
+
+class _SkeletonListState extends State<SkeletonList>
+    with SingleTickerProviderStateMixin {
+  AnimationController? controller;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce =
+        MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled;
+    if (reduce) {
+      controller?.dispose();
+      controller = null;
+      return;
+    }
+    controller ??= AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final base = scheme.surfaceContainerHighest.withValues(alpha: .7);
+    Widget box({double height = 16, double width = double.infinity}) =>
+        Container(
+          height: height,
+          width: width,
+          decoration: BoxDecoration(
+            color: base,
+            borderRadius: BorderRadius.circular(Brand.radiusSm),
+          ),
+        );
+    final list = ListView.separated(
+      padding: const EdgeInsets.all(Brand.spaceLg),
+      itemCount: widget.count,
+      separatorBuilder: (_, _) => const SizedBox(height: Brand.spaceLg),
+      itemBuilder: (_, _) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(Brand.spaceLg),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: base,
+                  borderRadius: BorderRadius.circular(Brand.radiusMd),
+                ),
+              ),
+              const SizedBox(width: Brand.spaceMd),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    box(width: 180),
+                    const SizedBox(height: Brand.spaceSm),
+                    box(height: 12, width: 120),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (controller == null) return list;
+    return FadeTransition(
+      opacity: Tween(begin: .45, end: 1.0).animate(controller!),
+      child: list,
+    );
+  }
 }
 
 class RepositoryGate extends ConsumerStatefulWidget {
@@ -392,12 +1036,13 @@ class _RepositoryGateState extends ConsumerState<RepositoryGate> {
       future: future,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
+          return const SkeletonList();
         }
         if (snapshot.hasError) {
           return PageFrame(
             title: L.message011,
             assistant: false,
+            showDemoLabel: true,
             children: [
               DemoLabel(text: errorMessage(snapshot.error!)),
               FilledButton(
@@ -446,6 +1091,7 @@ Future<bool> confirmAction(
       ),
     ) ??
     false;
+
 Future<T?> runAction<T>(
   BuildContext context,
   Future<T> Function() action, {

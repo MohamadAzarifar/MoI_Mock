@@ -4180,11 +4180,101 @@ abstract class AppLocalizations {
   /// **'اطلاعات کافی برای پیشنهاد مرجع وجود ندارد؛ نیازمند بررسی انسانی است.'**
   String get message681;
 
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'فیلترها'**
+  String get message682;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'اعمال فیلتر'**
+  String get message683;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف فیلترها'**
+  String get message684;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'نیازمند توجه شما'**
+  String get message685;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه دهید'**
+  String get message686;
+
+  /// Personalization hint with region name
+  ///
+  /// In fa, this message translates to:
+  /// **'به‌خاطر منطقه {p0} نمایش داده می‌شود'**
+  String message687(String p0);
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'کاوش'**
+  String get message688;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'برای فعال‌شدن ثبت نهایی، تأیید اطلاعات را علامت بزنید'**
+  String get message689;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'نزدیک شما'**
+  String get message690;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'مرتب‌سازی از قدیم به جدید'**
+  String get message691;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس ناتمام'**
+  String get message692;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'فیلترهای فعال'**
+  String get message693;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'فقط منطقه من'**
+  String get message694;
+
+  /// UX redesign copy
+  ///
+  /// In fa, this message translates to:
+  /// **'همه انواع تحویل'**
+  String get message695;
+
   /// Local assistant intent keyword for residential service discovery
   ///
   /// In fa, this message translates to:
   /// **'محل سکونت'**
   String get residenceIntent;
+
+  /// UX helper for disabled next on step 0
+  ///
+  /// In fa, this message translates to:
+  /// **'برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید'**
+  String get message696;
 }
 
 class _AppLocalizationsDelegate

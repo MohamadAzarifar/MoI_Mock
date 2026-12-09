@@ -30,6 +30,14 @@ class _ServicesScreenState extends State<ServicesScreen> {
     super.dispose();
   }
 
+  int get filterCount {
+    var n = 0;
+    if (mode != 'all') n++;
+    if (sort != 'popular') n++;
+    if (!local) n++;
+    return n;
+  }
+
   @override
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'service',
@@ -54,6 +62,27 @@ class _ServicesScreenState extends State<ServicesScreen> {
             ? b.id.compareTo(a.id)
             : b.number('popularity').compareTo(a.number('popularity')),
       );
+      final activeChips = <(String, VoidCallback)>[
+        if (mode != 'all')
+          (
+            {
+              'native': L.message516,
+              'integrated': L.message517,
+              'federated': L.message518,
+            }[mode]!,
+            () => setState(() => mode = 'all'),
+          ),
+        if (sort != 'popular')
+          (
+            {
+              'alpha': L.message521,
+              'new': L.message522,
+            }[sort]!,
+            () => setState(() => sort = 'popular'),
+          ),
+        if (!local)
+          (L.message695, () => setState(() => local = true)),
+      ];
       return PageFrame(
         title: L.message153,
         subtitle: L.message513,
@@ -74,41 +103,86 @@ class _ServicesScreenState extends State<ServicesScreen> {
             selected: category,
             onSelect: (v) => setState(() => category = v),
           ),
-          ChoiceStrip(
-            values: const {
-              'all': L.message515,
-              'native': L.message516,
-              'integrated': L.message517,
-              'federated': L.message518,
-            },
-            selected: mode,
-            onSelect: (v) => setState(() => mode = v),
-          ),
           Row(
             children: [
-              Expanded(
-                child: DropdownButtonFormField<String>(
-                  initialValue: sort,
-                  decoration: const InputDecoration(labelText: L.message519),
-                  items: const [
-                    DropdownMenuItem(
-                      value: 'popular',
-                      child: Text(L.message520),
-                    ),
-                    DropdownMenuItem(value: 'alpha', child: Text(L.message521)),
-                    DropdownMenuItem(value: 'new', child: Text(L.message522)),
-                  ],
-                  onChanged: (v) => setState(() => sort = v!),
-                ),
+              FilterButton(
+                activeCount: filterCount,
+                onPressed: () {
+                  var draftMode = mode;
+                  var draftSort = sort;
+                  var draftLocal = local;
+                  showFilterSheet(
+                    context: context,
+                    title: L.message682,
+                    onReset: () => setState(() {
+                      mode = 'all';
+                      sort = 'popular';
+                      local = true;
+                    }),
+                    onApply: () => setState(() {
+                      mode = draftMode;
+                      sort = draftSort;
+                      local = draftLocal;
+                    }),
+                    children: [
+                      Text(
+                        L.message695,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      StatefulBuilder(
+                        builder: (context, setSheet) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            ChoiceStrip(
+                              values: const {
+                                'all': L.message515,
+                                'native': L.message516,
+                                'integrated': L.message517,
+                                'federated': L.message518,
+                              },
+                              selected: draftMode,
+                              onSelect: (v) => setSheet(() => draftMode = v),
+                            ),
+                            const SizedBox(height: 16),
+                            DropdownButtonFormField<String>(
+                              initialValue: draftSort,
+                              decoration: const InputDecoration(
+                                labelText: L.message519,
+                              ),
+                              items: const [
+                                DropdownMenuItem(
+                                  value: 'popular',
+                                  child: Text(L.message520),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'alpha',
+                                  child: Text(L.message521),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'new',
+                                  child: Text(L.message522),
+                                ),
+                              ],
+                              onChanged: (v) =>
+                                  setSheet(() => draftSort = v!),
+                            ),
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text(L.message523),
+                              value: draftLocal,
+                              onChanged: (v) =>
+                                  setSheet(() => draftLocal = v),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text(L.message523),
-            value: local,
-            onChanged: (v) => setState(() => local = v),
-          ),
+          ActiveFilterChips(chips: activeChips),
           Text(L.message524(fa(items.length))),
           if (items.isEmpty)
             EmptyState(
@@ -121,7 +195,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
               }),
             ),
           for (final e in items)
-            InfoCard(
+            ServiceTile(
               key: ValueKey(e.id),
               title: e.title,
               subtitle: L.message527(

@@ -265,245 +265,323 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
     final labels = issue
         ? [L.message552, L.message553, L.message554, L.message257, L.message555]
         : [L.message556, L.message557, L.message558, L.message559];
-    return PageFrame(
-      title: issue
-          ? L.message173
-          : isIncident
-          ? L.message560
-          : current.text('caseType') == 'suggestion'
-          ? L.message561
-          : L.message562,
-      subtitle: L.message563(fa(step + 1), fa(last + 1), labels[step]),
-      assistant: false,
-      children: [
-        LinearProgressIndicator(value: (step + 1) / (last + 1)),
-        if (isIncident) const DemoLabel(danger: true, text: L.message564),
-        if (current.text('caseType') == 'suggestion')
-          const DemoLabel(text: L.message565),
-        if (saveError != null) DemoLabel(danger: true, text: saveError!),
-        Form(
-          key: form,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (step == 0) ...[
-                if (issue)
-                  DropdownButtonFormField<String>(
-                    initialValue: category,
-                    decoration: const InputDecoration(labelText: L.message566),
-                    items: issueCategories.entries
-                        .map(
-                          (e) => DropdownMenuItem(
-                            value: e.key,
-                            child: Text(e.value),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (v) {
-                      setState(() => category = v!);
-                      _autosave();
-                    },
-                  ),
-                const SizedBox(height: 16),
-                field('title', title),
-                if (!issue)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text(L.message567),
-                    value: conditions,
-                    onChanged: (v) => setState(() => conditions = v!),
-                  ),
-              ],
-              if (issue && step == 1) ...[
-                regionField(repo),
-                const SizedBox(height: 16),
-                field('location', location, lines: 2),
-                const DemoLabel(text: L.message568),
-                const SizedBox(height: 12),
-                LayoutBuilder(
-                  builder: (context, c) => GestureDetector(
-                    onTapDown: (details) {
-                      setState(() {
-                        mapX = (details.localPosition.dx / c.maxWidth).clamp(
-                          0,
-                          1,
-                        );
-                        mapY = (details.localPosition.dy / 180).clamp(0, 1);
-                      });
-                      _autosave();
-                    },
-                    child: Semantics(
-                      label: L.message569,
-                      child: Container(
-                        height: 180,
-                        decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.secondaryContainer,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Align(
-                          alignment: Alignment(mapX * 2 - 1, mapY * 2 - 1),
-                          child: const Icon(Icons.location_on, size: 40),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-              if ((!issue && step == 1) || (issue && step == 2)) ...[
-                field('description', description, lines: 5),
-              ],
-              if ((!issue && step == 2) || (issue && step == 2)) ...[
-                if (!issue) regionField(repo),
-                const SizedBox(height: 16),
-                OutlinedButton.icon(
-                  onPressed: () => runAction(
-                    context,
-                    () => repo.addSampleAttachment(current.id),
-                  ),
-                  icon: const Icon(Icons.attach_file),
-                  label: const Text(L.message570),
-                ),
-                for (final id in current.items('attachments'))
-                  InfoCard(
-                    title:
-                        repo.get('attachment', id as String)?.title ??
-                        L.message292,
-                    icon: Icons.image_outlined,
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'assets/illustrations/neighborhood.png',
-                          height: 100,
-                          semanticLabel: L.message571,
-                        ),
-                        TextButton(
-                          onPressed: () => runAction(
-                            context,
-                            () =>
-                                repo.saveDraft(current.id, {'attachments': []}),
-                          ),
-                          child: const Text(L.message572),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-              if (issue && step == 3) ...[
-                InfoCard(
-                  title: L.message573(
-                    repo.name('authority', repo.routing(current).authorityId),
-                  ),
-                  subtitle: repo.routing(current).explanation,
-                  icon: Icons.account_balance_outlined,
-                ),
-                const SizedBox(height: 12),
-                const DemoLabel(text: L.message574),
-              ],
-              if (step == last) ...[
-                KeyValue(L.message511, title.text),
-                KeyValue(L.message255, description.text),
-                KeyValue(L.message280, repo.name('region', region)),
-                if (issue) KeyValue(L.message281, location.text),
-                KeyValue(
-                  L.message257,
-                  repo.name(
-                    'authority',
-                    issue
-                        ? repo.routing(current).authorityId
-                        : repo
-                              .get('service', current.text('serviceId'))!
-                              .text('authorityId'),
-                  ),
-                ),
-                KeyValue(L.message575, fa(current.items('attachments').length)),
-                if (repo
-                        .get('service', current.text('serviceId'))!
-                        .number('fee') >
-                    0)
-                  OutlinedButton.icon(
-                    onPressed: () => context.push('/payments/${current.id}'),
-                    icon: const Icon(Icons.receipt_long_outlined),
-                    label: const Text(L.message576),
-                  ),
-                CheckboxListTile(
-                  key: const Key('confirm-draft'),
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text(L.message577),
-                  value: confirmed,
-                  onChanged: busy
-                      ? null
-                      : (v) => setState(() => confirmed = v!),
-                ),
-                if (isIncident)
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text(L.message578),
-                    value: incidentConfirmed,
-                    onChanged: (v) => setState(() => incidentConfirmed = v!),
-                  ),
-              ],
-            ],
-          ),
-        ),
-        if (step < last)
-          FilledButton(
+    final titleText = issue
+        ? L.message173
+        : isIncident
+        ? L.message560
+        : current.text('caseType') == 'suggestion'
+        ? L.message561
+        : L.message562;
+    final canNext = !(busy || (!issue && step == 0 && !conditions));
+    final canSubmit =
+        !(busy || !confirmed || (isIncident && !incidentConfirmed));
+    final primary = step < last
+        ? FilledButton(
             key: const Key('next-step'),
-            onPressed: busy || (!issue && step == 0 && !conditions)
-                ? null
-                : next,
+            onPressed: canNext ? next : null,
             child: const Text(L.message579),
           )
-        else
-          FilledButton(
+        : FilledButton(
             key: const Key('submit-draft'),
-            onPressed: busy || !confirmed || (isIncident && !incidentConfirmed)
-                ? null
-                : submit,
+            onPressed: canSubmit ? submit : null,
             child: Text(busy ? L.message580 : L.message581),
+          );
+    return Column(
+      children: [
+        Expanded(
+          child: SafeArea(
+            bottom: false,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 840),
+                child: ListView(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 24),
+                  children: [
+                    Text(
+                      titleText,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      L.message563(fa(step + 1), fa(last + 1), labels[step]),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    LinearProgressIndicator(value: (step + 1) / (last + 1)),
+                    const SizedBox(height: 16),
+                    if (isIncident)
+                      const DemoLabel(danger: true, text: L.message564),
+                    if (current.text('caseType') == 'suggestion') ...[
+                      const SizedBox(height: 12),
+                      const DemoLabel(text: L.message565),
+                    ],
+                    if (saveError != null) ...[
+                      const SizedBox(height: 12),
+                      DemoLabel(danger: true, text: saveError!),
+                    ],
+                    const SizedBox(height: 12),
+                    Form(
+                      key: form,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (step == 0) ...[
+                            if (issue)
+                              DropdownButtonFormField<String>(
+                                initialValue: category,
+                                decoration: const InputDecoration(
+                                  labelText: L.message566,
+                                ),
+                                items: issueCategories.entries
+                                    .map(
+                                      (e) => DropdownMenuItem(
+                                        value: e.key,
+                                        child: Text(e.value),
+                                      ),
+                                    )
+                                    .toList(),
+                                onChanged: (v) {
+                                  setState(() => category = v!);
+                                  _autosave();
+                                },
+                              ),
+                            const SizedBox(height: 16),
+                            field('title', title),
+                            if (!issue)
+                              CheckboxListTile(
+                                contentPadding: EdgeInsets.zero,
+                                title: const Text(L.message567),
+                                value: conditions,
+                                onChanged: (v) =>
+                                    setState(() => conditions = v!),
+                              ),
+                          ],
+                          if (issue && step == 1) ...[
+                            regionField(repo),
+                            const SizedBox(height: 16),
+                            field('location', location, lines: 2),
+                            const DemoLabel(text: L.message568),
+                            const SizedBox(height: 12),
+                            LayoutBuilder(
+                              builder: (context, c) => GestureDetector(
+                                onTapDown: (details) {
+                                  setState(() {
+                                    mapX =
+                                        (details.localPosition.dx / c.maxWidth)
+                                            .clamp(0, 1);
+                                    mapY = (details.localPosition.dy / 180)
+                                        .clamp(0, 1);
+                                  });
+                                  _autosave();
+                                },
+                                child: Semantics(
+                                  label: L.message569,
+                                  child: Container(
+                                    height: 180,
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.secondaryContainer,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Align(
+                                      alignment: Alignment(
+                                        mapX * 2 - 1,
+                                        mapY * 2 - 1,
+                                      ),
+                                      child: const Icon(
+                                        Icons.location_on,
+                                        size: 40,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                          if ((!issue && step == 1) || (issue && step == 2)) ...[
+                            field('description', description, lines: 5),
+                          ],
+                          if ((!issue && step == 2) || (issue && step == 2)) ...[
+                            if (!issue) regionField(repo),
+                            const SizedBox(height: 16),
+                            OutlinedButton.icon(
+                              onPressed: () => runAction(
+                                context,
+                                () => repo.addSampleAttachment(current.id),
+                              ),
+                              icon: const Icon(Icons.attach_file),
+                              label: const Text(L.message570),
+                            ),
+                            for (final id in current.items('attachments'))
+                              InfoCard(
+                                title:
+                                    repo
+                                        .get('attachment', id as String)
+                                        ?.title ??
+                                    L.message292,
+                                icon: Icons.image_outlined,
+                                child: Column(
+                                  children: [
+                                    Image.asset(
+                                      'assets/illustrations/neighborhood.png',
+                                      height: 100,
+                                      semanticLabel: L.message571,
+                                    ),
+                                    TextButton(
+                                      onPressed: () => runAction(
+                                        context,
+                                        () => repo.saveDraft(current.id, {
+                                          'attachments': [],
+                                        }),
+                                      ),
+                                      child: const Text(L.message572),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                          if (issue && step == 3) ...[
+                            InfoCard(
+                              title: L.message573(
+                                repo.name(
+                                  'authority',
+                                  repo.routing(current).authorityId,
+                                ),
+                              ),
+                              subtitle: repo.routing(current).explanation,
+                              icon: Icons.account_balance_outlined,
+                            ),
+                            const SizedBox(height: 12),
+                            const DemoLabel(text: L.message574),
+                          ],
+                          if (step == last) ...[
+                            KeyValue(L.message511, title.text),
+                            KeyValue(L.message255, description.text),
+                            KeyValue(
+                              L.message280,
+                              repo.name('region', region),
+                            ),
+                            if (issue)
+                              KeyValue(L.message281, location.text),
+                            KeyValue(
+                              L.message257,
+                              repo.name(
+                                'authority',
+                                issue
+                                    ? repo.routing(current).authorityId
+                                    : repo
+                                          .get(
+                                            'service',
+                                            current.text('serviceId'),
+                                          )!
+                                          .text('authorityId'),
+                              ),
+                            ),
+                            KeyValue(
+                              L.message575,
+                              fa(current.items('attachments').length),
+                            ),
+                            if (repo
+                                    .get(
+                                      'service',
+                                      current.text('serviceId'),
+                                    )!
+                                    .number('fee') >
+                                0)
+                              OutlinedButton.icon(
+                                onPressed: () =>
+                                    context.push('/payments/${current.id}'),
+                                icon: const Icon(Icons.receipt_long_outlined),
+                                label: const Text(L.message576),
+                              ),
+                            CheckboxListTile(
+                              key: const Key('confirm-draft'),
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text(L.message577),
+                              value: confirmed,
+                              onChanged: busy
+                                  ? null
+                                  : (v) => setState(() => confirmed = v!),
+                            ),
+                            if (isIncident)
+                              CheckboxListTile(
+                                contentPadding: EdgeInsets.zero,
+                                title: const Text(L.message578),
+                                value: incidentConfirmed,
+                                onChanged: (v) =>
+                                    setState(() => incidentConfirmed = v!),
+                              ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (step > 0)
+                      OutlinedButton(
+                        onPressed: busy
+                            ? null
+                            : () {
+                                setState(() => step--);
+                                _autosave();
+                              },
+                        child: const Text(L.message582),
+                      ),
+                    TextButton(
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              try {
+                                await _save();
+                                if (context.mounted) {
+                                  context.go('/inbox?tab=drafts');
+                                }
+                              } catch (_) {}
+                            },
+                      child: const Text(L.message583),
+                    ),
+                    TextButton(
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              final yes = await confirmAction(
+                                context,
+                                L.message584,
+                                L.message585,
+                              );
+                              if (yes && context.mounted) {
+                                await runAction(
+                                  context,
+                                  () => repo.discardDraft(
+                                    current.id,
+                                    confirmed: true,
+                                  ),
+                                );
+                                if (context.mounted) context.go('/inbox');
+                              }
+                            },
+                      child: const Text(L.message586),
+                    ),
+                    const Text(L.message587),
+                  ],
+                ),
+              ),
+            ),
           ),
-        if (step > 0)
-          OutlinedButton(
-            onPressed: busy
-                ? null
-                : () {
-                    setState(() => step--);
-                    _autosave();
-                  },
-            child: const Text(L.message582),
-          ),
-        TextButton(
-          onPressed: busy
-              ? null
-              : () async {
-                  try {
-                    await _save();
-                    if (context.mounted) context.go('/inbox?tab=drafts');
-                  } catch (_) {}
-                },
-          child: const Text(L.message583),
         ),
-        TextButton(
-          onPressed: busy
-              ? null
-              : () async {
-                  final yes = await confirmAction(
-                    context,
-                    L.message584,
-                    L.message585,
-                  );
-                  if (yes && context.mounted) {
-                    await runAction(
-                      context,
-                      () => repo.discardDraft(current.id, confirmed: true),
-                    );
-                    if (context.mounted) context.go('/inbox');
-                  }
-                },
-          child: const Text(L.message586),
+        StickyCtaBar(
+          helper: step == last && !canSubmit && !busy
+              ? Text(
+                  L.message689,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                )
+              : null,
+          primary: primary,
         ),
-        const Text(L.message587),
       ],
     );
   }

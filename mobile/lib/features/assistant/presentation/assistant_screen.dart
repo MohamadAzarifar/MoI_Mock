@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
 import '../simulator/local_assistant_engine.dart';
@@ -219,7 +220,13 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                         ),
                       ],
                     ),
-                    const DemoLabel(text: L.message135),
+                    Text(
+                      L.message135,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        height: 1.45,
+                      ),
+                    ),
                     if ((conversation?.text('contextRoute') ?? '').isNotEmpty)
                       TextButton(
                         onPressed: () {
@@ -239,6 +246,15 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                   controller: scroll,
                   padding: const EdgeInsets.all(16),
                   children: [
+                    if (messages.isEmpty) ...[
+                      const SizedBox(height: 24),
+                      Icon(
+                        Icons.auto_awesome_outlined,
+                        size: 48,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     const Text(L.message137),
                     const SizedBox(height: 8),
                     Wrap(
@@ -292,11 +308,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                                     : L.message141,
                                 style: Theme.of(context).textTheme.labelMedium
                                     ?.copyWith(
-                                      color:
-                                          Theme.of(context).brightness ==
+                                      color: Theme.of(context).brightness ==
                                               Brightness.dark
                                           ? const Color(0xFF70DBCE)
-                                          : const Color(0xFF0B7067),
+                                          : Brand.teal,
                                     ),
                               ),
                               const SizedBox(height: 6),
@@ -328,9 +343,13 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                     if (busy)
                       Semantics(
                         liveRegion: true,
-                        child: const InfoCard(
-                          title: L.message143,
-                          icon: Icons.more_horiz,
+                        child: AnimatedOpacity(
+                          opacity: 1,
+                          duration: const Duration(milliseconds: 250),
+                          child: const InfoCard(
+                            title: L.message143,
+                            icon: Icons.more_horiz,
+                          ),
                         ),
                       ),
                     if (error != null) ...[
