@@ -8,82 +8,88 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'profile',
-    builder: (repo) => PageFrame(
-      title: L.message427,
-      children: [
-        InfoCard(
-          title: repo.profile!.title,
-          subtitle: L.message428(repo.userId),
-          icon: Icons.person_outline,
-        ),
-        KeyValue(
-          L.message429,
-          repo.name('region', repo.profile!.text('residenceRegionId')),
-        ),
-        InfoCard(
-          title: L.message430,
-          subtitle: repo.name('region', repo.regionId),
-          icon: Icons.location_on_outlined,
-          onTap: () => context.push('/area/selector'),
-        ),
-        const SectionTitle(L.message431),
-        Wrap(
-          spacing: 8,
-          children: [L.message432, L.message433, L.message434, L.message365]
-              .map(
-                (interest) => FilterChip(
-                  label: Text(interest),
-                  selected: repo.profile!.items('interests').contains(interest),
-                  onSelected: (selected) {
-                    final interests = repo.profile!
-                        .items('interests')
-                        .cast<String>()
-                        .toSet();
-                    selected
-                        ? interests.add(interest)
-                        : interests.remove(interest);
-                    repo.updateProfile(interests: interests.toList());
-                  },
-                ),
-              )
-              .toList(),
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text(L.message435),
-          subtitle: const Text(L.message436),
-          value: repo.profile!.flag('notifications', true),
-          onChanged: (v) => repo.updateProfile(notifications: v),
-        ),
-        InfoCard(
-          title: L.message437,
-          icon: Icons.settings_outlined,
-          onTap: () => context.push('/settings'),
-        ),
-        InfoCard(
-          title: L.message014,
-          subtitle: L.message438,
-          icon: Icons.tune,
-          onTap: () => context.push('/demo'),
-        ),
-        InfoCard(
-          title: L.message439,
-          icon: Icons.info_outline,
-          onTap: () => context.push('/help'),
-        ),
-        OutlinedButton(
-          onPressed: () async {
-            final yes = await confirmAction(
-              context,
-              L.message440,
-              L.message441,
-            );
-            if (yes && context.mounted) await runAction(context, repo.logout);
-          },
-          child: const Text(L.message440),
-        ),
-      ],
-    ),
+    builder: (repo) {
+      final profile = repo.profile;
+      // Logout clears userId (and thus profile) before the router redirect
+      // finishes; avoid bang operators during that rebuild.
+      if (profile == null) return const SkeletonList();
+      return PageFrame(
+        title: L.message427,
+        children: [
+          InfoCard(
+            title: profile.title,
+            subtitle: L.message428(repo.userId),
+            icon: Icons.person_outline,
+          ),
+          KeyValue(
+            L.message429,
+            repo.name('region', profile.text('residenceRegionId')),
+          ),
+          InfoCard(
+            title: L.message430,
+            subtitle: repo.name('region', repo.regionId),
+            icon: Icons.location_on_outlined,
+            onTap: () => context.push('/area/selector'),
+          ),
+          const SectionTitle(L.message431),
+          Wrap(
+            spacing: 8,
+            children: [L.message432, L.message433, L.message434, L.message365]
+                .map(
+                  (interest) => FilterChip(
+                    label: Text(interest),
+                    selected: profile.items('interests').contains(interest),
+                    onSelected: (selected) {
+                      final interests = profile
+                          .items('interests')
+                          .cast<String>()
+                          .toSet();
+                      selected
+                          ? interests.add(interest)
+                          : interests.remove(interest);
+                      repo.updateProfile(interests: interests.toList());
+                    },
+                  ),
+                )
+                .toList(),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text(L.message435),
+            subtitle: const Text(L.message436),
+            value: profile.flag('notifications', true),
+            onChanged: (v) => repo.updateProfile(notifications: v),
+          ),
+          InfoCard(
+            title: L.message437,
+            icon: Icons.settings_outlined,
+            onTap: () => context.push('/settings'),
+          ),
+          InfoCard(
+            title: L.message014,
+            subtitle: L.message438,
+            icon: Icons.tune,
+            onTap: () => context.push('/demo'),
+          ),
+          InfoCard(
+            title: L.message439,
+            icon: Icons.info_outline,
+            onTap: () => context.push('/help'),
+          ),
+          OutlinedButton(
+            onPressed: () async {
+              final yes = await confirmAction(
+                context,
+                L.message440,
+                L.message441,
+              );
+              if (yes && context.mounted) await runAction(context, repo.logout);
+            },
+            child: const Text(L.message440),
+          ),
+        ],
+      );
+    },
   );
 }
 
