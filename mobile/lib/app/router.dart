@@ -305,29 +305,22 @@ class AppShell extends ConsumerWidget {
             ),
           ],
         ),
-        body: Column(
+        body: Row(
           children: [
-            const DemoBanner(),
-            Expanded(
-              child: Row(
-                children: [
-                  if (wide)
-                    NavigationRail(
-                      selectedIndex: shell.currentIndex,
-                      labelType: NavigationRailLabelType.all,
-                      onDestinationSelected: (i) => shell.goBranch(i),
-                      destinations: List.generate(
-                        5,
-                        (i) => NavigationRailDestination(
-                          icon: Icon(icons[i]),
-                          label: Text(labels[i]),
-                        ),
-                      ),
-                    ),
-                  Expanded(child: shell),
-                ],
+            if (wide)
+              NavigationRail(
+                selectedIndex: shell.currentIndex,
+                labelType: NavigationRailLabelType.all,
+                onDestinationSelected: (i) => shell.goBranch(i),
+                destinations: List.generate(
+                  5,
+                  (i) => NavigationRailDestination(
+                    icon: Icon(icons[i]),
+                    label: Text(labels[i]),
+                  ),
+                ),
               ),
-            ),
+            Expanded(child: shell),
           ],
         ),
         bottomNavigationBar: wide

@@ -54,34 +54,6 @@ class DemoLabel extends StatelessWidget {
   );
 }
 
-class DemoBanner extends StatelessWidget {
-  const DemoBanner({super.key, this.text = demoDisclaimer});
-  final String text;
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Material(
-      color: scheme.secondaryContainer.withValues(alpha: .55),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Brand.spaceLg,
-          vertical: Brand.spaceSm,
-        ),
-        child: Text(
-          text,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 11,
-            height: 1.45,
-            color: scheme.onSurface.withValues(alpha: .85),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class PersonalizationHint extends StatelessWidget {
   const PersonalizationHint(this.regionName, {super.key});
   final String regionName;
@@ -211,12 +183,7 @@ class DetailScaffold extends StatelessWidget {
         ),
       ],
     ),
-    body: Column(
-      children: [
-        const DemoBanner(),
-        Expanded(child: child),
-      ],
-    ),
+    body: child,
   );
 }
 
