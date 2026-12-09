@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
@@ -360,8 +361,10 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
             label: const Text(L.message301),
           ),
           FilledButton.icon(
-            onPressed: () => context.push(
-              '/assistant?intent=track_case&contextId=${c.id}&contextRoute=${Uri.encodeComponent('/inbox/${c.id}')}',
+            onPressed: () => context.openAssistant(
+              intent: 'track_case',
+              contextId: c.id,
+              contextRoute: '/inbox/${c.id}',
             ),
             icon: const Icon(Icons.auto_awesome_outlined),
             label: const Text(L.message302),

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/app_providers.dart';
+import '../../app/navigation.dart';
 import '../../data/demo_repository.dart';
 import '../../domain/entities/entity.dart';
 import '../localization/formatters.dart';
@@ -138,8 +139,8 @@ class PageFrame extends StatelessWidget {
             ],
             if (assistant)
               TextButton.icon(
-                onPressed: () => context.go(
-                  '/assistant?contextRoute=${Uri.encodeComponent(GoRouterState.of(context).uri.toString())}',
+                onPressed: () => context.openAssistant(
+                  contextRoute: GoRouterState.of(context).uri.toString(),
                 ),
                 icon: const Icon(Icons.auto_awesome_outlined),
                 label: const Text(L.message002),

@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../domain/rules/rules.dart';
 
@@ -99,7 +100,7 @@ class _SearchScreenState extends State<SearchScreen> {
             EmptyState(
               message: L.message374,
               action: L.message002,
-              route: '/assistant',
+              onAction: () => context.openAssistant(),
             ),
           for (final e in results)
             InfoCard(

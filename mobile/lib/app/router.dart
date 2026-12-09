@@ -24,6 +24,7 @@ import '../features/demo_control/presentation/demo_screen.dart';
 import '../features/help/presentation/help_screen.dart';
 import '../features/search/presentation/search_screen.dart';
 import 'app_providers.dart';
+import 'navigation.dart';
 
 GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
   GoRoute detail(String path, Widget Function(GoRouterState s) builder) =>
@@ -104,19 +105,6 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
                 path: '/area',
                 builder: (context, state) => AreaScreen(
                   section: state.uri.queryParameters['section'] ?? 'all',
-                ),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/assistant',
-                builder: (context, state) => AssistantScreen(
-                  key: ValueKey('${state.uri}'),
-                  intent: state.uri.queryParameters['intent'] ?? '',
-                  contextId: state.uri.queryParameters['contextId'] ?? '',
-                  contextRoute: state.uri.queryParameters['contextRoute'] ?? '',
                 ),
               ),
             ],
@@ -224,6 +212,15 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
       ),
       detail('/guides/:id', (s) => GuideScreen(id: s.pathParameters['id']!)),
       detail(
+        '/assistant',
+        (s) => AssistantScreen(
+          key: ValueKey('${s.uri}'),
+          intent: s.uri.queryParameters['intent'] ?? '',
+          contextId: s.uri.queryParameters['contextId'] ?? '',
+          contextRoute: s.uri.queryParameters['contextRoute'] ?? '',
+        ),
+      ),
+      detail(
         '/assistant/drafts/:id',
         (s) =>
             ApplicationScreen(draftId: s.pathParameters['id']!, review: true),
@@ -248,14 +245,12 @@ class AppShell extends ConsumerWidget {
       L.message038,
       L.message039,
       L.message040,
-      L.message041,
     ];
     const icons = [
       Icons.home_outlined,
       Icons.grid_view,
       Icons.inbox_outlined,
       Icons.location_on_outlined,
-      Icons.auto_awesome_outlined,
     ];
     final count = repo.profile?.flag('notifications', true) == true
         ? repo.unreadCount
@@ -299,9 +294,9 @@ class AppShell extends ConsumerWidget {
               ),
             ),
             IconButton(
-              tooltip: L.message044,
-              onPressed: () => context.push('/help'),
-              icon: const Icon(Icons.help_outline),
+              tooltip: L.message041,
+              onPressed: () => context.openAssistant(),
+              icon: const Icon(Icons.auto_awesome_outlined),
             ),
           ],
         ),
@@ -313,7 +308,7 @@ class AppShell extends ConsumerWidget {
                 labelType: NavigationRailLabelType.all,
                 onDestinationSelected: (i) => shell.goBranch(i),
                 destinations: List.generate(
-                  5,
+                  4,
                   (i) => NavigationRailDestination(
                     icon: Icon(icons[i]),
                     label: Text(labels[i]),
@@ -329,7 +324,7 @@ class AppShell extends ConsumerWidget {
                 selectedIndex: shell.currentIndex,
                 onDestinationSelected: (i) => shell.goBranch(i),
                 destinations: List.generate(
-                  5,
+                  4,
                   (i) => NavigationDestination(
                     key: Key('nav-$i'),
                     icon: Icon(icons[i]),

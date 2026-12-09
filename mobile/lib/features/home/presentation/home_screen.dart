@@ -104,7 +104,7 @@ class HomeScreen extends StatelessWidget {
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: FilledButton.tonal(
-                      onPressed: () => context.go('/assistant'),
+                      onPressed: () => context.openAssistant(),
                       child: const Text(L.message170),
                     ),
                   ),
@@ -176,7 +176,9 @@ class HomeScreen extends StatelessWidget {
                             : e.key == 'assistant'
                             ? Brand.teal
                             : null,
-                        onTap: () => context.openRoute('/${e.key}'),
+                        onTap: () => e.key == 'assistant'
+                            ? context.openAssistant()
+                            : context.openRoute('/${e.key}'),
                       ),
                     ),
                 ],

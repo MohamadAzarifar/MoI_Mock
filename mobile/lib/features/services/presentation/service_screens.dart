@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../domain/rules/rules.dart';
@@ -271,8 +272,10 @@ class ServiceDetailScreen extends StatelessWidget {
             ),
           ),
           OutlinedButton.icon(
-            onPressed: () => context.go(
-              '/assistant?contextId=$id&contextRoute=${Uri.encodeComponent('/services/$id')}&intent=fill_form',
+            onPressed: () => context.openAssistant(
+              intent: 'fill_form',
+              contextId: id,
+              contextRoute: '/services/$id',
             ),
             icon: const Icon(Icons.auto_awesome_outlined),
             label: const Text(L.message542),

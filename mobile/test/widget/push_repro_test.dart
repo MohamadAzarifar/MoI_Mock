@@ -15,9 +15,9 @@ void main() {
     expect(tester.takeException(), isNull, reason: 'after push notifications');
 
     // Shell tabs must use go while a root detail sits above the shell.
-    router.go('/assistant');
+    router.go('/area');
     await settle(tester);
-    expect(tester.takeException(), isNull, reason: 'after go assistant');
+    expect(tester.takeException(), isNull, reason: 'after go area');
 
     await unmountApp(tester, repo);
   });
