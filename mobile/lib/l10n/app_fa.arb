@@ -3013,5 +3013,13 @@
   "message696": "برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید",
   "@message696": {
     "description": "UX helper for disabled next on step 0"
+  },
+  "message697": "تصویر نمادین نقشه ایران",
+  "@message697": {
+    "description": "Welcome hero Iran outline illustration semantic label"
+  },
+  "message698": "کشور.دیجیتال",
+  "@message698": {
+    "description": "Welcome hero brand title"
   }
 }

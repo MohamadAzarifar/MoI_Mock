@@ -697,4 +697,6 @@ abstract final class L {
   static const message695 = "همه انواع تحویل";
   static const residenceIntent = "محل سکونت";
   static const message696 = "برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید";
+  static const message697 = "تصویر نمادین نقشه ایران";
+  static const message698 = "کشور.دیجیتال";
 }

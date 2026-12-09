@@ -2241,4 +2241,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get message696 =>
       'برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید';
+
+  @override
+  String get message697 => 'تصویر نمادین نقشه ایران';
+
+  @override
+  String get message698 => 'کشور.دیجیتال';
 }

@@ -4275,6 +4275,18 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید'**
   String get message696;
+
+  /// Welcome hero Iran outline illustration semantic label
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر نمادین نقشه ایران'**
+  String get message697;
+
+  /// Welcome hero brand title
+  ///
+  /// In fa, this message translates to:
+  /// **'کشور.دیجیتال'**
+  String get message698;
 }
 
 class _AppLocalizationsDelegate
