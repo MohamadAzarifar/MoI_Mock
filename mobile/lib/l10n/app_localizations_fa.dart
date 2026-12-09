@@ -16,7 +16,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message002 => 'از دستیار بپرس';
 
   @override
-  String get message003 => 'دولت من';
+  String get message003 => 'کشور.دیجیتال';
 
   @override
   String get message004 => 'بازگشت';
@@ -428,7 +428,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message130 => 'بازبینی پیش‌نویس';
 
   @override
-  String get message131 => 'دستیار هوشمند دولت من';
+  String get message131 => 'دستیار هوشمند کشور.دیجیتال';
 
   @override
   String get message132 => 'تاریخچه گفت‌وگوها';
@@ -1940,7 +1940,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message603 => 'ورود به نسخه نمایشی';
 
   @override
-  String get message604 => 'دولت من · نسخه ۱.۰';
+  String get message604 => 'کشور.دیجیتال · نسخه ۱.۰';
 
   @override
   String get message605 => 'نمونه اثبات مفهوم تجربه یکپارچه شهروندی';
@@ -2244,7 +2244,4 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message697 => 'تصویر نمادین نقشه ایران';
-
-  @override
-  String get message698 => 'کشور.دیجیتال';
 }

@@ -8,7 +8,7 @@
   "@message002": {
     "description": "UI and local simulator: lib/core/design_system/components.dart"
   },
-  "message003": "دولت من",
+  "message003": "کشور.دیجیتال",
   "@message003": {
     "description": "UI and local simulator: lib/core/design_system/components.dart"
   },
@@ -558,7 +558,7 @@
   "@message130": {
     "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
   },
-  "message131": "دستیار هوشمند دولت من",
+  "message131": "دستیار هوشمند کشور.دیجیتال",
   "@message131": {
     "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
   },
@@ -2628,7 +2628,7 @@
   "@message603": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
-  "message604": "دولت من · نسخه ۱.۰",
+  "message604": "کشور.دیجیتال · نسخه ۱.۰",
   "@message604": {
     "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
   },
@@ -3017,9 +3017,5 @@
   "message697": "تصویر نمادین نقشه ایران",
   "@message697": {
     "description": "Welcome hero Iran outline illustration semantic label"
-  },
-  "message698": "کشور.دیجیتال",
-  "@message698": {
-    "description": "Welcome hero brand title"
   }
 }

@@ -2,7 +2,7 @@
 abstract final class L {
   static const message001 = "نسخه نمایشی — اطلاعات، پرونده‌ها، هشدارها و تراکنش‌ها ساختگی هستند و هیچ اقدامی در سامانه‌های واقعی ثبت نمی‌شود.";
   static const message002 = "از دستیار بپرس";
-  static const message003 = "دولت من";
+  static const message003 = "کشور.دیجیتال";
   static const message004 = "بازگشت";
   static const message005 = "خانه";
   static const message006 = "تکمیل اطلاعات لازم است";
@@ -130,7 +130,7 @@ abstract final class L {
   static const message128 = "فرم را تکمیل کن";
   static const message129 = "وضعیت پرونده من چیست؟";
   static const message130 = "بازبینی پیش‌نویس";
-  static const message131 = "دستیار هوشمند دولت من";
+  static const message131 = "دستیار هوشمند کشور.دیجیتال";
   static const message132 = "تاریخچه گفت‌وگوها";
   static const message133 = "گفت‌وگوهای این شهروند";
   static const message134 = "شروع گفت‌وگوی جدید";
@@ -603,7 +603,7 @@ abstract final class L {
   static const message601 = "اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.";
   static const message602 = "شهروند نمونه";
   static const message603 = "ورود به نسخه نمایشی";
-  static const message604 = "دولت من · نسخه ۱.۰";
+  static const message604 = "کشور.دیجیتال · نسخه ۱.۰";
   static const message605 = "نمونه اثبات مفهوم تجربه یکپارچه شهروندی";
   static const message606 = "رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند؛ همه شهروندان، خدمات، پرونده‌ها، مبلغ‌ها و محتوا ساختگی‌اند. دستیار یک شبیه‌ساز قطعی است. این برنامه برای استفاده عمومی واقعی آماده نیست و هیچ اتصال دولتی، پرداخت، احراز هویت یا امدادرسانی ندارد.";
   static const message607 = "چطور یک درخواست ثبت کنم؟";
@@ -698,5 +698,4 @@ abstract final class L {
   static const residenceIntent = "محل سکونت";
   static const message696 = "برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید";
   static const message697 = "تصویر نمادین نقشه ایران";
-  static const message698 = "کشور.دیجیتال";
 }

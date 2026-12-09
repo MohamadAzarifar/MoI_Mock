@@ -38,7 +38,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               ),
               children: [
                 const _WelcomeHero(
-                  brand: L.message698,
+                  brand: L.message003,
                   tagline: L.message594,
                 ),
                 const SizedBox(height: Brand.spaceXl),

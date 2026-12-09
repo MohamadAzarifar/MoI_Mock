@@ -1,4 +1,4 @@
-# گزارش آزمون «دولت من»
+# گزارش آزمون «کشور.دیجیتال»
 
 تاریخ اجرا: ۱۷ نوامبر ۲۰۲۶. مرجع: SRS-Mobile نسخه۱.۰. این گزارش نتایج واقعی همین محیط را بیان می‌کند؛ CI خارجی اجرا نشده است.
 
@@ -58,7 +58,7 @@ SHA-256:
 
 [لاگ ساخت](validation/android-build.txt) و [مشخصات خود APK](validation/android-package.txt) نگه‌داری شده‌اند.
 
-بسته Android با `apksigner verify --verbose` تأیید شد (v2 signature). بررسی manifest خود APK نام «دولت من»، minSdk24 و targetSdk36 را نشان داد؛ هیچ مجوز اینترنت، مکان، دوربین یا میکروفن در بسته release وجود ندارد. کتابخانه‌های اصلی Flutter و SQLite ARM64 هستند؛ `libdartjni` وابسته نسخه‌های جانبی ARM32/x86_64 نیز بسته‌بندی می‌کند، ولی آن‌ها این APK را به اپ قابل اجرای آن معماری‌ها تبدیل نمی‌کنند.
+بسته Android با `apksigner verify --verbose` تأیید شد (v2 signature). بررسی manifest خود APK نام «کشور.دیجیتال»، minSdk24 و targetSdk36 را نشان داد؛ هیچ مجوز اینترنت، مکان، دوربین یا میکروفن در بسته release وجود ندارد. کتابخانه‌های اصلی Flutter و SQLite ARM64 هستند؛ `libdartjni` وابسته نسخه‌های جانبی ARM32/x86_64 نیز بسته‌بندی می‌کند، ولی آن‌ها این APK را به اپ قابل اجرای آن معماری‌ها تبدیل نمی‌کنند.
 
 خروجی iOS عادی: `mobile/build/ios/iphonesimulator/Runner.app`. [لاگ ساخت iOS](validation/ios-build.txt).
 

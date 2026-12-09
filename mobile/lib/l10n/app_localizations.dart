@@ -109,7 +109,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/core/design_system/components.dart
   ///
   /// In fa, this message translates to:
-  /// **'دولت من'**
+  /// **'کشور.دیجیتال'**
   String get message003;
 
   /// UI and local simulator: lib/core/design_system/components.dart
@@ -877,7 +877,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'دستیار هوشمند دولت من'**
+  /// **'دستیار هوشمند کشور.دیجیتال'**
   String get message131;
 
   /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
@@ -3715,7 +3715,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/help/presentation/help_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'دولت من · نسخه ۱.۰'**
+  /// **'کشور.دیجیتال · نسخه ۱.۰'**
   String get message604;
 
   /// UI and local simulator: lib/features/help/presentation/help_screen.dart
@@ -4281,12 +4281,6 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'تصویر نمادین نقشه ایران'**
   String get message697;
-
-  /// Welcome hero brand title
-  ///
-  /// In fa, this message translates to:
-  /// **'کشور.دیجیتال'**
-  String get message698;
 }
 
 class _AppLocalizationsDelegate
