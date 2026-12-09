@@ -9,6 +9,7 @@ import '../../app/navigation.dart';
 import '../../data/demo_repository.dart';
 import '../../domain/entities/entity.dart';
 import '../localization/formatters.dart';
+import 'floating_app_bar.dart';
 import 'floating_nav_bar.dart';
 import 'theme.dart';
 
@@ -92,13 +93,15 @@ class PageFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final navClearance = FloatingNavInset.of(context);
+    final appBarClearance = FloatingAppBarInset.of(context);
     final defaultPadding = EdgeInsetsDirectional.fromSTEB(
       Brand.spaceLg,
-      20,
+      20 + appBarClearance,
       Brand.spaceLg,
       Brand.spaceXl + navClearance,
     );
     return SafeArea(
+      top: appBarClearance == 0,
       bottom: navClearance == 0,
       child: Align(
         alignment: Alignment.topCenter,
@@ -167,30 +170,51 @@ class DetailScaffold extends StatelessWidget {
   final Widget child;
   final String title;
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(title),
-      leading: IconButton(
-        tooltip: L.message004,
-        icon: const Icon(Symbols.arrow_back_rounded),
-        onPressed: () {
-          if (context.canPop()) {
-            context.pop();
-          } else {
-            context.go('/home');
-          }
-        },
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return Scaffold(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          MediaQuery(
+            data: media.copyWith(
+              padding: media.padding.copyWith(top: 0),
+            ),
+            child: FloatingAppBarInset(
+              clearance:
+                  FloatingChromeMetrics.contentClearance + media.padding.top,
+              child: child,
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            child: FloatingEdgeScrim(
+              edge: FloatingEdge.top,
+              height: FloatingEdgeScrimMetrics.topHeight(context),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            child: FloatingDetailAppBar(
+              title: title,
+              onBack: () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go('/home');
+                }
+              },
+              onHome: () => context.go('/home'),
+            ),
+          ),
+        ],
       ),
-      actions: [
-        IconButton(
-          tooltip: L.message005,
-          onPressed: () => context.go('/home'),
-          icon: const Icon(Symbols.home_rounded),
-        ),
-      ],
-    ),
-    body: child,
-  );
+    );
+  }
 }
 
 class SectionTitle extends StatelessWidget {

@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../data/demo_repository.dart';
 import '../core/design_system/components.dart';
+import '../core/design_system/floating_app_bar.dart';
 import '../core/design_system/floating_nav_bar.dart';
-import '../core/localization/formatters.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/services/presentation/service_screens.dart';
@@ -258,19 +258,25 @@ class AppShell extends ConsumerWidget {
         ? repo.unreadCount
         : 0;
     final media = MediaQuery.of(context);
-    // Let tab content paint under the dock; scrollables pad via [FloatingNavInset].
-    final shellChild = wide
-        ? shell
-        : MediaQuery(
-            data: media.copyWith(
-              padding: media.padding.copyWith(bottom: 0),
-            ),
-            child: FloatingNavInset(
-              clearance:
-                  FloatingNavMetrics.contentClearance + media.padding.bottom,
-              child: shell,
-            ),
-          );
+    // Content paints under floating top/bottom chrome; scrollables pad via insets.
+    final shellChild = MediaQuery(
+      data: media.copyWith(
+        padding: media.padding.copyWith(
+          top: 0,
+          bottom: wide ? media.padding.bottom : 0,
+        ),
+      ),
+      child: FloatingAppBarInset(
+        clearance: FloatingChromeMetrics.contentClearance + media.padding.top,
+        child: wide
+            ? shell
+            : FloatingNavInset(
+                clearance:
+                    FloatingNavMetrics.contentClearance + media.padding.bottom,
+                child: shell,
+              ),
+      ),
+    );
     final body = Row(
       children: [
         if (wide)
@@ -290,68 +296,57 @@ class AppShell extends ConsumerWidget {
         Expanded(child: shellChild),
       ],
     );
+    final floatingTop = FloatingShellAppBar(
+      notificationCount: count,
+      onProfile: () => context.push('/profile'),
+      onSearch: () => context.push('/search'),
+      onNotifications: () => context.push('/notifications'),
+      onAssistant: () => context.openAssistant(),
+    );
     return PopScope(
       canPop: shell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) shell.goBranch(0);
       },
       child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            tooltip: L.message042,
-            onPressed: () => context.push('/profile'),
-            icon: const Icon(Symbols.person_rounded),
-          ),
-          title: TextButton(
-            onPressed: () => shell.goBranch(0),
-            child: const Text(
-              L.message003,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            body,
+            if (!wide)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: FloatingEdgeScrim(
+                  edge: FloatingEdge.bottom,
+                  height: FloatingEdgeScrimMetrics.bottomHeight(context),
+                ),
+              ),
+            if (!wide)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: FloatingPillNavBar(
+                  selectedIndex: shell.currentIndex,
+                  onDestinationSelected: shell.goBranch,
+                  icons: icons,
+                  labels: labels,
+                ),
+              ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: FloatingEdgeScrim(
+                edge: FloatingEdge.top,
+                height: FloatingEdgeScrimMetrics.topHeight(context),
               ),
             ),
-          ),
-          actions: [
-            IconButton(
-              tooltip: L.message171,
-              onPressed: () => context.push('/search'),
-              icon: const Icon(Symbols.search_rounded),
-            ),
-            IconButton(
-              tooltip: L.message043,
-              onPressed: () => context.push('/notifications'),
-              icon: Badge(
-                isLabelVisible: count > 0,
-                label: Text(fa(count)),
-                child: const Icon(Symbols.notifications_rounded),
-              ),
-            ),
-            IconButton(
-              tooltip: L.message041,
-              onPressed: () => context.openAssistant(),
-              icon: const Icon(Symbols.chat_rounded),
-            ),
+            Positioned(left: 0, right: 0, top: 0, child: floatingTop),
           ],
         ),
-        body: wide
-            ? body
-            : Stack(
-                fit: StackFit.expand,
-                children: [
-                  body,
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: FloatingPillNavBar(
-                      selectedIndex: shell.currentIndex,
-                      onDestinationSelected: shell.goBranch,
-                      icons: icons,
-                      labels: labels,
-                    ),
-                  ),
-                ],
-              ),
       ),
     );
   }
