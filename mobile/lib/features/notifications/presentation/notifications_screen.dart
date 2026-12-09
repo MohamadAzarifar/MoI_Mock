@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
 
@@ -68,7 +69,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   : Icons.notifications_active_outlined,
               onTap: () async {
                 await runAction(context, () => repo.markNotification(n.id));
-                if (context.mounted) context.push(n.text('target'));
+                if (context.mounted) context.openRoute(n.text('target'));
               },
               trailing: IconButton(
                 tooltip: L.message507,

@@ -197,7 +197,7 @@ class ServiceDetailScreen extends StatelessWidget {
             ),
           ),
           OutlinedButton.icon(
-            onPressed: () => context.push(
+            onPressed: () => context.go(
               '/assistant?contextId=$id&contextRoute=${Uri.encodeComponent('/services/$id')}&intent=fill_form',
             ),
             icon: const Icon(Icons.auto_awesome_outlined),

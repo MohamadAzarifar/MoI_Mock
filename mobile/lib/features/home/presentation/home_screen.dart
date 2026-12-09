@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
@@ -94,7 +95,7 @@ class HomeScreen extends StatelessWidget {
               (L.message176, Icons.near_me_outlined, '/area/map'),
             ])
               OutlinedButton.icon(
-                onPressed: () => context.push(item.$3),
+                onPressed: () => context.openRoute(item.$3),
                 icon: Icon(item.$2, size: 20),
                 label: Text(item.$1),
               ),
@@ -120,7 +121,7 @@ class HomeScreen extends StatelessWidget {
                         title: e.value.$1,
                         subtitle: e.value.$3,
                         icon: e.value.$2,
-                        onTap: () => context.push('/${e.key}'),
+                        onTap: () => context.openRoute('/${e.key}'),
                       ),
                     ),
                   )

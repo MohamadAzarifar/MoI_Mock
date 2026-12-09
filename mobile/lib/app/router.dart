@@ -31,9 +31,12 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
         path: path,
         pageBuilder: (context, state) {
           final page = DetailScaffold(child: builder(state));
+          // state.pageKey is the route pattern (e.g. /services/:id). Using the
+          // concrete URI keeps stacked pushes of the same pattern unique.
+          final key = ValueKey<String>(state.uri.toString());
           return repo.settings.flag('reduceMotion')
-              ? NoTransitionPage(key: state.pageKey, child: page)
-              : MaterialPage(key: state.pageKey, child: page);
+              ? NoTransitionPage(key: key, child: page)
+              : MaterialPage(key: key, child: page);
         },
       );
   return GoRouter(

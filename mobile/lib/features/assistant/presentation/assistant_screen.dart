@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
@@ -119,7 +120,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
             ? '${repo.name('authority', entity.text('authorityId'))}\n${entity.items('requirements').join(' · ')}'
             : null,
         icon: kind == 'draft' ? Icons.fact_check_outlined : Icons.arrow_back,
-        onTap: () => context.push(card['route'] as String),
+        onTap: () => context.openRoute(card['route'] as String),
       ),
     );
   }

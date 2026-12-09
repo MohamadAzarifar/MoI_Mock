@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../domain/rules/rules.dart';
@@ -57,7 +58,7 @@ class _DemoScreenState extends State<DemoScreen> {
           Text(L.message467(fa(step + 1), fa(demoSteps.length))),
           Text(demoSteps[step].$1),
           FilledButton(
-            onPressed: () => context.push(demoSteps[step].$2),
+            onPressed: () => context.openRoute(demoSteps[step].$2),
             child: const Text(L.message468),
           ),
           Wrap(

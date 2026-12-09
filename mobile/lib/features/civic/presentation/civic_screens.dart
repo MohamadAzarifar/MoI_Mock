@@ -316,7 +316,7 @@ class IssueDetailScreen extends StatelessWidget {
                   L.message259,
                   L.message260,
                 );
-                if (yes && context.mounted) context.push('/inbox');
+                if (yes && context.mounted) context.go('/inbox');
               },
               child: const Text(L.message261),
             ),

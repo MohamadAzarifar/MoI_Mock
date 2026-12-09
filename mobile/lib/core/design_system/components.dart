@@ -100,7 +100,7 @@ class PageFrame extends StatelessWidget {
             ],
             if (assistant)
               TextButton.icon(
-                onPressed: () => context.push(
+                onPressed: () => context.go(
                   '/assistant?contextRoute=${Uri.encodeComponent(GoRouterState.of(context).uri.toString())}',
                 ),
                 icon: const Icon(Icons.auto_awesome_outlined),
