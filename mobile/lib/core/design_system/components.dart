@@ -18,9 +18,9 @@ class NavChevron extends StatelessWidget {
   final Color? color;
   @override
   Widget build(BuildContext context) => Icon(
-    Directionality.of(context) == TextDirection.rtl
-        ? Icons.chevron_left
-        : Icons.chevron_right,
+    // Icons.chevron_right has matchTextDirection: true, so Flutter mirrors
+    // it in RTL. Do not pick chevron_left manually — that double-flips.
+    Icons.chevron_right,
     size: size,
     color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
   );
