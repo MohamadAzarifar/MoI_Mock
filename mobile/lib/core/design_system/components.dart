@@ -9,6 +9,7 @@ import '../../app/navigation.dart';
 import '../../data/demo_repository.dart';
 import '../../domain/entities/entity.dart';
 import '../localization/formatters.dart';
+import 'floating_nav_bar.dart';
 import 'theme.dart';
 
 const demoDisclaimer = L.message001;
@@ -89,22 +90,24 @@ class PageFrame extends StatelessWidget {
   final bool showDemoLabel;
   final EdgeInsetsGeometry? padding;
   @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 840),
-        child: ListView(
-          key: PageStorageKey(scrollKey ?? title),
-          padding:
-              padding ??
-              const EdgeInsetsDirectional.fromSTEB(
-                Brand.spaceLg,
-                20,
-                Brand.spaceLg,
-                Brand.spaceXl,
-              ),
-          children: [
+  Widget build(BuildContext context) {
+    final navClearance = FloatingNavInset.of(context);
+    final defaultPadding = EdgeInsetsDirectional.fromSTEB(
+      Brand.spaceLg,
+      20,
+      Brand.spaceLg,
+      Brand.spaceXl + navClearance,
+    );
+    return SafeArea(
+      bottom: navClearance == 0,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 840),
+          child: ListView(
+            key: PageStorageKey(scrollKey ?? title),
+            padding: padding ?? defaultPadding,
+            children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -147,11 +150,12 @@ class PageFrame extends StatelessWidget {
                 label: const Text(L.message002),
               ),
             if (showDemoLabel) const DemoLabel(),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class DetailScaffold extends StatelessWidget {

@@ -166,10 +166,5 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
         borderRadius: BorderRadius.circular(Brand.radiusSm + 2),
       ),
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      height: 76,
-      backgroundColor: scheme.surface,
-      indicatorColor: scheme.primaryContainer,
-    ),
   );
 }

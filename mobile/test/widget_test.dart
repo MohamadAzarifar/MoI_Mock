@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moi/app/app.dart';
 import 'package:moi/app/app_providers.dart';
+import 'package:moi/core/design_system/floating_nav_bar.dart';
 import 'unit/repository_test.dart' as fixtures;
 
 void main() {
   testWidgets(
-    'home renders RTL identity and exactly five navigation destinations',
+    'home renders RTL identity and exactly four floating nav destinations',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -22,9 +23,12 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('سلام، محمد'), findsOneWidget);
-      expect(find.byType(NavigationDestination), findsNWidgets(5));
+      expect(find.byType(FloatingPillNavBar), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        expect(find.byKey(Key('nav-$i')), findsOneWidget);
+      }
       expect(
-        Directionality.of(tester.element(find.byType(NavigationBar))),
+        Directionality.of(tester.element(find.byType(FloatingPillNavBar))),
         TextDirection.rtl,
       );
       expect(tester.takeException(), isNull);

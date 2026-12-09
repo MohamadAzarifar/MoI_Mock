@@ -30,13 +30,14 @@ void main() {
     try {
       await tester.runAsync(() => repo.configure({'onboarded': false}));
       await settle(tester);
-      expect(find.text('خدمات یکجا'), findsOneWidget);
+      expect(find.text('درگاه یکپارچه خدمات شهروندی'), findsOneWidget);
+      expect(find.text('بعدی'), findsOneWidget);
       await tapText(tester, 'بعدی');
-      expect(find.text('پیگیری شفاف'), findsOneWidget);
+      expect(find.text('قبلی'), findsOneWidget);
       await tapText(tester, 'بعدی');
-      expect(find.text('همراهی دستیار هوشمند'), findsOneWidget);
+      expect(find.text('شروع تجربه'), findsOneWidget);
       await tapText(tester, 'قبلی');
-      expect(find.text('پیگیری شفاف'), findsOneWidget);
+      expect(find.text('بعدی'), findsOneWidget);
       await tapText(tester, 'رد کردن معرفی');
       expect(repo.settings.flag('onboarded'), true);
       expect(find.byKey(const Key('login')), findsOneWidget);

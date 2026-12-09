@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../data/demo_repository.dart';
 import '../core/design_system/components.dart';
+import '../core/design_system/floating_nav_bar.dart';
 import '../core/localization/formatters.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -256,6 +257,39 @@ class AppShell extends ConsumerWidget {
     final count = repo.profile?.flag('notifications', true) == true
         ? repo.unreadCount
         : 0;
+    final media = MediaQuery.of(context);
+    // Let tab content paint under the dock; scrollables pad via [FloatingNavInset].
+    final shellChild = wide
+        ? shell
+        : MediaQuery(
+            data: media.copyWith(
+              padding: media.padding.copyWith(bottom: 0),
+            ),
+            child: FloatingNavInset(
+              clearance:
+                  FloatingNavMetrics.contentClearance + media.padding.bottom,
+              child: shell,
+            ),
+          );
+    final body = Row(
+      children: [
+        if (wide)
+          NavigationRail(
+            selectedIndex: shell.currentIndex,
+            labelType: NavigationRailLabelType.all,
+            onDestinationSelected: (i) => shell.goBranch(i),
+            destinations: List.generate(
+              4,
+              (i) => NavigationRailDestination(
+                icon: Icon(icons[i], fill: 0),
+                selectedIcon: Icon(icons[i], fill: 1),
+                label: Text(labels[i]),
+              ),
+            ),
+          ),
+        Expanded(child: shellChild),
+      ],
+    );
     return PopScope(
       canPop: shell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -301,39 +335,22 @@ class AppShell extends ConsumerWidget {
             ),
           ],
         ),
-        body: Row(
-          children: [
-            if (wide)
-              NavigationRail(
-                selectedIndex: shell.currentIndex,
-                labelType: NavigationRailLabelType.all,
-                onDestinationSelected: (i) => shell.goBranch(i),
-                destinations: List.generate(
-                  4,
-                  (i) => NavigationRailDestination(
-                    icon: Icon(icons[i], fill: 0),
-                    selectedIcon: Icon(icons[i], fill: 1),
-                    label: Text(labels[i]),
+        body: wide
+            ? body
+            : Stack(
+                fit: StackFit.expand,
+                children: [
+                  body,
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: FloatingPillNavBar(
+                      selectedIndex: shell.currentIndex,
+                      onDestinationSelected: shell.goBranch,
+                      icons: icons,
+                      labels: labels,
+                    ),
                   ),
-                ),
-              ),
-            Expanded(child: shell),
-          ],
-        ),
-        bottomNavigationBar: wide
-            ? null
-            : NavigationBar(
-                selectedIndex: shell.currentIndex,
-                onDestinationSelected: (i) => shell.goBranch(i),
-                destinations: List.generate(
-                  4,
-                  (i) => NavigationDestination(
-                    key: Key('nav-$i'),
-                    icon: Icon(icons[i], fill: 0),
-                    selectedIcon: Icon(icons[i], fill: 1),
-                    label: labels[i],
-                  ),
-                ),
+                ],
               ),
       ),
     );
