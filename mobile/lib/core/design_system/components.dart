@@ -1,5 +1,6 @@
 import '../localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,9 +19,9 @@ class NavChevron extends StatelessWidget {
   final Color? color;
   @override
   Widget build(BuildContext context) => Icon(
-    // Icons.chevron_right has matchTextDirection: true, so Flutter mirrors
+    // Symbols.chevron_right_rounded has matchTextDirection: true, so Flutter mirrors
     // it in RTL. Do not pick chevron_left manually — that double-flips.
-    Icons.chevron_right,
+    Symbols.chevron_right_rounded,
     size: size,
     color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
   );
@@ -142,7 +143,7 @@ class PageFrame extends StatelessWidget {
                 onPressed: () => context.openAssistant(
                   contextRoute: GoRouterState.of(context).uri.toString(),
                 ),
-                icon: const Icon(Icons.auto_awesome_outlined),
+                icon: const Icon(Symbols.auto_awesome_rounded),
                 label: const Text(L.message002),
               ),
             if (showDemoLabel) const DemoLabel(),
@@ -167,7 +168,7 @@ class DetailScaffold extends StatelessWidget {
       title: Text(title),
       leading: IconButton(
         tooltip: L.message004,
-        icon: const BackButtonIcon(),
+        icon: const Icon(Symbols.arrow_back_rounded),
         onPressed: () {
           if (context.canPop()) {
             context.pop();
@@ -180,7 +181,7 @@ class DetailScaffold extends StatelessWidget {
         IconButton(
           tooltip: L.message005,
           onPressed: () => context.go('/home'),
-          icon: const Icon(Icons.home_outlined),
+          icon: const Icon(Symbols.home_rounded),
         ),
       ],
     ),
@@ -215,7 +216,7 @@ class InfoCard extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
-    this.icon = Icons.article_outlined,
+    this.icon = Symbols.article_rounded,
     this.onTap,
     this.trailing,
     this.child,
@@ -403,7 +404,7 @@ class AlertBanner extends StatelessWidget {
     return InfoCard(
       title: title,
       subtitle: subtitle,
-      icon: Icons.shield_outlined,
+      icon: Symbols.shield_rounded,
       color: expired ? tokens.warning : tokens.danger,
       borderColor: (expired ? tokens.warning : tokens.danger).withValues(
         alpha: .45,
@@ -420,10 +421,10 @@ class StatusChip extends StatelessWidget {
   Widget build(BuildContext context) => Chip(
     avatar: Icon(
       status == 'actionRequired'
-          ? Icons.error_outline
+          ? Symbols.error_rounded
           : status == 'resolved' || status == 'success'
-          ? Icons.check_circle_outline
-          : Icons.timelapse,
+          ? Symbols.check_circle_rounded
+          : Symbols.timelapse_rounded,
       size: 17,
     ),
     label: Text(statusLabel(status)),
@@ -469,7 +470,7 @@ class CaseCard extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(Brand.radiusMd),
                 ),
                 child: Icon(
-                  Icons.folder_outlined,
+                  Symbols.folder_rounded,
                   color: urgent ? tokens.warning : Brand.primary,
                 ),
               ),
@@ -611,7 +612,7 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InfoCard(
     title: message,
-    icon: Icons.inbox_outlined,
+    icon: Symbols.inbox_rounded,
     child: OutlinedButton(
       onPressed: onAction ?? () => context.go(route),
       child: Text(action),
@@ -635,7 +636,7 @@ class SearchBox extends StatelessWidget {
     onChanged: onChanged,
     decoration: InputDecoration(
       labelText: hint,
-      prefixIcon: const Icon(Icons.search),
+      prefixIcon: const Icon(Symbols.search_rounded),
       suffixIcon: controller == null
           ? null
           : IconButton(
@@ -644,7 +645,7 @@ class SearchBox extends StatelessWidget {
                 controller!.clear();
                 onChanged('');
               },
-              icon: const Icon(Icons.close),
+              icon: const Icon(Symbols.close_rounded),
             ),
     ),
   );
@@ -672,7 +673,7 @@ class HomeSearchField extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.search, color: scheme.onSurfaceVariant),
+              Icon(Symbols.search_rounded, color: scheme.onSurfaceVariant),
               const SizedBox(width: Brand.spaceMd),
               Expanded(
                 child: Text(
@@ -730,7 +731,7 @@ class FilterButton extends StatelessWidget {
     icon: Badge(
       isLabelVisible: activeCount > 0,
       label: Text(fa(activeCount)),
-      child: const Icon(Icons.tune, size: 20),
+      child: const Icon(Symbols.tune_rounded, size: 20),
     ),
     label: const Text(L.message682),
   );

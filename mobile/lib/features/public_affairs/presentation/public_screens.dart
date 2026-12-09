@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -14,10 +15,10 @@ class PublicScreen extends StatelessWidget {
     children: [
       const DemoLabel(text: L.message376),
       for (final item in [
-        ('elections', L.message377, Icons.how_to_vote_outlined),
-        ('organizations', L.message378, Icons.groups_outlined),
-        ('immigration', L.message379, Icons.language_outlined),
-        ('divisions', L.message380, Icons.account_tree_outlined),
+        ('elections', L.message377, Symbols.how_to_vote_rounded),
+        ('organizations', L.message378, Symbols.groups_rounded),
+        ('immigration', L.message379, Symbols.language_rounded),
+        ('divisions', L.message380, Symbols.account_tree_rounded),
       ])
         InfoCard(
           title: item.$2,
@@ -65,7 +66,7 @@ class GuideScreen extends StatelessWidget {
                 displayDate(guide.text('updatedAt')),
                 displayDate(guide.text('validUntil')),
               ),
-              icon: Icons.source_outlined,
+              icon: Symbols.source_rounded,
             ),
             if (guide.text('topic') == 'organizations') ...[
               const InfoCard(title: L.message386, subtitle: L.message387),
@@ -146,7 +147,7 @@ class _DivisionsScreenState extends State<DivisionsScreen> {
             InfoCard(
               title: e.title,
               subtitle: levels[e.text('level')],
-              icon: Icons.account_tree_outlined,
+              icon: Symbols.account_tree_rounded,
               onTap: () => setState(() {
                 selected = e.id;
                 query = '';

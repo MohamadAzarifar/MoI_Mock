@@ -16,6 +16,7 @@ dependencies:
   drift_flutter: ^0.3.1
   shamsi_date: ^1.1.1
   intl: ^0.20.2
+  material_symbols_icons: ^4.2867.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 
@@ -12,7 +13,7 @@ class HelpScreen extends StatelessWidget {
       const InfoCard(
         title: L.message604,
         subtitle: L.message605,
-        icon: Icons.hub_outlined,
+        icon: Symbols.hub_rounded,
       ),
       const Text(L.message606),
       for (final item in [

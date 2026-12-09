@@ -1,6 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -65,15 +65,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               subtitle:
                   '${n.text('body')}\n${n.text('publisher')} · ${displayDate(n.text('createdAt'), time: true)}',
               icon: n.flag('isRead')
-                  ? Icons.notifications_none
-                  : Icons.notifications_active_outlined,
+                  ? Symbols.notifications_rounded
+                  : Symbols.notifications_active_rounded,
               onTap: () async {
                 await runAction(context, () => repo.markNotification(n.id));
                 if (context.mounted) context.openRoute(n.text('target'));
               },
               trailing: IconButton(
                 tooltip: L.message507,
-                icon: const Icon(Icons.delete_outline),
+                icon: const Icon(Symbols.delete_rounded),
                 onPressed: () =>
                     runAction(context, () => repo.deleteNotification(n.id)),
               ),

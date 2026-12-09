@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -21,13 +22,13 @@ class SafetyScreen extends StatelessWidget {
             title: L.message184(a.title),
             subtitle:
                 '${a.text('severity')}\n${a.text('publisher')} · ${displayDate(a.text('issuedAt'))}\n${repo.clock.expired(a.text('validUntil')) ? L.message185 : L.message405}',
-            icon: Icons.shield_outlined,
+            icon: Symbols.shield_rounded,
             onTap: () => context.push('/safety/alerts/${a.id}'),
           ),
         InfoCard(
           title: L.message406,
           subtitle: L.message407,
-          icon: Icons.info_outline,
+          icon: Symbols.info_rounded,
           onTap: () => context.push('/public/safety'),
         ),
         const SectionTitle(L.message390),
@@ -35,7 +36,7 @@ class SafetyScreen extends StatelessWidget {
           InfoCard(
             title: s.title,
             subtitle: L.message408(fa(s.number('capacity'))),
-            icon: Icons.house_outlined,
+            icon: Symbols.house_rounded,
             onTap: () => context.push('/safety/shelters/${s.id}'),
           ),
         OutlinedButton(

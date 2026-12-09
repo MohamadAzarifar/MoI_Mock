@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
@@ -25,8 +26,8 @@ class RegionSelectorScreen extends StatelessWidget {
             title: region.title,
             subtitle: repo.name('region', region.text('parentId')),
             icon: region.id == repo.regionId
-                ? Icons.check_circle
-                : Icons.location_on_outlined,
+                ? Symbols.check_circle_rounded
+                : Symbols.location_on_rounded,
             onTap: () async {
               final saved = await runAction(context, () async {
                 await repo.selectRegion(region.id);
@@ -74,13 +75,13 @@ class _AreaScreenState extends State<AreaScreen> {
             ),
             repo.name('region', repo.regionId),
           ),
-          icon: Icons.location_on_outlined,
+          icon: Symbols.location_on_rounded,
           color: Brand.teal,
           onTap: () => context.push('/area/selector'),
         ),
         FilledButton.icon(
           onPressed: () => context.push('/area/map'),
-          icon: const Icon(Icons.map_outlined),
+          icon: const Icon(Symbols.map_rounded),
           label: const Text(L.message307),
         ),
         const SectionTitle(L.message308),
@@ -88,7 +89,7 @@ class _AreaScreenState extends State<AreaScreen> {
           InfoCard(
             title: c.title,
             subtitle: c.text('hours'),
-            icon: Icons.apartment,
+            icon: Symbols.apartment_rounded,
             onTap: () => context.push('/area/centers/${c.id}'),
           ),
         const SectionTitle(L.message309),
@@ -117,7 +118,7 @@ class _AreaScreenState extends State<AreaScreen> {
           InfoCard(
             title: p.title,
             subtitle: L.message182(fa(p.number('progress'))),
-            icon: Icons.construction_outlined,
+            icon: Symbols.construction_rounded,
             onTap: () => context.push('/area/projects/${p.id}'),
             child: LinearProgressIndicator(value: p.number('progress') / 100),
           ),
@@ -127,12 +128,12 @@ class _AreaScreenState extends State<AreaScreen> {
             title: n.title,
             subtitle:
                 '${n.text('publisher')} · ${displayDate(n.text('publishedAt'))}',
-            icon: Icons.campaign_outlined,
+            icon: Symbols.campaign_rounded,
             onTap: () => context.push('/area/notices/${n.id}'),
           ),
         OutlinedButton.icon(
           onPressed: () => context.push('/civic/reports/new'),
-          icon: const Icon(Icons.add_location_alt_outlined),
+          icon: const Icon(Symbols.add_location_alt_rounded),
           label: const Text(L.message173),
         ),
       ],
@@ -182,8 +183,8 @@ class LocalMap extends StatelessWidget {
                     onPressed: () => onSelected(point),
                     icon: Icon(
                       point.kind == 'shelter'
-                          ? Icons.house_outlined
-                          : Icons.location_on_outlined,
+                          ? Symbols.house_rounded
+                          : Symbols.location_on_rounded,
                       color: Colors.white,
                     ),
                   ),
@@ -313,7 +314,7 @@ class _MapScreenState extends State<MapScreen> {
           for (final c in centers)
             InfoCard(
               title: c.title,
-              icon: Icons.location_on_outlined,
+              icon: Symbols.location_on_rounded,
               onTap: () => context.push(route(c)),
             ),
         ],
@@ -402,7 +403,7 @@ class ProjectScreen extends StatelessWidget {
           KeyValue(L.message282, displayDate(p.text('updatedAt'))),
           const SectionTitle(L.message340),
           for (final m in p.items('milestones'))
-            InfoCard(title: m as String, icon: Icons.timeline),
+            InfoCard(title: m as String, icon: Symbols.timeline_rounded),
           FilledButton(
             onPressed: () => context.push(
               '/services/SRV-002/apply?title=${Uri.encodeComponent(L.message341(p.title))}',

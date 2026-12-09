@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
@@ -120,7 +121,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
             : kind == 'service' && entity != null
             ? '${repo.name('authority', entity.text('authorityId'))}\n${entity.items('requirements').join(' · ')}'
             : null,
-        icon: kind == 'draft' ? Icons.fact_check_outlined : Icons.arrow_back,
+        icon: kind == 'draft' ? Symbols.fact_check_rounded : Symbols.arrow_back_rounded,
         onTap: () => context.openRoute(card['route'] as String),
       ),
     );
@@ -207,14 +208,14 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                                   ),
                                 ),
                               ),
-                              icon: const Icon(Icons.history),
+                              icon: const Icon(Symbols.history_rounded),
                             ),
                             IconButton(
                               tooltip: L.message134,
                               onPressed: busy
                                   ? null
                                   : () => _start(force: true),
-                              icon: const Icon(Icons.add_comment_outlined),
+                              icon: const Icon(Symbols.add_comment_rounded),
                             ),
                           ],
                         ),
@@ -249,7 +250,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                     if (messages.isEmpty) ...[
                       const SizedBox(height: 24),
                       Icon(
-                        Icons.auto_awesome_outlined,
+                        Symbols.auto_awesome_rounded,
                         size: 48,
                         color: Theme.of(context).colorScheme.primary,
                       ),
@@ -348,7 +349,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                           duration: const Duration(milliseconds: 250),
                           child: const InfoCard(
                             title: L.message143,
-                            icon: Icons.more_horiz,
+                            icon: Symbols.more_horiz_rounded,
                           ),
                         ),
                       ),
@@ -398,7 +399,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                           ),
                         ),
                       ),
-                      icon: const Icon(Icons.mic_none),
+                      icon: const Icon(Symbols.mic_rounded),
                     ),
                     Expanded(
                       child: TextField(
@@ -412,7 +413,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                           suffixIcon: IconButton(
                             tooltip: L.message151,
                             onPressed: input.clear,
-                            icon: const Icon(Icons.close),
+                            icon: const Icon(Symbols.close_rounded),
                           ),
                         ),
                       ),
@@ -422,7 +423,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                       key: const Key('chat-send'),
                       tooltip: L.message152,
                       onPressed: busy ? null : () => send(input.text),
-                      icon: const Icon(Icons.send),
+                      icon: const Icon(Symbols.send_rounded),
                     ),
                   ],
                 ),

@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
@@ -96,12 +97,12 @@ class _InboxScreenState extends State<InboxScreen> {
             children: [
               OutlinedButton.icon(
                 onPressed: () => context.push('/appointments'),
-                icon: const Icon(Icons.calendar_month_outlined),
+                icon: const Icon(Symbols.calendar_month_rounded),
                 label: const Text(L.message264),
               ),
               OutlinedButton.icon(
                 onPressed: () => context.push('/payments'),
-                icon: const Icon(Icons.receipt_long_outlined),
+                icon: const Icon(Symbols.receipt_long_rounded),
                 label: const Text(L.message265),
               ),
             ],
@@ -176,7 +177,7 @@ class _InboxScreenState extends State<InboxScreen> {
               InfoCard(
                 title: d.title.isEmpty ? L.message275 : d.title,
                 subtitle: displayDate(d.text('updatedAt'), time: true),
-                icon: Icons.edit_note,
+                icon: Symbols.edit_note_rounded,
                 onTap: () => context.push(
                   '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
                 ),
@@ -245,7 +246,7 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
             InfoCard(
               title: L.message283,
               subtitle: c.text('actionDescription'),
-              icon: Icons.error_outline,
+              icon: Symbols.error_rounded,
               color: Brand.warning,
               borderColor: Brand.warning.withValues(alpha: .45),
               child: Form(
@@ -357,7 +358,7 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
           ],
           OutlinedButton.icon(
             onPressed: () => copyId(context, c.id),
-            icon: const Icon(Icons.copy),
+            icon: const Icon(Symbols.content_copy_rounded),
             label: const Text(L.message301),
           ),
           FilledButton.icon(
@@ -366,7 +367,7 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
               contextId: c.id,
               contextRoute: '/inbox/${c.id}',
             ),
-            icon: const Icon(Icons.auto_awesome_outlined),
+            icon: const Icon(Symbols.auto_awesome_rounded),
             label: const Text(L.message302),
           ),
         ],

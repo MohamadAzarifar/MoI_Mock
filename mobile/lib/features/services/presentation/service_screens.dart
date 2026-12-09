@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
@@ -203,7 +204,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 repo.name('authority', e.text('authorityId')),
                 e.text('duration'),
               ),
-              icon: domains[e.text('domain')]?.$2 ?? Icons.assignment_outlined,
+              icon: domains[e.text('domain')]?.$2 ?? Symbols.assignment_rounded,
               onTap: () => context.push('/services/${e.id}'),
             ),
         ],
@@ -233,7 +234,7 @@ class ServiceDetailScreen extends StatelessWidget {
           InfoCard(
             title: repo.name('authority', e.text('authorityId')),
             subtitle: e.text('description'),
-            icon: Icons.assignment_outlined,
+            icon: Symbols.assignment_rounded,
           ),
           if (e.text('deliveryMode') != 'native')
             const DemoLabel(text: L.message529),
@@ -255,7 +256,7 @@ class ServiceDetailScreen extends StatelessWidget {
           const InfoCard(
             title: L.message536,
             subtitle: L.message537,
-            icon: Icons.route_outlined,
+            icon: Symbols.route_rounded,
           ),
           ExpansionTile(
             key: PageStorageKey('service-faq-$id'),
@@ -277,7 +278,7 @@ class ServiceDetailScreen extends StatelessWidget {
               contextId: id,
               contextRoute: '/services/$id',
             ),
-            icon: const Icon(Icons.auto_awesome_outlined),
+            icon: const Icon(Symbols.auto_awesome_rounded),
             label: const Text(L.message542),
           ),
         ],

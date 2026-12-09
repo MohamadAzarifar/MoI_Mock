@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
@@ -393,7 +394,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                                         mapY * 2 - 1,
                                       ),
                                       child: const Icon(
-                                        Icons.location_on,
+                                        Symbols.location_on_rounded,
                                         size: 40,
                                       ),
                                     ),
@@ -413,7 +414,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                                 context,
                                 () => repo.addSampleAttachment(current.id),
                               ),
-                              icon: const Icon(Icons.attach_file),
+                              icon: const Icon(Symbols.attach_file_rounded),
                               label: const Text(L.message570),
                             ),
                             for (final id in current.items('attachments'))
@@ -423,7 +424,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                                         .get('attachment', id as String)
                                         ?.title ??
                                     L.message292,
-                                icon: Icons.image_outlined,
+                                icon: Symbols.image_rounded,
                                 child: Column(
                                   children: [
                                     Image.asset(
@@ -453,7 +454,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                                 ),
                               ),
                               subtitle: repo.routing(current).explanation,
-                              icon: Icons.account_balance_outlined,
+                              icon: Symbols.account_balance_rounded,
                             ),
                             const SizedBox(height: 12),
                             const DemoLabel(text: L.message574),
@@ -495,7 +496,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                               OutlinedButton.icon(
                                 onPressed: () =>
                                     context.push('/payments/${current.id}'),
-                                icon: const Icon(Icons.receipt_long_outlined),
+                                icon: const Icon(Symbols.receipt_long_rounded),
                                 label: const Text(L.message576),
                               ),
                             CheckboxListTile(

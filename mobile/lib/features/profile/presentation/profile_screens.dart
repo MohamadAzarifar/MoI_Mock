@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 
@@ -19,7 +20,7 @@ class ProfileScreen extends StatelessWidget {
           InfoCard(
             title: profile.title,
             subtitle: L.message428(repo.userId),
-            icon: Icons.person_outline,
+            icon: Symbols.person_rounded,
           ),
           KeyValue(
             L.message429,
@@ -28,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
           InfoCard(
             title: L.message430,
             subtitle: repo.name('region', repo.regionId),
-            icon: Icons.location_on_outlined,
+            icon: Symbols.location_on_rounded,
             onTap: () => context.push('/area/selector'),
           ),
           const SectionTitle(L.message431),
@@ -62,18 +63,18 @@ class ProfileScreen extends StatelessWidget {
           ),
           InfoCard(
             title: L.message437,
-            icon: Icons.settings_outlined,
+            icon: Symbols.settings_rounded,
             onTap: () => context.push('/settings'),
           ),
           InfoCard(
             title: L.message014,
             subtitle: L.message438,
-            icon: Icons.tune,
+            icon: Symbols.tune_rounded,
             onTap: () => context.push('/demo'),
           ),
           InfoCard(
             title: L.message439,
-            icon: Icons.info_outline,
+            icon: Symbols.info_rounded,
             onTap: () => context.push('/help'),
           ),
           OutlinedButton(
@@ -104,7 +105,7 @@ class SettingsScreen extends StatelessWidget {
         const InfoCard(
           title: L.message443,
           subtitle: L.message444,
-          icon: Icons.language,
+          icon: Symbols.language_rounded,
         ),
         const SectionTitle(L.message445),
         ChoiceStrip(

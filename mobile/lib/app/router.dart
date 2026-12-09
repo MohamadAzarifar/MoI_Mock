@@ -1,5 +1,6 @@
 import '../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../data/demo_repository.dart';
@@ -247,10 +248,10 @@ class AppShell extends ConsumerWidget {
       L.message040,
     ];
     const icons = [
-      Icons.home_outlined,
-      Icons.grid_view,
-      Icons.inbox_outlined,
-      Icons.location_on_outlined,
+      Symbols.home_rounded,
+      Symbols.grid_view_rounded,
+      Symbols.inbox_rounded,
+      Symbols.location_on_rounded,
     ];
     final count = repo.profile?.flag('notifications', true) == true
         ? repo.unreadCount
@@ -265,7 +266,7 @@ class AppShell extends ConsumerWidget {
           leading: IconButton(
             tooltip: L.message042,
             onPressed: () => context.push('/profile'),
-            icon: const Icon(Icons.account_circle_outlined),
+            icon: const Icon(Symbols.person_rounded),
           ),
           title: TextButton(
             onPressed: () => shell.goBranch(0),
@@ -282,7 +283,7 @@ class AppShell extends ConsumerWidget {
             IconButton(
               tooltip: L.message171,
               onPressed: () => context.push('/search'),
-              icon: const Icon(Icons.search),
+              icon: const Icon(Symbols.search_rounded),
             ),
             IconButton(
               tooltip: L.message043,
@@ -290,13 +291,13 @@ class AppShell extends ConsumerWidget {
               icon: Badge(
                 isLabelVisible: count > 0,
                 label: Text(fa(count)),
-                child: const Icon(Icons.notifications_none),
+                child: const Icon(Symbols.notifications_rounded),
               ),
             ),
             IconButton(
               tooltip: L.message041,
               onPressed: () => context.openAssistant(),
-              icon: const Icon(Icons.auto_awesome_outlined),
+              icon: const Icon(Symbols.chat_rounded),
             ),
           ],
         ),
@@ -310,7 +311,8 @@ class AppShell extends ConsumerWidget {
                 destinations: List.generate(
                   4,
                   (i) => NavigationRailDestination(
-                    icon: Icon(icons[i]),
+                    icon: Icon(icons[i], fill: 0),
+                    selectedIcon: Icon(icons[i], fill: 1),
                     label: Text(labels[i]),
                   ),
                 ),
@@ -327,7 +329,8 @@ class AppShell extends ConsumerWidget {
                   4,
                   (i) => NavigationDestination(
                     key: Key('nav-$i'),
-                    icon: Icon(icons[i]),
+                    icon: Icon(icons[i], fill: 0),
+                    selectedIcon: Icon(icons[i], fill: 1),
                     label: labels[i],
                   ),
                 ),

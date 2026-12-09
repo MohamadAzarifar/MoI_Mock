@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -29,13 +30,13 @@ class _CivicScreenState extends State<CivicScreen> {
           InfoCard(
             title: L.message139,
             subtitle: L.message211,
-            icon: Icons.add_location_alt_outlined,
+            icon: Symbols.add_location_alt_rounded,
             onTap: () => context.push('/civic/reports/new'),
           ),
           InfoCard(
             title: L.message212,
             subtitle: L.message213,
-            icon: Icons.lightbulb_outline,
+            icon: Symbols.lightbulb_rounded,
             onTap: () => context.push('/civic/suggestions/new'),
           ),
           SectionTitle(L.message214(fa(repo.local('poll').length))),
@@ -62,7 +63,7 @@ class _CivicScreenState extends State<CivicScreen> {
               subtitle: repo.clock.expired(p.text('endsAt'))
                   ? L.message217
                   : L.message218,
-              icon: Icons.poll_outlined,
+              icon: Symbols.poll_rounded,
               onTap: () => context.push('/civic/polls/${p.id}'),
             ),
           SectionTitle(L.message219(fa(repo.local('campaign').length))),
@@ -72,7 +73,7 @@ class _CivicScreenState extends State<CivicScreen> {
               subtitle: L.message220(
                 fa(c.number('capacity') - c.number('registered')),
               ),
-              icon: Icons.volunteer_activism_outlined,
+              icon: Symbols.volunteer_activism_rounded,
               onTap: () => context.push('/civic/volunteer/${c.id}'),
             ),
         ] else ...[
@@ -164,7 +165,7 @@ class _PollScreenState extends State<PollScreen> {
             InfoCard(
               title: L.message233,
               subtitle: p.items('options')[vote.number('option')] as String,
-              icon: Icons.check_circle_outline,
+              icon: Symbols.check_circle_rounded,
             ),
           if (vote == null && !ended) ...[
             RadioGroup<int>(
@@ -250,7 +251,7 @@ class VolunteerScreen extends StatelessWidget {
             const InfoCard(
               title: L.message246,
               subtitle: L.message247,
-              icon: Icons.check_circle_outline,
+              icon: Symbols.check_circle_rounded,
             ),
           FilledButton(
             onPressed:

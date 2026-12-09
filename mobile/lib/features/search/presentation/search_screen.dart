@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
@@ -107,7 +108,7 @@ class _SearchScreenState extends State<SearchScreen> {
               key: ValueKey('search-${e.kind}-${e.id}'),
               title: e.title,
               subtitle: categories[e.kind],
-              icon: Icons.search,
+              icon: Symbols.search_rounded,
               onTap: () async {
                 await repo.rememberSearch(controller.text);
                 if (context.mounted) context.push(route(e.kind, e.id));

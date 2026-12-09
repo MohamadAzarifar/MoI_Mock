@@ -102,12 +102,25 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
             color: scheme.onSurface,
           ),
         ),
+    iconTheme: const IconThemeData(fill: 0, weight: 400, opticalSize: 24),
     appBarTheme: const AppBarTheme(
       backgroundColor: Brand.primary,
       foregroundColor: Colors.white,
       centerTitle: false,
       toolbarHeight: 64,
       elevation: 0,
+      iconTheme: IconThemeData(
+        color: Colors.white,
+        fill: 0,
+        weight: 400,
+        opticalSize: 24,
+      ),
+      actionsIconTheme: IconThemeData(
+        color: Colors.white,
+        fill: 0,
+        weight: 400,
+        opticalSize: 24,
+      ),
     ),
     cardTheme: CardThemeData(
       elevation: 0,

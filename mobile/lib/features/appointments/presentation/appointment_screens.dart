@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -15,7 +16,7 @@ class AppointmentsScreen extends StatelessWidget {
       children: [
         FilledButton.icon(
           onPressed: () => context.push('/appointments/new'),
-          icon: const Icon(Icons.add),
+          icon: const Icon(Symbols.add_rounded),
           label: const Text(L.message108),
         ),
         if (repo.all('appointment').isEmpty)
@@ -29,7 +30,7 @@ class AppointmentsScreen extends StatelessWidget {
             title: repo.name('center', a.text('centerId')),
             subtitle:
                 '${repo.name('service', a.text('serviceId'))}\n${displayDate(repo.get('slot', a.text('slotId'))!.text('startsAt'), time: true)}\n${fa(a.id)}',
-            icon: Icons.calendar_month_outlined,
+            icon: Symbols.calendar_month_rounded,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -180,7 +181,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
               title: L.message360,
               subtitle:
                   '${repo.name('service', service)}\n${repo.name('center', center)}\n${displayDate(repo.get('slot', slot!)!.text('startsAt'), time: true)}',
-              icon: Icons.event_available_outlined,
+              icon: Symbols.event_available_rounded,
             ),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,

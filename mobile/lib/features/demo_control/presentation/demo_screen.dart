@@ -1,6 +1,7 @@
 import '../../../core/localization/catalog.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
@@ -52,7 +53,7 @@ class _DemoScreenState extends State<DemoScreen> {
           InfoCard(
             title: repo.profile!.title,
             subtitle: L.message465(displayDate(repo.clock.iso, time: true)),
-            icon: Icons.play_circle_outline,
+            icon: Symbols.play_circle_rounded,
           ),
           const SectionTitle(L.message466),
           Text(L.message467(fa(step + 1), fa(demoSteps.length))),

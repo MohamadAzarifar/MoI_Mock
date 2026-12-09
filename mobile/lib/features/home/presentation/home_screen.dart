@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
@@ -7,12 +8,12 @@ import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 
 const domains = <String, (String, IconData, String)>{
-  'services': (L.message153, Icons.assignment_outlined, L.message154),
-  'area': (L.message155, Icons.location_on_outlined, L.message156),
-  'civic': (L.message157, Icons.groups_outlined, L.message158),
-  'safety': (L.message159, Icons.shield_outlined, L.message160),
-  'public': (L.message161, Icons.account_balance_outlined, L.message162),
-  'assistant': (L.message163, Icons.auto_awesome_outlined, L.message164),
+  'services': (L.message153, Symbols.assignment_rounded, L.message154),
+  'area': (L.message155, Symbols.location_on_rounded, L.message156),
+  'civic': (L.message157, Symbols.groups_rounded, L.message158),
+  'safety': (L.message159, Symbols.shield_rounded, L.message160),
+  'public': (L.message161, Symbols.account_balance_rounded, L.message162),
+  'assistant': (L.message163, Symbols.auto_awesome_rounded, L.message164),
 };
 
 class HomeScreen extends StatelessWidget {
@@ -38,7 +39,7 @@ class HomeScreen extends StatelessWidget {
           InfoCard(
             title: regionName,
             subtitle: L.message167,
-            icon: Icons.location_on_outlined,
+            icon: Symbols.location_on_rounded,
             color: Brand.teal,
             onTap: () => context.push('/area/selector'),
           ),
@@ -54,7 +55,7 @@ class HomeScreen extends StatelessWidget {
               (d) => InfoCard(
                 title: d.title.isEmpty ? L.message692 : d.title,
                 subtitle: displayDate(d.text('updatedAt'), time: true),
-                icon: Icons.edit_note,
+                icon: Symbols.edit_note_rounded,
                 onTap: () => context.push(
                   '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
                 ),
@@ -71,7 +72,7 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.auto_awesome, color: Color(0xFF8EE5DA)),
+                      const Icon(Symbols.auto_awesome_rounded, color: Color(0xFF8EE5DA)),
                       const SizedBox(width: Brand.spaceMd),
                       Expanded(
                         child: Column(
@@ -119,16 +120,16 @@ class HomeScreen extends StatelessWidget {
               final items = [
                 (
                   L.message173,
-                  Icons.add_location_alt_outlined,
+                  Symbols.add_location_alt_rounded,
                   '/civic/reports/new',
                 ),
-                (L.message174, Icons.manage_search, '/inbox'),
+                (L.message174, Symbols.manage_search_rounded, '/inbox'),
                 (
                   L.message175,
-                  Icons.calendar_month_outlined,
+                  Symbols.calendar_month_rounded,
                   '/appointments/new',
                 ),
-                (L.message176, Icons.near_me_outlined, '/area/map'),
+                (L.message176, Symbols.near_me_rounded, '/area/map'),
               ];
               return Wrap(
                 spacing: Brand.spaceMd,
@@ -206,7 +207,7 @@ class HomeScreen extends StatelessWidget {
               .map(
                 (e) => InfoCard(
                   title: e.title,
-                  icon: Icons.apartment,
+                  icon: Symbols.apartment_rounded,
                   onTap: () => context.push('/area/centers/${e.id}'),
                 ),
               ),
@@ -217,7 +218,7 @@ class HomeScreen extends StatelessWidget {
                 (e) => InfoCard(
                   title: e.title,
                   subtitle: e.text('publisher'),
-                  icon: Icons.campaign_outlined,
+                  icon: Symbols.campaign_rounded,
                   onTap: () => context.push('/area/notices/${e.id}'),
                 ),
               ),
@@ -228,7 +229,7 @@ class HomeScreen extends StatelessWidget {
                 (e) => InfoCard(
                   title: e.title,
                   subtitle: L.message182(fa(e.number('progress'))),
-                  icon: Icons.construction_outlined,
+                  icon: Symbols.construction_rounded,
                   onTap: () => context.push('/area/projects/${e.id}'),
                 ),
               ),

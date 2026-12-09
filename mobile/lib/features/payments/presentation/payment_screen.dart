@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -23,7 +24,7 @@ class PaymentsScreen extends StatelessWidget {
           InfoCard(
             title: L.message190(fa(p.number('amount'))),
             subtitle: statusLabel(p.status),
-            icon: Icons.receipt_long_outlined,
+            icon: Symbols.receipt_long_rounded,
             onTap: () => context.push('/payments/${p.text('draftId')}'),
           ),
       ],
@@ -74,7 +75,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           if (error != null) DemoLabel(text: error!, danger: true),
           if (success != null) ...[
             const Icon(
-              Icons.check_circle_outline,
+              Symbols.check_circle_rounded,
               color: Color(0xFF15803D),
               size: 60,
             ),
@@ -115,7 +116,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             InfoCard(
               title: L.message205,
               subtitle: displayDate(p.text('createdAt'), time: true),
-              icon: Icons.error_outline,
+              icon: Symbols.error_rounded,
             ),
           OutlinedButton(
             onPressed: () => context.push(

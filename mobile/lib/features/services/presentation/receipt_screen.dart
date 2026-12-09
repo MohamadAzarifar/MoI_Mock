@@ -1,5 +1,6 @@
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
@@ -19,7 +20,7 @@ class ReceiptScreen extends StatelessWidget {
             const EmptyState(message: L.message509)
           else ...[
             const Icon(
-              Icons.check_circle_outline,
+              Symbols.check_circle_rounded,
               size: 72,
               color: Color(0xFF15803D),
             ),
@@ -41,7 +42,7 @@ class ReceiptScreen extends StatelessWidget {
             StatusChip(c.status),
             OutlinedButton.icon(
               onPressed: () => copyId(context, c.id),
-              icon: const Icon(Icons.copy),
+              icon: const Icon(Symbols.content_copy_rounded),
               label: const Text(L.message301),
             ),
             FilledButton(
