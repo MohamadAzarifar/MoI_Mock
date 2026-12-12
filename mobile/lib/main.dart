@@ -1,10 +1,10 @@
 import 'core/localization/catalog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'app/app.dart';
 import 'app/app_providers.dart';
 import 'core/demo/seed_service.dart';
@@ -12,6 +12,12 @@ import 'core/design_system/components.dart';
 import 'core/design_system/theme.dart';
 import 'data/app_database.dart';
 import 'data/demo_repository.dart';
+import 'features/onboarding/presentation/iran_outline_illustration.dart';
+
+const _splashBg = Color(0xFF05080F);
+const _splashAccent = Color(0xFF00E5FF);
+const _splashTagline = Color(0xFF8EE5DA);
+const _splashMinDuration = Duration(seconds: 5);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,12 +38,17 @@ class Bootstrap extends StatefulWidget {
 class _BootstrapState extends State<Bootstrap> {
   late Future<DemoRepository> future = load();
   Future<DemoRepository> load() async {
+    final started = DateTime.now();
     final repository = DemoRepository(
       AppDatabase(),
       await const SeedService().load(),
     );
     try {
       await repository.initialize();
+      final remaining = _splashMinDuration - DateTime.now().difference(started);
+      if (remaining > Duration.zero) {
+        await Future<void>.delayed(remaining);
+      }
       return repository;
     } catch (_) {
       await repository.close();
@@ -62,38 +73,82 @@ class _BootstrapState extends State<Bootstrap> {
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: appTheme(),
         home: Scaffold(
-          body: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Symbols.hub_rounded,
-                    size: 80,
-                    color: Brand.primary,
+          backgroundColor: _splashBg,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: _splashBg),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0x0005080F),
+                      Color(0x2205080F),
+                      Color(0xB3173B68),
+                      Brand.primary,
+                    ],
+                    stops: [0, .45, .78, 1],
                   ),
-                  const SizedBox(height: 20),
-                  const Text(
-                    L.message003,
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                  ),
-                  const Text(L.message620),
-                  const SizedBox(height: 24),
-                  if (snapshot.hasError) ...[
-                    const DemoLabel(text: L.message621),
-                    FilledButton(
-                      onPressed: () => setState(() {
-                        future = load();
-                        future.ignore();
-                      }),
-                      child: const Text(L.message012),
-                    ),
-                  ] else
-                    const CircularProgressIndicator(),
-                ],
+                ),
               ),
-            ),
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Brand.spaceXl),
+                  child: Column(
+                    children: [
+                      const Spacer(flex: 2),
+                      const SizedBox(
+                        width: 220,
+                        height: 220,
+                        child: IranOutlineIllustration(),
+                      ),
+                      const SizedBox(height: Brand.spaceXl),
+                      const Text(
+                        L.message003,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 34,
+                          fontWeight: FontWeight.w700,
+                          height: 1.15,
+                          letterSpacing: -0.4,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        L.message594,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: _splashTagline.withValues(alpha: .95),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
+                      ),
+                      const Spacer(flex: 3),
+                      if (snapshot.hasError) ...[
+                        const DemoLabel(text: L.message621),
+                        const SizedBox(height: Brand.spaceMd),
+                        FilledButton(
+                          onPressed: () => setState(() {
+                            future = load();
+                            future.ignore();
+                          }),
+                          child: const Text(L.message012),
+                        ),
+                      ] else
+                        LoadingAnimationWidget.staggeredDotsWave(
+                          color: _splashAccent,
+                          size: 42,
+                        ),
+                      const SizedBox(height: Brand.spaceXl),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       );
