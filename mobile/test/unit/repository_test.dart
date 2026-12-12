@@ -337,4 +337,47 @@ void main() {
       );
     },
   );
+  test('urban district create update delete and block selected delete', () async {
+    final created = await r.createUrbanDistrict(
+      title: 'تهران، منطقه آزمایشی',
+      parentId: 'TEH-CITY',
+    );
+    expect(created.text('level'), 'urbanDistrict');
+    expect(created.text('parentId'), 'TEH-CITY');
+    expect(r.get('region', created.id)!.title, 'تهران، منطقه آزمایشی');
+
+    await r.selectRegion(created.id);
+    expect(r.regionId, created.id);
+
+    await r.updateUrbanDistrict(
+      created.id,
+      title: 'تهران، منطقه ویرایش‌شده',
+      parentId: 'ISF-CITY',
+    );
+    expect(r.get('region', created.id)!.title, 'تهران، منطقه ویرایش‌شده');
+    expect(r.get('region', created.id)!.text('parentId'), 'ISF-CITY');
+
+    await expectLater(
+      r.deleteUrbanDistrict(created.id, confirmed: true),
+      throwsA(isA<DemoFailure>()),
+    );
+    expect(r.get('region', created.id), isNotNull);
+
+    await r.selectRegion('TEH-CITY-D02');
+    await r.deleteUrbanDistrict(created.id, confirmed: true);
+    expect(r.get('region', created.id), isNull);
+
+    await expectLater(
+      r.createUrbanDistrict(title: 'بدون شهر', parentId: 'TEH'),
+      throwsA(isA<DemoFailure>()),
+    );
+    await expectLater(
+      r.updateUrbanDistrict(
+        'TEH-CITY-D02',
+        title: 'عنوان',
+        parentId: 'TEH',
+      ),
+      throwsA(isA<DemoFailure>()),
+    );
+  });
 }

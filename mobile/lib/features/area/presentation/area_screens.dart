@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
+import '../../../data/demo_repository.dart';
 import '../../../domain/entities/entity.dart';
 
 class RegionSelectorScreen extends StatelessWidget {
@@ -17,6 +18,11 @@ class RegionSelectorScreen extends StatelessWidget {
       title: L.message303,
       subtitle: L.message304,
       children: [
+        FilledButton.icon(
+          onPressed: () => _editUrbanDistrict(context, repo),
+          icon: const Icon(Symbols.add_rounded),
+          label: const Text(L.message698),
+        ),
         for (final region
             in repo
                 .all('region')
@@ -27,25 +33,138 @@ class RegionSelectorScreen extends StatelessWidget {
             icon: region.id == repo.regionId
                 ? Symbols.check_circle_rounded
                 : Symbols.location_on_rounded,
-            onTap: () async {
-              final saved = await runAction(context, () async {
-                await repo.selectRegion(region.id);
-                return true;
-              });
-              if (saved != true) return;
-              if (context.mounted) {
-                if (nextRoute != null) {
-                  context.go(nextRoute!);
-                } else if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go('/home');
-                }
-              }
-            },
+            child: Wrap(
+              spacing: 8,
+              children: [
+                FilledButton(
+                  onPressed: () async {
+                    final saved = await runAction(context, () async {
+                      await repo.selectRegion(region.id);
+                      return true;
+                    });
+                    if (saved != true) return;
+                    if (context.mounted) {
+                      if (nextRoute != null) {
+                        context.go(nextRoute!);
+                      } else if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go('/home');
+                      }
+                    }
+                  },
+                  child: const Text(L.message303),
+                ),
+                OutlinedButton(
+                  onPressed: () =>
+                      _editUrbanDistrict(context, repo, region: region),
+                  child: const Text(L.message711),
+                ),
+                TextButton(
+                  onPressed: () async {
+                    final yes = await confirmAction(
+                      context,
+                      L.message702,
+                      L.message703,
+                    );
+                    if (yes && context.mounted) {
+                      await runAction(
+                        context,
+                        () => repo.deleteUrbanDistrict(
+                          region.id,
+                          confirmed: true,
+                        ),
+                        success: L.message709,
+                      );
+                    }
+                  },
+                  child: const Text(L.message712),
+                ),
+              ],
+            ),
           ),
       ],
     ),
+  );
+}
+
+Future<void> _editUrbanDistrict(
+  BuildContext context,
+  DemoRepository repo, {
+  Entity? region,
+}) async {
+  final cities = repo
+      .all('region')
+      .where((e) => e.text('level') == 'city')
+      .toList();
+  if (cities.isEmpty) return;
+  final formKey = GlobalKey<FormState>();
+  var title = region?.title ?? '';
+  var parentId = region?.text('parentId') ?? cities.first.id;
+  if (!cities.any((c) => c.id == parentId)) parentId = cities.first.id;
+
+  final saved = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(region == null ? L.message698 : L.message699),
+      content: Form(
+        key: formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              initialValue: title,
+              decoration: const InputDecoration(labelText: L.message700),
+              validator: (value) =>
+                  (value == null || value.trim().isEmpty) ? L.message704 : null,
+              onChanged: (value) => title = value,
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: parentId,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: L.message701),
+              items: [
+                for (final city in cities)
+                  DropdownMenuItem(value: city.id, child: Text(city.title)),
+              ],
+              onChanged: (value) {
+                if (value != null) parentId = value;
+              },
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext, false),
+          child: const Text(L.message015),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (formKey.currentState?.validate() != true) return;
+            Navigator.pop(dialogContext, true);
+          },
+          child: const Text(L.message710),
+        ),
+      ],
+    ),
+  );
+  if (saved != true || !context.mounted) return;
+  await runAction(
+    context,
+    () async {
+      if (region == null) {
+        await repo.createUrbanDistrict(title: title, parentId: parentId);
+      } else {
+        await repo.updateUrbanDistrict(
+          region.id,
+          title: title,
+          parentId: parentId,
+        );
+      }
+    },
+    success: region == null ? L.message707 : L.message708,
   );
 }
 

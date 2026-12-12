@@ -698,4 +698,20 @@ abstract final class L {
   static const residenceIntent = "محل سکونت";
   static const message696 = "برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید";
   static const message697 = "تصویر نمادین نقشه ایران";
+  static const message698 = "افزودن منطقه";
+  static const message699 = "ویرایش منطقه";
+  static const message700 = "عنوان منطقه";
+  static const message701 = "شهر والد";
+  static const message702 = "حذف منطقه";
+  static const message703 = "این منطقه نمونه از فهرست حذف می‌شود.";
+  static const message704 = "عنوان منطقه را وارد کنید.";
+  static const message705 = "یک شهر والد انتخاب کنید.";
+  static const message706 =
+      "پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.";
+  static const message707 = "منطقه نمونه افزوده شد.";
+  static const message708 = "منطقه نمونه به‌روز شد.";
+  static const message709 = "منطقه نمونه حذف شد.";
+  static const message710 = "ذخیره";
+  static const message711 = "ویرایش";
+  static const message712 = "حذف";
 }

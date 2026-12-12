@@ -188,6 +188,58 @@ class DemoRepository extends ChangeNotifier
     }
     tx.put(tx.required('profile', tx.user).copy({'regionId': id}));
   });
+  Future<Entity> createUrbanDistrict({
+    required String title,
+    required String parentId,
+  }) => _write('RegionCreated', (tx) {
+    final name = title.trim();
+    if (name.isEmpty) throw const DemoFailure('validation', L.message704);
+    final parent = tx.required('region', parentId);
+    if (parent.text('level') != 'city') {
+      throw const DemoFailure('validation', L.message705);
+    }
+    return tx.make('region', 'REG', {
+      'title': name,
+      'level': 'urbanDistrict',
+      'parentId': parentId,
+      'ownerId': '',
+    });
+  });
+  Future<void> updateUrbanDistrict(
+    String id, {
+    required String title,
+    required String parentId,
+  }) => _write('RegionUpdated', (tx) {
+    final region = tx.required('region', id);
+    if (region.text('level') != 'urbanDistrict') {
+      throw const DemoFailure('validation', L.message639);
+    }
+    final name = title.trim();
+    if (name.isEmpty) throw const DemoFailure('validation', L.message704);
+    final parent = tx.required('region', parentId);
+    if (parent.text('level') != 'city') {
+      throw const DemoFailure('validation', L.message705);
+    }
+    tx.put(
+      region.copy({
+        'title': name,
+        'parentId': parentId,
+        'updatedAt': tx.now,
+      }),
+    );
+  });
+  Future<void> deleteUrbanDistrict(String id, {required bool confirmed}) =>
+      _write('RegionDeleted', (tx) {
+        if (!confirmed) throw const DemoFailure('confirmation', L.message662);
+        final region = tx.required('region', id);
+        if (region.text('level') != 'urbanDistrict') {
+          throw const DemoFailure('validation', L.message639);
+        }
+        if (tx.required('profile', tx.user).text('regionId') == id) {
+          throw const DemoFailure('validation', L.message706);
+        }
+        tx.rows.remove('region/$id');
+      });
   Future<void> updateProfile({List<String>? interests, bool? notifications}) =>
       _write('PreferencesUpdated', (tx) {
         tx.put(
