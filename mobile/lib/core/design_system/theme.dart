@@ -1,13 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 abstract final class Brand {
   static const primary = Color(0xFF173B68);
   static const teal = Color(0xFF0D9488);
   static const page = Color(0xFFF6F8FB);
+  static const pageDark = Color(0xFF101D2B);
   static const ink = Color(0xFF18283D);
   static const success = Color(0xFF15803D);
   static const warning = Color(0xFFB45309);
   static const danger = Color(0xFFB91C1C);
+
+  /// Status / nav bar chrome matched to scaffold background.
+  static SystemUiOverlayStyle systemOverlay({required bool dark}) {
+    final background = dark ? pageDark : page;
+    final iconBrightness = dark ? Brightness.light : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: background,
+      statusBarIconBrightness: iconBrightness,
+      statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarColor: background,
+      systemNavigationBarIconBrightness: iconBrightness,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
   static const spaceXs = 4.0;
   static const spaceSm = 8.0;
   static const spaceMd = 12.0;
@@ -79,11 +96,13 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
         primary: dark ? const Color(0xFFA8CAFF) : Brand.primary,
         secondary: dark ? const Color(0xFF70DBCE) : Brand.teal,
       );
+  final scaffoldBackground = dark ? Brand.pageDark : Brand.page;
+  final overlay = Brand.systemOverlay(dark: dark);
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     fontFamily: 'Vazirmatn',
-    scaffoldBackgroundColor: dark ? const Color(0xFF101D2B) : Brand.page,
+    scaffoldBackgroundColor: scaffoldBackground,
     extensions: [dark ? BrandTokens.dark : BrandTokens.light],
     textTheme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light)
         .textTheme
@@ -103,19 +122,20 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
           ),
         ),
     iconTheme: const IconThemeData(fill: 0, weight: 400, opticalSize: 24),
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: Brand.primary,
       foregroundColor: Colors.white,
       centerTitle: false,
       toolbarHeight: 64,
       elevation: 0,
-      iconTheme: IconThemeData(
+      systemOverlayStyle: overlay,
+      iconTheme: const IconThemeData(
         color: Colors.white,
         fill: 0,
         weight: 400,
         opticalSize: 24,
       ),
-      actionsIconTheme: IconThemeData(
+      actionsIconTheme: const IconThemeData(
         color: Colors.white,
         fill: 0,
         weight: 400,

@@ -63,7 +63,7 @@ class FloatingEdgeScrim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final base = isDark ? const Color(0xFF101D2B) : Brand.page;
+    final base = isDark ? Brand.pageDark : Brand.page;
     final isTop = edge == FloatingEdge.top;
     final begin = isTop ? Alignment.topCenter : Alignment.bottomCenter;
     final end = isTop ? Alignment.bottomCenter : Alignment.topCenter;

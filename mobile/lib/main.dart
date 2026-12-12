@@ -66,89 +66,102 @@ class _BootstrapState extends State<Bootstrap> {
           child: const CitizenApp(),
         );
       }
-      return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        locale: const Locale('fa', 'IR'),
-        supportedLocales: const [Locale('fa', 'IR')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: appTheme(),
-        home: Scaffold(
-          backgroundColor: _splashBg,
-          body: Stack(
-            fit: StackFit.expand,
-            children: [
-              const ColoredBox(color: _splashBg),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x0005080F),
-                      Color(0x2205080F),
-                      Color(0xB3173B68),
-                      Brand.primary,
-                    ],
-                    stops: [0, .45, .78, 1],
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: const SystemUiOverlayStyle(
+          statusBarColor: _splashBg,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemStatusBarContrastEnforced: false,
+          systemNavigationBarColor: _splashBg,
+          systemNavigationBarIconBrightness: Brightness.light,
+          systemNavigationBarContrastEnforced: false,
+        ),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          locale: const Locale('fa', 'IR'),
+          supportedLocales: const [Locale('fa', 'IR')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: appTheme(),
+          home: Scaffold(
+            backgroundColor: _splashBg,
+            body: Stack(
+              fit: StackFit.expand,
+              children: [
+                const ColoredBox(color: _splashBg),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x0005080F),
+                        Color(0x2205080F),
+                        Color(0xB3173B68),
+                        Brand.primary,
+                      ],
+                      stops: [0, .45, .78, 1],
+                    ),
                   ),
                 ),
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Brand.spaceXl),
-                  child: Column(
-                    children: [
-                      const Spacer(flex: 2),
-                      const SizedBox(
-                        width: 220,
-                        height: 220,
-                        child: IranOutlineIllustration(),
-                      ),
-                      const SizedBox(height: Brand.spaceXl),
-                      const Text(
-                        L.message003,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w700,
-                          height: 1.15,
-                          letterSpacing: -0.4,
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Brand.spaceXl,
+                    ),
+                    child: Column(
+                      children: [
+                        const Spacer(flex: 2),
+                        const SizedBox(
+                          width: 220,
+                          height: 220,
+                          child: IranOutlineIllustration(),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        L.message594,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: _splashTagline.withValues(alpha: .95),
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
+                        const SizedBox(height: Brand.spaceXl),
+                        const Text(
+                          L.message003,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w700,
+                            height: 1.15,
+                            letterSpacing: -0.4,
+                          ),
                         ),
-                      ),
-                      const Spacer(flex: 3),
-                      if (snapshot.hasError) ...[
-                        const DemoLabel(text: L.message621),
-                        const SizedBox(height: Brand.spaceMd),
-                        FilledButton(
-                          onPressed: () => setState(() {
-                            future = load();
-                            future.ignore();
-                          }),
-                          child: const Text(L.message012),
+                        const SizedBox(height: 6),
+                        Text(
+                          L.message594,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: _splashTagline.withValues(alpha: .95),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                          ),
                         ),
-                      ] else
-                        LoadingAnimationWidget.staggeredDotsWave(
-                          color: _splashAccent,
-                          size: 42,
-                        ),
-                      const SizedBox(height: Brand.spaceXl),
-                    ],
+                        const Spacer(flex: 3),
+                        if (snapshot.hasError) ...[
+                          const DemoLabel(text: L.message621),
+                          const SizedBox(height: Brand.spaceMd),
+                          FilledButton(
+                            onPressed: () => setState(() {
+                              future = load();
+                              future.ignore();
+                            }),
+                            child: const Text(L.message012),
+                          ),
+                        ] else
+                          LoadingAnimationWidget.staggeredDotsWave(
+                            color: _splashAccent,
+                            size: 42,
+                          ),
+                        const SizedBox(height: Brand.spaceXl),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
