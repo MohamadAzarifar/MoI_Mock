@@ -17,7 +17,6 @@ class RegionSelectorScreen extends StatelessWidget {
       title: L.message303,
       subtitle: L.message304,
       children: [
-        const DemoLabel(text: L.message305),
         for (final region
             in repo
                 .all('region')

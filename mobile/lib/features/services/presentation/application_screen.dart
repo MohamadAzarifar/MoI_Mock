@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/floating_app_bar.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
 import '../../../domain/entities/entity.dart';
@@ -287,17 +288,24 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
             onPressed: canSubmit ? submit : null,
             child: Text(busy ? L.message580 : L.message581),
           );
+    final appBarClearance = FloatingAppBarInset.of(context);
     return Column(
       children: [
         Expanded(
           child: SafeArea(
+            top: appBarClearance == 0,
             bottom: false,
             child: Align(
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 840),
                 child: ListView(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 24),
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    16,
+                    20 + appBarClearance,
+                    16,
+                    24,
+                  ),
                   children: [
                     Text(
                       titleText,

@@ -71,6 +71,90 @@ class PersonalizationHint extends StatelessWidget {
   );
 }
 
+/// Full-width “ask the assistant” CTA used at the end of most screens.
+class AssistantAskCta extends StatelessWidget {
+  const AssistantAskCta({super.key, this.onPressed});
+  final VoidCallback? onPressed;
+
+  static const _sparkle = Color(0xFF8EE5DA);
+  static const _end = Color(0xFF0F5C6B);
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final open =
+        onPressed ??
+        () => context.openAssistant(
+          contextRoute: GoRouterState.of(context).uri.toString(),
+        );
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: open,
+        borderRadius: BorderRadius.circular(Brand.radiusLg),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Brand.radiusLg),
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.centerStart,
+              end: AlignmentDirectional.centerEnd,
+              colors: dark
+                  ? const [Color(0xFF1A3F52), Color(0xFF0D6B62)]
+                  : const [Brand.primary, _end],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: (dark ? Brand.teal : Brand.primary).withValues(
+                  alpha: dark ? .28 : .2,
+                ),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 12, 14),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .14),
+                    borderRadius: BorderRadius.circular(Brand.radiusMd),
+                  ),
+                  child: const Icon(
+                    Symbols.auto_awesome_rounded,
+                    color: _sparkle,
+                  ),
+                ),
+                const SizedBox(width: Brand.spaceMd),
+                const Expanded(
+                  child: Text(
+                    L.message002,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontFamily: 'Vazirmatn',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      height: 1.35,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Symbols.chevron_right_rounded,
+                  color: Colors.white.withValues(alpha: .9),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class PageFrame extends StatelessWidget {
   const PageFrame({
     super.key,
@@ -82,6 +166,7 @@ class PageFrame extends StatelessWidget {
     this.assistant = true,
     this.showDemoLabel = false,
     this.padding,
+    this.childSpacing = Brand.spaceLg,
   });
   final String title;
   final String? subtitle;
@@ -90,6 +175,7 @@ class PageFrame extends StatelessWidget {
   final bool assistant;
   final bool showDemoLabel;
   final EdgeInsetsGeometry? padding;
+  final double childSpacing;
   @override
   Widget build(BuildContext context) {
     final navClearance = FloatingNavInset.of(context);
@@ -121,7 +207,10 @@ class PageFrame extends StatelessWidget {
                       Text(
                         title,
                         style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                            ?.copyWith(
+                              fontFamily: 'Vazirmatn',
+                              fontWeight: FontWeight.w700,
+                            ),
                       ),
                       if (subtitle != null)
                         Text(
@@ -142,16 +231,9 @@ class PageFrame extends StatelessWidget {
             const SizedBox(height: 20),
             for (final child in children) ...[
               child,
-              const SizedBox(height: Brand.spaceLg),
+              SizedBox(height: childSpacing),
             ],
-            if (assistant)
-              TextButton.icon(
-                onPressed: () => context.openAssistant(
-                  contextRoute: GoRouterState.of(context).uri.toString(),
-                ),
-                icon: const Icon(Symbols.auto_awesome_rounded),
-                label: const Text(L.message002),
-              ),
+            if (assistant) const AssistantAskCta(),
             if (showDemoLabel) const DemoLabel(),
             ],
           ),
@@ -217,20 +299,24 @@ class SectionTitle extends StatelessWidget {
   final String? action;
   final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.spaceBetween,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    spacing: Brand.spaceLg,
-    children: [
-      Text(
-        title,
-        style: Theme.of(
-          context,
-        ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-      ),
-      if (action != null) TextButton(onPressed: onTap, child: Text(action!)),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: Brand.spaceLg,
+      children: [
+        Text(
+          title,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        if (action != null) TextButton(onPressed: onTap, child: Text(action!)),
+      ],
+    );
+  }
 }
 
 class InfoCard extends StatelessWidget {

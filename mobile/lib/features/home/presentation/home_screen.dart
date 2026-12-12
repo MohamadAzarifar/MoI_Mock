@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
       final alerts = repo.local('alert').take(1).toList();
       return PageFrame(
         title: L.message165(repo.profile?.text('firstName') ?? ''),
-        subtitle: L.message166(displayDate(repo.clock.iso)),
+        childSpacing: Brand.spaceXl,
         children: [
           InfoCard(
             title: regionName,
@@ -43,8 +43,19 @@ class HomeScreen extends StatelessWidget {
             color: Brand.teal,
             onTap: () => context.push('/area/selector'),
           ),
-          PersonalizationHint(regionName),
-          const HomeSearchField(),
+          if (alerts.isNotEmpty) ...[
+            const SectionTitle(L.message183),
+            ...alerts.map(
+              (e) => AlertBanner(
+                title: L.message184(e.title),
+                subtitle: repo.clock.expired(e.text('validUntil'))
+                    ? L.message185
+                    : L.message186,
+                expired: repo.clock.expired(e.text('validUntil')),
+                onTap: () => context.push('/safety/alerts/${e.id}'),
+              ),
+            ),
+          ],
           if (attention.isNotEmpty) ...[
             const SectionTitle(L.message685),
             ...attention.take(3).map(CaseCard.new),
@@ -233,19 +244,6 @@ class HomeScreen extends StatelessWidget {
                   onTap: () => context.push('/area/projects/${e.id}'),
                 ),
               ),
-          if (alerts.isNotEmpty) ...[
-            const SectionTitle(L.message183),
-            ...alerts.map(
-              (e) => AlertBanner(
-                title: L.message184(e.title),
-                subtitle: repo.clock.expired(e.text('validUntil'))
-                    ? L.message185
-                    : L.message186,
-                expired: repo.clock.expired(e.text('validUntil')),
-                onTap: () => context.push('/safety/alerts/${e.id}'),
-              ),
-            ),
-          ],
         ],
       );
     },

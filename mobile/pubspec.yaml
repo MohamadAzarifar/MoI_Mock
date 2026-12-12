@@ -39,5 +39,6 @@ flutter:
     - family: Vazirmatn
       fonts:
         - asset: assets/fonts/Vazirmatn-Regular.ttf
+          weight: 400
         - asset: assets/fonts/Vazirmatn-Bold.ttf
           weight: 700
