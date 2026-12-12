@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/floating_app_bar.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
@@ -29,19 +30,25 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   String? conversationId, error;
   bool busy = false;
   bool restoring = false;
+  bool contextChipDismissed = false;
   String failedInput = '';
+
   @override
   void initState() {
     super.initState();
+    input.addListener(_onInputChanged);
     Future.microtask(_start);
   }
 
   @override
   void dispose() {
+    input.removeListener(_onInputChanged);
     input.dispose();
     scroll.dispose();
     super.dispose();
   }
+
+  void _onInputChanged() => setState(() {});
 
   Future<void> _start({bool force = false}) async {
     final repo = ref.read(repositoryProvider);
@@ -58,7 +65,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
               contextId: widget.contextId,
             );
       if (!mounted) return;
-      setState(() => conversationId = c.id);
+      setState(() {
+        conversationId = c.id;
+        contextChipDismissed = false;
+      });
       if (widget.intent.isNotEmpty && !force) {
         await send(switch (widget.intent) {
           'fill_form' => L.message128,
@@ -96,32 +106,98 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     }
   }
 
+  void _showHistory(DemoRepository repo) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(context).height * .6,
+          child: ListView(
+            children: [
+              const ListTile(title: Text(L.message133)),
+              for (final c in repo.all('conversation').reversed)
+                ListTile(
+                  title: Text(c.title),
+                  subtitle: Text(
+                    displayDate(c.text('updatedAt'), time: true),
+                  ),
+                  onTap: () {
+                    setState(() => conversationId = c.id);
+                    Navigator.pop(context);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showVoiceSamples() {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ListTile(title: Text(L.message146)),
+            for (final phrase in [
+              L.message147,
+              L.message148,
+              L.message149,
+            ])
+              ListTile(
+                title: Text(phrase),
+                onTap: () {
+                  Navigator.pop(context);
+                  send(phrase);
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openContext(String route) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(route);
+    }
+  }
+
   Widget actionCard(Map<String, dynamic> card, DemoRepository repo) {
     final kind = card['kind'] as String;
     if (kind == 'prompt') {
       return Padding(
         padding: const EdgeInsets.only(bottom: 8),
-        child: OutlinedButton(
+        child: ActionChip(
+          label: Text(card['title'] as String),
           onPressed: busy ? null : () => send(card['command'] as String),
-          child: Text(card['title'] as String),
         ),
       );
     }
     final id = card['id'] as String?;
     final entity = id == null ? null : repo.get(kind, id);
-    if (kind == 'case' && entity != null) return CaseCard(entity);
+    if (kind == 'case' && entity != null) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: CaseCard(entity),
+      );
+    }
+    final title = entity?.title.isNotEmpty == true
+        ? entity!.title
+        : card['title'] as String? ?? L.message130;
+    final icon = kind == 'draft'
+        ? Symbols.fact_check_rounded
+        : Symbols.arrow_forward_rounded;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: InfoCard(
-        title: entity?.title.isNotEmpty == true
-            ? entity!.title
-            : card['title'] as String? ?? L.message130,
-        subtitle: kind == 'draft'
-            ? entity?.text('description')
-            : kind == 'service' && entity != null
-            ? '${repo.name('authority', entity.text('authorityId'))}\n${entity.items('requirements').join(' · ')}'
-            : null,
-        icon: kind == 'draft' ? Symbols.fact_check_rounded : Symbols.arrow_back_rounded,
+      child: _ToolResultRow(
+        title: title,
+        icon: icon,
         onTap: () => context.openRoute(card['route'] as String),
       ),
     );
@@ -130,6 +206,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = ref.watch(repositoryProvider);
+    final scheme = Theme.of(context).colorScheme;
     final conversation = conversationId == null
         ? null
         : repo.get('conversation', conversationId!);
@@ -148,116 +225,83 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         .all('message')
         .where((e) => e.text('conversationId') == conversationId)
         .toList();
-    return SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          L.message131,
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                        Wrap(
-                          children: [
-                            IconButton(
-                              tooltip: L.message132,
-                              onPressed: () => showModalBottomSheet<void>(
-                                context: context,
-                                isScrollControlled: true,
-                                builder: (context) => SafeArea(
-                                  child: SizedBox(
-                                    height:
-                                        MediaQuery.sizeOf(context).height * .6,
-                                    child: ListView(
-                                      children: [
-                                        const ListTile(
-                                          title: Text(L.message133),
-                                        ),
-                                        for (final c
-                                            in repo
-                                                .all('conversation')
-                                                .reversed)
-                                          ListTile(
-                                            title: Text(c.title),
-                                            subtitle: Text(
-                                              displayDate(
-                                                c.text('updatedAt'),
-                                                time: true,
-                                              ),
-                                            ),
-                                            onTap: () {
-                                              setState(
-                                                () => conversationId = c.id,
-                                              );
-                                              Navigator.pop(context);
-                                            },
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              icon: const Icon(Symbols.history_rounded),
-                            ),
-                            IconButton(
-                              tooltip: L.message134,
-                              onPressed: busy
-                                  ? null
-                                  : () => _start(force: true),
-                              icon: const Icon(Symbols.add_comment_rounded),
-                            ),
-                          ],
-                        ),
-                      ],
+    final appBarClearance = FloatingAppBarInset.of(context);
+    final contextRoute = conversation?.text('contextRoute') ?? '';
+    final showContextChip =
+        contextRoute.isNotEmpty && !contextChipDismissed;
+    final canSend = !busy && input.text.trim().isNotEmpty;
+    final iconColor = scheme.onSurfaceVariant;
+    final bottomSafe = MediaQuery.paddingOf(context).bottom;
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 840),
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                8,
+                8 + appBarClearance,
+                8,
+                0,
+              ),
+              child: Row(
+                children: [
+                  const Spacer(),
+                  IconButton(
+                    tooltip: L.message132,
+                    onPressed: () => _showHistory(repo),
+                    icon: Icon(
+                      Symbols.history_rounded,
+                      color: iconColor,
+                      weight: 400,
+                      size: 22,
                     ),
+                  ),
+                  IconButton(
+                    tooltip: L.message134,
+                    onPressed: busy ? null : () => _start(force: true),
+                    icon: Icon(
+                      Symbols.add_comment_rounded,
+                      color: busy
+                          ? iconColor.withValues(alpha: 0.38)
+                          : iconColor,
+                      weight: 400,
+                      size: 22,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                controller: scroll,
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                children: [
+                  if (messages.isEmpty) ...[
+                    const SizedBox(height: 32),
+                    Icon(
+                      Symbols.auto_awesome_rounded,
+                      size: 48,
+                      color: scheme.primary,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      L.message137,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     Text(
                       L.message135,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        color: scheme.onSurfaceVariant,
                         height: 1.45,
                       ),
                     ),
-                    if ((conversation?.text('contextRoute') ?? '').isNotEmpty)
-                      TextButton(
-                        onPressed: () {
-                          if (context.canPop()) {
-                            context.pop();
-                          } else {
-                            context.go(conversation!.text('contextRoute'));
-                          }
-                        },
-                        child: const Text(L.message136),
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: ListView(
-                  controller: scroll,
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    if (messages.isEmpty) ...[
-                      const SizedBox(height: 24),
-                      Icon(
-                        Symbols.auto_awesome_rounded,
-                        size: 48,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-                    const Text(L.message137),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 16),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -277,156 +321,237 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                               .toList(),
                     ),
                     const SizedBox(height: 18),
-                    for (final message in messages)
-                      Align(
-                        alignment: message.text('sender') == 'user'
-                            ? AlignmentDirectional.centerEnd
-                            : AlignmentDirectional.centerStart,
-                        child: Container(
-                          width: MediaQuery.sizeOf(context).width > 600
+                  ],
+                  for (final message in messages)
+                    Align(
+                      alignment: message.text('sender') == 'user'
+                          ? AlignmentDirectional.centerEnd
+                          : AlignmentDirectional.centerStart,
+                      child: Container(
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.sizeOf(context).width > 600
                               ? 600
-                              : null,
-                          margin: const EdgeInsets.only(bottom: 16),
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: message.text('sender') == 'user'
-                                ? Theme.of(context).colorScheme.primaryContainer
-                                : Theme.of(context).colorScheme.surface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .outlineVariant
-                                  .withValues(alpha: .5),
+                              : MediaQuery.sizeOf(context).width * 0.92,
+                        ),
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: message.text('sender') == 'user'
+                              ? scheme.primaryContainer
+                              : scheme.surfaceContainerHighest.withValues(
+                                  alpha: 0.65,
+                                ),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Semantics(
+                              liveRegion:
+                                  message == messages.last &&
+                                  message.text('sender') == 'assistant',
+                              child: SelectableText(message.text('text')),
                             ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                message.text('sender') == 'user'
-                                    ? L.message140
-                                    : L.message141,
-                                style: Theme.of(context).textTheme.labelMedium
-                                    ?.copyWith(
-                                      color: Theme.of(context).brightness ==
-                                              Brightness.dark
-                                          ? const Color(0xFF70DBCE)
-                                          : Brand.teal,
-                                    ),
-                              ),
-                              const SizedBox(height: 6),
-                              Semantics(
-                                liveRegion:
-                                    message == messages.last &&
-                                    message.text('sender') == 'assistant',
-                                child: SelectableText(message.text('text')),
-                              ),
+                            if (message.items('cards').isNotEmpty) ...[
                               const SizedBox(height: 10),
                               for (final card in message.items('cards'))
                                 actionCard(
                                   Map<String, dynamic>.from(card as Map),
                                   repo,
                                 ),
+                            ],
+                            const SizedBox(height: 6),
+                            Text(
+                              displayDate(
+                                message.text('createdAt'),
+                                time: true,
+                              ),
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(color: scheme.onSurfaceVariant),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  if (busy)
+                    Semantics(
+                      liveRegion: true,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Symbols.more_horiz_rounded,
+                                size: 20,
+                                color: scheme.primary,
+                                weight: 400,
+                              ),
+                              const SizedBox(width: 8),
                               Text(
-                                L.message142(
-                                  displayDate(
-                                    message.text('createdAt'),
-                                    time: true,
-                                  ),
-                                ),
-                                style: Theme.of(context).textTheme.labelSmall,
+                                L.message143,
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(color: scheme.onSurfaceVariant),
                               ),
                             ],
                           ),
                         ),
                       ),
-                    if (busy)
-                      Semantics(
-                        liveRegion: true,
-                        child: AnimatedOpacity(
-                          opacity: 1,
-                          duration: const Duration(milliseconds: 250),
-                          child: const InfoCard(
-                            title: L.message143,
-                            icon: Symbols.more_horiz_rounded,
-                          ),
-                        ),
-                      ),
-                    if (error != null) ...[
-                      DemoLabel(text: error!, danger: true),
-                      TextButton(
-                        onPressed: () => conversationId == null
-                            ? _start()
-                            : send(failedInput),
-                        child: const Text(L.message012),
-                      ),
-                      TextButton(
-                        onPressed: () => context.push('/demo'),
-                        child: const Text(L.message144),
-                      ),
-                    ],
+                    ),
+                  if (error != null) ...[
+                    DemoLabel(text: error!, danger: true),
+                    TextButton(
+                      onPressed: () => conversationId == null
+                          ? _start()
+                          : send(failedInput),
+                      child: const Text(L.message012),
+                    ),
+                    TextButton(
+                      onPressed: () => context.push('/demo'),
+                      child: const Text(L.message144),
+                    ),
                   ],
+                ],
+              ),
+            ),
+            if (showContextChip)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: InputChip(
+                    avatar: Icon(
+                      Symbols.link_rounded,
+                      size: 18,
+                      color: iconColor,
+                      weight: 400,
+                    ),
+                    label: const Text(L.message136),
+                    onPressed: () => _openContext(contextRoute),
+                    onDeleted: () =>
+                        setState(() => contextChipDismissed = true),
+                    deleteIconColor: iconColor,
+                  ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    IconButton(
-                      tooltip: L.message145,
-                      onPressed: () => showModalBottomSheet<void>(
-                        context: context,
-                        builder: (context) => SafeArea(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const ListTile(title: Text(L.message146)),
-                              for (final phrase in [
-                                L.message147,
-                                L.message148,
-                                L.message149,
-                              ])
-                                ListTile(
-                                  title: Text(phrase),
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                    send(phrase);
-                                  },
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      icon: const Icon(Symbols.mic_rounded),
-                    ),
-                    Expanded(
-                      child: TextField(
-                        key: const Key('chat-input'),
-                        controller: input,
-                        minLines: 1,
-                        maxLines: 4,
-                        onSubmitted: send,
-                        decoration: InputDecoration(
-                          labelText: L.message150,
-                          suffixIcon: IconButton(
-                            tooltip: L.message151,
-                            onPressed: input.clear,
-                            icon: const Icon(Symbols.close_rounded),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton.filled(
-                      key: const Key('chat-send'),
-                      tooltip: L.message152,
-                      onPressed: busy ? null : () => send(input.text),
-                      icon: const Icon(Symbols.send_rounded),
-                    ),
-                  ],
+            Padding(
+              padding: EdgeInsets.fromLTRB(12, 0, 12, 12 + bottomSafe),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(
+                    color: scheme.outlineVariant.withValues(alpha: 0.5),
+                  ),
                 ),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      IconButton(
+                        tooltip: L.message145,
+                        onPressed: busy ? null : _showVoiceSamples,
+                        icon: Icon(
+                          Symbols.mic_rounded,
+                          color: busy
+                              ? iconColor.withValues(alpha: 0.38)
+                              : iconColor,
+                          weight: 400,
+                          size: 22,
+                        ),
+                      ),
+                      Expanded(
+                        child: TextField(
+                          key: const Key('chat-input'),
+                          controller: input,
+                          minLines: 1,
+                          maxLines: 4,
+                          onSubmitted: send,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                          decoration: InputDecoration(
+                            hintText: L.message150,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            filled: false,
+                            isDense: true,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 12,
+                            ),
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        key: const Key('chat-send'),
+                        tooltip: L.message152,
+                        // Keep enabled while idle so journey tests can wait on
+                        // onPressed; send() no-ops on empty text.
+                        onPressed: busy ? null : () => send(input.text),
+                        icon: Icon(
+                          Symbols.send_rounded,
+                          color: canSend
+                              ? scheme.primary
+                              : iconColor.withValues(alpha: 0.45),
+                          weight: 400,
+                          size: 22,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ToolResultRow extends StatelessWidget {
+  const _ToolResultRow({
+    required this.title,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String title;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surface.withValues(alpha: 0.9),
+      borderRadius: BorderRadius.circular(Brand.radiusMd),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Brand.radiusMd),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: scheme.primary, weight: 400),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              NavChevron(
+                size: 20,
+                color: scheme.onSurfaceVariant,
               ),
             ],
           ),
