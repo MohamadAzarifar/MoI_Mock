@@ -162,13 +162,8 @@ class PageFrame extends StatelessWidget {
 }
 
 class DetailScaffold extends StatelessWidget {
-  const DetailScaffold({
-    super.key,
-    required this.child,
-    this.title = L.message003,
-  });
+  const DetailScaffold({super.key, required this.child});
   final Widget child;
-  final String title;
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
@@ -200,7 +195,6 @@ class DetailScaffold extends StatelessWidget {
             right: 0,
             top: 0,
             child: FloatingDetailAppBar(
-              title: title,
               onBack: () {
                 if (context.canPop()) {
                   context.pop();

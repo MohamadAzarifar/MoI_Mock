@@ -356,23 +356,20 @@ class FloatingShellAppBar extends StatelessWidget {
   }
 }
 
-/// Detail top chrome: back circle + title pill + home circle.
+/// Detail top chrome: back circle + home circle.
 class FloatingDetailAppBar extends StatelessWidget {
   const FloatingDetailAppBar({
     super.key,
-    required this.title,
     required this.onBack,
     required this.onHome,
   });
 
-  final String title;
   final VoidCallback onBack;
   final VoidCallback onHome;
 
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.viewPaddingOf(context).top;
-    final primary = Theme.of(context).colorScheme.primary;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -390,31 +387,7 @@ class FloatingDetailAppBar extends StatelessWidget {
               tooltip: L.message004,
               onTap: onBack,
             ),
-            const SizedBox(width: FloatingChromeMetrics.gap),
-            Expanded(
-              child: FloatingGlassPill(
-                height: FloatingChromeMetrics.circleSize,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Vazirmatn',
-                        color: primary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        height: 1.2,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: FloatingChromeMetrics.gap),
+            const Spacer(),
             FloatingCircleButton(
               icon: Symbols.home_rounded,
               tooltip: L.message005,
