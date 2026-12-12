@@ -742,8 +742,9 @@ class SearchBox extends StatelessWidget {
   Widget build(BuildContext context) => TextField(
     controller: controller,
     onChanged: onChanged,
+    textInputAction: TextInputAction.search,
     decoration: InputDecoration(
-      labelText: hint,
+      hintText: hint,
       prefixIcon: const Icon(Symbols.search_rounded),
       suffixIcon: controller == null
           ? null
@@ -757,6 +758,130 @@ class SearchBox extends StatelessWidget {
             ),
     ),
   );
+}
+
+/// Search field paired with a compact filter control — one find/refine toolbar.
+class SearchFilterBar extends StatelessWidget {
+  const SearchFilterBar({
+    super.key,
+    required this.onSearchChanged,
+    required this.onFilterPressed,
+    this.searchController,
+    this.searchHint = L.message009,
+    this.filterCount = 0,
+  });
+  final ValueChanged<String> onSearchChanged;
+  final VoidCallback onFilterPressed;
+  final TextEditingController? searchController;
+  final String searchHint;
+  final int filterCount;
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Expanded(
+        child: SearchBox(
+          controller: searchController,
+          onChanged: onSearchChanged,
+          hint: searchHint,
+        ),
+      ),
+      const SizedBox(width: Brand.spaceSm),
+      FilterButton(
+        compact: true,
+        activeCount: filterCount,
+        onPressed: onFilterPressed,
+      ),
+    ],
+  );
+}
+
+/// Labeled primary facet (domain, status, …) — distinct from sheet filters.
+class FacetSection extends StatelessWidget {
+  const FacetSection({
+    super.key,
+    required this.label,
+    required this.values,
+    required this.selected,
+    required this.onSelect,
+  });
+  final String label;
+  final Map<String, String> values;
+  final String selected;
+  final ValueChanged<String> onSelect;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(
+        label,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      const SizedBox(height: Brand.spaceSm),
+      ChoiceStrip(values: values, selected: selected, onSelect: onSelect),
+    ],
+  );
+}
+
+/// Sort control kept out of the filter sheet so order ≠ refine.
+class SortButton extends StatelessWidget {
+  const SortButton({
+    super.key,
+    required this.values,
+    required this.selected,
+    required this.onSelected,
+  });
+  final Map<String, String> values;
+  final String selected;
+  final ValueChanged<String> onSelected;
+  @override
+  Widget build(BuildContext context) {
+    final label = values[selected] ?? L.message519;
+    return PopupMenuButton<String>(
+      tooltip: L.message519,
+      initialValue: selected,
+      onSelected: onSelected,
+      itemBuilder: (context) => [
+        for (final e in values.entries)
+          CheckedPopupMenuItem<String>(
+            value: e.key,
+            checked: e.key == selected,
+            child: Text(e.value),
+          ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Brand.spaceSm,
+          vertical: Brand.spaceXs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Symbols.sort_rounded,
+              size: 20,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: Brand.spaceXs),
+            Flexible(
+              child: Text(
+                label,
+                style: Theme.of(context).textTheme.labelLarge,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(
+              Symbols.arrow_drop_down_rounded,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class HomeSearchField extends StatelessWidget {
@@ -830,19 +955,38 @@ class FilterButton extends StatelessWidget {
     super.key,
     required this.onPressed,
     this.activeCount = 0,
+    this.compact = false,
   });
   final VoidCallback onPressed;
   final int activeCount;
+  final bool compact;
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    onPressed: onPressed,
-    icon: Badge(
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final icon = Badge(
       isLabelVisible: activeCount > 0,
       label: Text(fa(activeCount)),
-      child: const Icon(Symbols.tune_rounded, size: 20),
-    ),
-    label: const Text(L.message682),
-  );
+      child: Icon(
+        Symbols.tune_rounded,
+        size: 20,
+        color: scheme.onSurfaceVariant,
+      ),
+    );
+    if (compact) {
+      return IconButton.outlined(
+        tooltip: L.message682,
+        onPressed: onPressed,
+        style: IconButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
+        icon: icon,
+      );
+    }
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
+      icon: icon,
+      label: const Text(L.message682),
+    );
+  }
 }
 
 class ActiveFilterChips extends StatelessWidget {

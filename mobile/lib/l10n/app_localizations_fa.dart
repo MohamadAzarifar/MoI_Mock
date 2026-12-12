@@ -2244,4 +2244,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message697 => 'تصویر نمادین نقشه ایران';
+
+  @override
+  String get message713 => 'دسته‌بندی';
+
+  @override
+  String get message714 => 'نوع تحویل';
+
+  @override
+  String get message715 => 'نوع پرونده';
 }

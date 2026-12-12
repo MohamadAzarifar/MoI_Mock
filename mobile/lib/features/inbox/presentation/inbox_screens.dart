@@ -26,11 +26,44 @@ class _InboxScreenState extends State<InboxScreen> {
     if (old.initialTab != widget.initialTab) tab = widget.initialTab;
   }
 
-  int get filterCount {
-    var n = 0;
-    if (kind != 'all') n++;
-    if (!newest) n++;
-    return n;
+  int get filterCount => kind == 'all' ? 0 : 1;
+
+  void _openFilters(BuildContext context) {
+    var draftKind = kind;
+    showFilterSheet(
+      context: context,
+      title: L.message682,
+      onReset: () => setState(() => kind = 'all'),
+      onApply: () => setState(() => kind = draftKind),
+      children: [
+        StatefulBuilder(
+          builder: (context, setSheet) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                L.message715,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: Brand.spaceSm),
+              ChoiceStrip(
+                values: const {
+                  'all': L.message268,
+                  'serviceApplication': L.message038,
+                  'localIssue': L.message269,
+                  'suggestion': L.message270,
+                  'incidentDemo': L.message271,
+                  'assistedApplication': L.message272,
+                },
+                selected: draftKind,
+                onSelect: (v) => setSheet(() => draftKind = v),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -85,8 +118,6 @@ class _InboxScreenState extends State<InboxScreen> {
       final activeChips = <(String, VoidCallback)>[
         if (kind != 'all')
           (kindLabels[kind]!, () => setState(() => kind = 'all')),
-        if (!newest)
-          (L.message691, () => setState(() => newest = true)),
       ];
       return PageFrame(
         title: L.message262,
@@ -107,70 +138,49 @@ class _InboxScreenState extends State<InboxScreen> {
               ),
             ],
           ),
-          ChoiceStrip(
-            values: const {
-              'all': L.message215,
-              'active': L.message266,
-              'actionRequired': L.message023,
-              'closed': L.message025,
-              'drafts': L.message267,
-            },
-            selected: tab,
-            onSelect: (v) => setState(() => tab = v),
-          ),
-          SearchBox(onChanged: (v) => setState(() => query = v)),
-          Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FilterButton(
-                activeCount: filterCount,
-                onPressed: () {
-                  var draftKind = kind;
-                  var draftNewest = newest;
-                  showFilterSheet(
-                    context: context,
-                    title: L.message682,
-                    onReset: () => setState(() {
-                      kind = 'all';
-                      newest = true;
-                    }),
-                    onApply: () => setState(() {
-                      kind = draftKind;
-                      newest = draftNewest;
-                    }),
-                    children: [
-                      StatefulBuilder(
-                        builder: (context, setSheet) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            ChoiceStrip(
-                              values: const {
-                                'all': L.message268,
-                                'serviceApplication': L.message038,
-                                'localIssue': L.message269,
-                                'suggestion': L.message270,
-                                'incidentDemo': L.message271,
-                                'assistedApplication': L.message272,
-                              },
-                              selected: draftKind,
-                              onSelect: (v) => setSheet(() => draftKind = v),
-                            ),
-                            SwitchListTile(
-                              contentPadding: EdgeInsets.zero,
-                              title: const Text(L.message273),
-                              value: draftNewest,
-                              onChanged: (v) =>
-                                  setSheet(() => draftNewest = v),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
+              FacetSection(
+                label: L.message051,
+                values: const {
+                  'all': L.message215,
+                  'active': L.message266,
+                  'actionRequired': L.message023,
+                  'closed': L.message025,
+                  'drafts': L.message267,
                 },
+                selected: tab,
+                onSelect: (v) => setState(() => tab = v),
               ),
+              const SizedBox(height: Brand.spaceMd),
+              SearchFilterBar(
+                searchHint: L.message009,
+                filterCount: filterCount,
+                onSearchChanged: (v) => setState(() => query = v),
+                onFilterPressed: () => _openFilters(context),
+              ),
+              if (activeChips.isNotEmpty) ...[
+                const SizedBox(height: Brand.spaceMd),
+                ActiveFilterChips(chips: activeChips),
+              ],
+              if (tab != 'drafts') ...[
+                const SizedBox(height: Brand.spaceMd),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: SortButton(
+                    values: const {
+                      'newest': L.message273,
+                      'oldest': L.message691,
+                    },
+                    selected: newest ? 'newest' : 'oldest',
+                    onSelected: (v) =>
+                        setState(() => newest = v == 'newest'),
+                  ),
+                ),
+              ],
             ],
           ),
-          ActiveFilterChips(chips: activeChips),
           if (tab == 'drafts') ...[
             if (drafts.isEmpty) const EmptyState(message: L.message274),
             for (final d in drafts)

@@ -4281,6 +4281,24 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'تصویر نمادین نقشه ایران'**
   String get message697;
+
+  /// Primary facet label for service domain strip
+  ///
+  /// In fa, this message translates to:
+  /// **'دسته‌بندی'**
+  String get message713;
+
+  /// Filter sheet section for service delivery mode
+  ///
+  /// In fa, this message translates to:
+  /// **'نوع تحویل'**
+  String get message714;
+
+  /// Filter sheet section for inbox case type
+  ///
+  /// In fa, this message translates to:
+  /// **'نوع پرونده'**
+  String get message715;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../domain/rules/rules.dart';
 import '../../home/presentation/home_screen.dart';
@@ -35,9 +36,59 @@ class _ServicesScreenState extends State<ServicesScreen> {
   int get filterCount {
     var n = 0;
     if (mode != 'all') n++;
-    if (sort != 'popular') n++;
     if (!local) n++;
     return n;
+  }
+
+  void _openFilters(BuildContext context) {
+    var draftMode = mode;
+    var draftLocal = local;
+    showFilterSheet(
+      context: context,
+      title: L.message682,
+      onReset: () => setState(() {
+        mode = 'all';
+        local = true;
+      }),
+      onApply: () => setState(() {
+        mode = draftMode;
+        local = draftLocal;
+      }),
+      children: [
+        StatefulBuilder(
+          builder: (context, setSheet) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                L.message714,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: Brand.spaceSm),
+              ChoiceStrip(
+                values: const {
+                  'all': L.message515,
+                  'native': L.message516,
+                  'integrated': L.message517,
+                  'federated': L.message518,
+                },
+                selected: draftMode,
+                onSelect: (v) => setSheet(() => draftMode = v),
+              ),
+              const SizedBox(height: Brand.spaceLg),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text(L.message694),
+                subtitle: const Text(L.message523),
+                value: draftLocal,
+                onChanged: (v) => setSheet(() => draftLocal = v),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -74,118 +125,56 @@ class _ServicesScreenState extends State<ServicesScreen> {
             }[mode]!,
             () => setState(() => mode = 'all'),
           ),
-        if (sort != 'popular')
-          (
-            {
-              'alpha': L.message521,
-              'new': L.message522,
-            }[sort]!,
-            () => setState(() => sort = 'popular'),
-          ),
-        if (!local)
-          (L.message695, () => setState(() => local = true)),
+        if (!local) (L.message695, () => setState(() => local = true)),
       ];
       return PageFrame(
         title: L.message153,
         subtitle: L.message513,
         children: [
-          SearchBox(
-            controller: search,
-            onChanged: (_) => setState(() {}),
-            hint: L.message514,
-          ),
-          ChoiceStrip(
-            values: {
-              'all': L.message215,
-              for (final e in domains.entries.where(
-                (e) => e.key != 'assistant',
-              ))
-                e.key: e.value.$1,
-            },
-            selected: category,
-            onSelect: (v) => setState(() => category = v),
-          ),
-          Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FilterButton(
-                activeCount: filterCount,
-                onPressed: () {
-                  var draftMode = mode;
-                  var draftSort = sort;
-                  var draftLocal = local;
-                  showFilterSheet(
-                    context: context,
-                    title: L.message682,
-                    onReset: () => setState(() {
-                      mode = 'all';
-                      sort = 'popular';
-                      local = true;
-                    }),
-                    onApply: () => setState(() {
-                      mode = draftMode;
-                      sort = draftSort;
-                      local = draftLocal;
-                    }),
-                    children: [
-                      Text(
-                        L.message695,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      StatefulBuilder(
-                        builder: (context, setSheet) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            ChoiceStrip(
-                              values: const {
-                                'all': L.message515,
-                                'native': L.message516,
-                                'integrated': L.message517,
-                                'federated': L.message518,
-                              },
-                              selected: draftMode,
-                              onSelect: (v) => setSheet(() => draftMode = v),
-                            ),
-                            const SizedBox(height: 16),
-                            DropdownButtonFormField<String>(
-                              initialValue: draftSort,
-                              decoration: const InputDecoration(
-                                labelText: L.message519,
-                              ),
-                              items: const [
-                                DropdownMenuItem(
-                                  value: 'popular',
-                                  child: Text(L.message520),
-                                ),
-                                DropdownMenuItem(
-                                  value: 'alpha',
-                                  child: Text(L.message521),
-                                ),
-                                DropdownMenuItem(
-                                  value: 'new',
-                                  child: Text(L.message522),
-                                ),
-                              ],
-                              onChanged: (v) =>
-                                  setSheet(() => draftSort = v!),
-                            ),
-                            SwitchListTile(
-                              contentPadding: EdgeInsets.zero,
-                              title: const Text(L.message523),
-                              value: draftLocal,
-                              onChanged: (v) =>
-                                  setSheet(() => draftLocal = v),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
+              SearchFilterBar(
+                searchController: search,
+                searchHint: L.message514,
+                filterCount: filterCount,
+                onSearchChanged: (_) => setState(() {}),
+                onFilterPressed: () => _openFilters(context),
+              ),
+              const SizedBox(height: Brand.spaceMd),
+              FacetSection(
+                label: L.message713,
+                values: {
+                  'all': L.message215,
+                  for (final e in domains.entries.where(
+                    (e) => e.key != 'assistant',
+                  ))
+                    e.key: e.value.$1,
                 },
+                selected: category,
+                onSelect: (v) => setState(() => category = v),
+              ),
+              if (activeChips.isNotEmpty) ...[
+                const SizedBox(height: Brand.spaceMd),
+                ActiveFilterChips(chips: activeChips),
+              ],
+              const SizedBox(height: Brand.spaceMd),
+              Row(
+                children: [
+                  Expanded(child: Text(L.message524(fa(items.length)))),
+                  SortButton(
+                    values: const {
+                      'popular': L.message520,
+                      'alpha': L.message521,
+                      'new': L.message522,
+                    },
+                    selected: sort,
+                    onSelected: (v) => setState(() => sort = v),
+                  ),
+                ],
               ),
             ],
           ),
-          ActiveFilterChips(chips: activeChips),
-          Text(L.message524(fa(items.length))),
           if (items.isEmpty)
             EmptyState(
               message: L.message525,
@@ -194,6 +183,8 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 search.clear();
                 category = 'all';
                 mode = 'all';
+                sort = 'popular';
+                local = true;
               }),
             ),
           for (final e in items)

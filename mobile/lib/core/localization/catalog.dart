@@ -714,4 +714,7 @@ abstract final class L {
   static const message710 = "ذخیره";
   static const message711 = "ویرایش";
   static const message712 = "حذف";
+  static const message713 = "دسته‌بندی";
+  static const message714 = "نوع تحویل";
+  static const message715 = "نوع پرونده";
 }

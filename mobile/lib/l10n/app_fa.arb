@@ -3017,5 +3017,17 @@
   "message697": "تصویر نمادین نقشه ایران",
   "@message697": {
     "description": "Welcome hero Iran outline illustration semantic label"
+  },
+  "message713": "دسته‌بندی",
+  "@message713": {
+    "description": "Primary facet label for service domain strip"
+  },
+  "message714": "نوع تحویل",
+  "@message714": {
+    "description": "Filter sheet section for service delivery mode"
+  },
+  "message715": "نوع پرونده",
+  "@message715": {
+    "description": "Filter sheet section for inbox case type"
   }
 }
