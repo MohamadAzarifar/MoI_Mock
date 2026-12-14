@@ -6,7 +6,6 @@ import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
-import '../../../domain/rules/rules.dart';
 
 /// Facets for `/services` catalog (journey domains + MoI categories).
 /// Kept separate from Home domains so MoI categories do not appear as home shortcuts.
@@ -30,198 +29,107 @@ const serviceFacets = <String, (String, IconData)>{
   'borderPrograms': (L.message735, Symbols.travel_explore_rounded),
 };
 
-class ServicesScreen extends StatefulWidget {
-  const ServicesScreen({
-    super.key,
-    this.initialQuery = '',
-    this.initialCategory = 'all',
-  });
-  final String initialQuery, initialCategory;
-  @override
-  State<ServicesScreen> createState() => _ServicesScreenState();
-}
-
-class _ServicesScreenState extends State<ServicesScreen> {
-  late final TextEditingController search = TextEditingController(
-    text: widget.initialQuery,
-  );
-  late String category = widget.initialCategory;
-  String mode = 'all', sort = 'popular';
-  bool local = true;
-  @override
-  void dispose() {
-    search.dispose();
-    super.dispose();
-  }
-
-  int get filterCount {
-    var n = 0;
-    if (mode != 'all') n++;
-    if (!local) n++;
-    return n;
-  }
-
-  void _openFilters(BuildContext context) {
-    var draftMode = mode;
-    var draftLocal = local;
-    showFilterSheet(
-      context: context,
-      title: L.message682,
-      onReset: () => setState(() {
-        mode = 'all';
-        local = true;
-      }),
-      onApply: () => setState(() {
-        mode = draftMode;
-        local = draftLocal;
-      }),
-      children: [
-        StatefulBuilder(
-          builder: (context, setSheet) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                L.message714,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: Brand.spaceSm),
-              ChoiceStrip(
-                values: const {
-                  'all': L.message515,
-                  'native': L.message516,
-                  'integrated': L.message517,
-                  'federated': L.message518,
-                },
-                selected: draftMode,
-                onSelect: (v) => setSheet(() => draftMode = v),
-              ),
-              const SizedBox(height: Brand.spaceLg),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text(L.message694),
-                subtitle: const Text(L.message523),
-                value: draftLocal,
-                onChanged: (v) => setSheet(() => draftLocal = v),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
+class ServicesScreen extends StatelessWidget {
+  const ServicesScreen({super.key});
   @override
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'service',
     builder: (repo) {
-      final query = normalizePersian(search.text);
-      final items = repo
+      final local = repo
           .all('service')
-          .where(
-            (e) =>
-                (category == 'all' || e.text('domain') == category) &&
-                (mode == 'all' || e.text('deliveryMode') == mode) &&
-                (!local || e.items('regionIds').contains(repo.regionId)) &&
-                normalizePersian(
-                  '${e.title} ${e.text('description')} ${e.id}',
-                ).contains(query),
-          )
+          .where((e) => e.items('regionIds').contains(repo.regionId))
           .toList();
-      items.sort(
-        (a, b) => sort == 'alpha'
-            ? a.title.compareTo(b.title)
-            : sort == 'new'
-            ? b.id.compareTo(a.id)
-            : b.number('popularity').compareTo(a.number('popularity')),
-      );
-      final activeChips = <(String, VoidCallback)>[
-        if (mode != 'all')
-          (
-            {
-              'native': L.message516,
-              'integrated': L.message517,
-              'federated': L.message518,
-            }[mode]!,
-            () => setState(() => mode = 'all'),
-          ),
-        if (!local) (L.message695, () => setState(() => local = true)),
-      ];
       return PageFrame(
         title: L.message153,
-        subtitle: L.message513,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SearchFilterBar(
-                searchController: search,
-                searchHint: L.message514,
-                filterCount: filterCount,
-                onSearchChanged: (_) => setState(() {}),
-                onFilterPressed: () => _openFilters(context),
-              ),
-              const SizedBox(height: Brand.spaceMd),
-              FacetSection(
-                label: L.message713,
-                values: {
-                  'all': L.message215,
-                  for (final e in serviceFacets.entries) e.key: e.value.$1,
-                },
-                selected: category,
-                onSelect: (v) => setState(() => category = v),
-              ),
-              if (activeChips.isNotEmpty) ...[
-                const SizedBox(height: Brand.spaceMd),
-                ActiveFilterChips(chips: activeChips),
-              ],
-              const SizedBox(height: Brand.spaceMd),
-              Row(
-                children: [
-                  Expanded(child: Text(L.message524(fa(items.length)))),
-                  SortButton(
-                    values: const {
-                      'popular': L.message520,
-                      'alpha': L.message521,
-                      'new': L.message522,
-                    },
-                    selected: sort,
-                    onSelected: (v) => setState(() => sort = v),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          if (items.isEmpty)
-            EmptyState(
-              message: L.message525,
-              action: L.message526,
-              onAction: () => setState(() {
-                search.clear();
-                category = 'all';
-                mode = 'all';
-                sort = 'popular';
-                local = true;
-              }),
-            ),
-          for (final e in items)
+          for (final e in serviceFacets.entries)
             ServiceTile(
-              key: ValueKey(e.id),
-              title: e.title,
-              subtitle: L.message527(
-                repo.name('authority', e.text('authorityId')),
-                e.text('duration'),
+              key: ValueKey(e.key),
+              title: e.value.$1,
+              subtitle: L.message524(
+                fa(local.where((s) => s.text('domain') == e.key).length),
               ),
-              icon:
-                  serviceFacets[e.text('domain')]?.$2 ??
-                  Symbols.assignment_rounded,
-              onTap: () => context.push('/services/${e.id}'),
+              icon: e.value.$2,
+              onTap: () => context.push('/services/category/${e.key}'),
             ),
         ],
       );
     },
   );
+}
+
+class ServiceCategoryScreen extends StatefulWidget {
+  const ServiceCategoryScreen(this.domain, {super.key});
+  final String domain;
+  @override
+  State<ServiceCategoryScreen> createState() => _ServiceCategoryScreenState();
+}
+
+class _ServiceCategoryScreenState extends State<ServiceCategoryScreen> {
+  String sort = 'popular';
+
+  @override
+  Widget build(BuildContext context) {
+    final facet = serviceFacets[widget.domain];
+    final title = facet?.$1 ?? widget.domain;
+    final icon = facet?.$2 ?? Symbols.assignment_rounded;
+    return RepositoryGate(
+      kind: 'service',
+      builder: (repo) {
+        final items = repo
+            .all('service')
+            .where(
+              (e) =>
+                  e.text('domain') == widget.domain &&
+                  e.items('regionIds').contains(repo.regionId),
+            )
+            .toList();
+        items.sort(
+          (a, b) => sort == 'alpha'
+              ? a.title.compareTo(b.title)
+              : sort == 'new'
+              ? b.id.compareTo(a.id)
+              : b.number('popularity').compareTo(a.number('popularity')),
+        );
+        return PageFrame(
+          title: title,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(L.message524(fa(items.length)))),
+                SortButton(
+                  values: const {
+                    'popular': L.message520,
+                    'alpha': L.message521,
+                    'new': L.message522,
+                  },
+                  selected: sort,
+                  onSelected: (v) => setState(() => sort = v),
+                ),
+              ],
+            ),
+            if (items.isEmpty)
+              EmptyState(
+                message: L.message525,
+                action: L.message526,
+                onAction: () => setState(() => sort = 'popular'),
+              ),
+            for (final e in items)
+              ServiceTile(
+                key: ValueKey(e.id),
+                title: e.title,
+                subtitle: L.message527(
+                  repo.name('authority', e.text('authorityId')),
+                  e.text('duration'),
+                ),
+                icon: icon,
+                onTap: () => context.push('/services/${e.id}'),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 class ServiceDetailScreen extends StatelessWidget {

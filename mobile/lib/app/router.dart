@@ -83,11 +83,7 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
             routes: [
               GoRoute(
                 path: '/services',
-                builder: (context, state) => ServicesScreen(
-                  initialQuery: state.uri.queryParameters['query'] ?? '',
-                  initialCategory:
-                      state.uri.queryParameters['category'] ?? 'all',
-                ),
+                builder: (context, state) => const ServicesScreen(),
               ),
             ],
           ),
@@ -118,6 +114,10 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
         (s) => SearchScreen(query: s.uri.queryParameters['query'] ?? ''),
       ),
       detail('/notifications', (s) => const NotificationsScreen()),
+      detail(
+        '/services/category/:domain',
+        (s) => ServiceCategoryScreen(s.pathParameters['domain']!),
+      ),
       detail(
         '/services/:id',
         (s) => ServiceDetailScreen(s.pathParameters['id']!),
