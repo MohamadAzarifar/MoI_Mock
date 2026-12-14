@@ -3183,5 +3183,25 @@
   "message737": "خدمات و درخواست‌های وزارت کشور",
   "@message737": {
     "description": "Home explore domain tile subtitle for MoI help desk"
+  },
+  "message738": "آفتابی",
+  "@message738": {
+    "description": "Mock weather condition: clear / sunny"
+  },
+  "message739": "نیمه‌ابری",
+  "@message739": {
+    "description": "Mock weather condition: partly cloudy"
+  },
+  "message740": "ابری",
+  "@message740": {
+    "description": "Mock weather condition: cloudy"
+  },
+  "message741": "بارانی",
+  "@message741": {
+    "description": "Mock weather condition: rainy"
+  },
+  "message742": "برفی",
+  "@message742": {
+    "description": "Mock weather condition: snowy"
   }
 }

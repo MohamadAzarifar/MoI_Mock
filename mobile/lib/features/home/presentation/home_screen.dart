@@ -7,6 +7,8 @@ import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import 'home_banner_carousel.dart';
+import 'home_region_weather_chip.dart';
+import 'mock_weather.dart';
 
 const domains = <String, (String, IconData, String)>{
   'moi': (L.message736, Symbols.apartment_rounded, L.message737),
@@ -35,18 +37,25 @@ class HomeScreen extends StatelessWidget {
       final alerts = repo.local('alert').take(1).toList();
       final banners = repo.all('banner').toList()
         ..sort((a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')));
+      final weather = mockWeatherFor(repo.regionId, repo.clock.now);
       return PageFrame(
-        title: L.message165(repo.profile?.text('firstName') ?? ''),
+        title: displayJalaliCalendar(repo.clock.now),
+        subtitleWidget: Row(
+          children: [
+            Icon(weather.icon, size: 18, color: Brand.warning),
+            const SizedBox(width: Brand.spaceXs),
+            Text('${fa('${weather.tempC}°')} · ${weather.label}'),
+          ],
+        ),
+        actions: [
+          HomeRegionWeatherChip(
+            regionName: regionName,
+            onPressed: () => context.push('/area/selector'),
+          ),
+        ],
         childSpacing: Brand.spaceXl,
         children: [
           if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
-          InfoCard(
-            title: regionName,
-            subtitle: L.message167,
-            icon: Symbols.location_on_rounded,
-            color: Brand.teal,
-            onTap: () => context.push('/area/selector'),
-          ),
           if (alerts.isNotEmpty) ...[
             const SectionTitle(L.message183),
             ...alerts.map(

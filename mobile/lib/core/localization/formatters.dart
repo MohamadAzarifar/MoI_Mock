@@ -10,11 +10,12 @@ String fa(Object? value) {
   return result;
 }
 
+DateTime _iranLocal(DateTime date) =>
+    date.toUtc().add(const Duration(hours: 3, minutes: 30));
+
 String displayDate(String iso, {bool time = false}) {
   if (iso.isEmpty) return '—';
-  final date = DateTime.parse(
-    iso,
-  ).toUtc().add(const Duration(hours: 3, minutes: 30));
+  final date = _iranLocal(DateTime.parse(iso));
   final j = Jalali.fromDateTime(date);
   final d =
       '${j.year}/${j.month.toString().padLeft(2, '0')}/${j.day.toString().padLeft(2, '0')}';
@@ -23,6 +24,13 @@ String displayDate(String iso, {bool time = false}) {
         ? '$d · ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}'
         : d,
   );
+}
+
+/// Readable Jalali calendar line without year, e.g. `دوشنبه ۲۶ آبان`.
+String displayJalaliCalendar(DateTime date) {
+  final j = Jalali.fromDateTime(_iranLocal(date));
+  final f = j.formatter;
+  return fa('${f.wN} ${f.d} ${f.mN}');
 }
 
 String statusLabel(String status) =>

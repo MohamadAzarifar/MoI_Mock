@@ -2367,4 +2367,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message737 => 'خدمات و درخواست‌های وزارت کشور';
+
+  @override
+  String get message738 => 'آفتابی';
+
+  @override
+  String get message739 => 'نیمه‌ابری';
+
+  @override
+  String get message740 => 'ابری';
+
+  @override
+  String get message741 => 'بارانی';
+
+  @override
+  String get message742 => 'برفی';
 }

@@ -161,6 +161,7 @@ class PageFrame extends StatelessWidget {
     required this.title,
     required this.children,
     this.subtitle,
+    this.subtitleWidget,
     this.actions = const [],
     this.scrollKey,
     this.assistant = true,
@@ -170,6 +171,7 @@ class PageFrame extends StatelessWidget {
   });
   final String title;
   final String? subtitle;
+  final Widget? subtitleWidget;
   final List<Widget> children, actions;
   final String? scrollKey;
   final bool assistant;
@@ -185,6 +187,9 @@ class PageFrame extends StatelessWidget {
       20 + appBarClearance,
       Brand.spaceLg,
       Brand.spaceXl + navClearance,
+    );
+    final subtitleStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
     return SafeArea(
       top: appBarClearance == 0,
@@ -212,16 +217,13 @@ class PageFrame extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                             ),
                       ),
-                      if (subtitle != null)
-                        Text(
-                          subtitle!,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
-                              ),
-                        ),
+                      if (subtitleWidget != null)
+                        DefaultTextStyle.merge(
+                          style: subtitleStyle,
+                          child: subtitleWidget!,
+                        )
+                      else if (subtitle != null)
+                        Text(subtitle!, style: subtitleStyle),
                     ],
                   ),
                 ),

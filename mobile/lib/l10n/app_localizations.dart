@@ -4521,6 +4521,36 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'خدمات و درخواست‌های وزارت کشور'**
   String get message737;
+
+  /// Mock weather condition: clear / sunny
+  ///
+  /// In fa, this message translates to:
+  /// **'آفتابی'**
+  String get message738;
+
+  /// Mock weather condition: partly cloudy
+  ///
+  /// In fa, this message translates to:
+  /// **'نیمه‌ابری'**
+  String get message739;
+
+  /// Mock weather condition: cloudy
+  ///
+  /// In fa, this message translates to:
+  /// **'ابری'**
+  String get message740;
+
+  /// Mock weather condition: rainy
+  ///
+  /// In fa, this message translates to:
+  /// **'بارانی'**
+  String get message741;
+
+  /// Mock weather condition: snowy
+  ///
+  /// In fa, this message translates to:
+  /// **'برفی'**
+  String get message742;
 }
 
 class _AppLocalizationsDelegate
