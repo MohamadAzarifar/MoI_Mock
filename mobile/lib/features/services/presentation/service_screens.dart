@@ -6,6 +6,7 @@ import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
+import '../../home/presentation/home_banner_carousel.dart';
 
 /// Journey domains on `/services` top level.
 /// Kept separate from Home domains so catalog layout can differ.
@@ -48,48 +49,58 @@ const serviceFacets = <String, (String, IconData)>{
 class ServicesScreen extends StatelessWidget {
   const ServicesScreen({super.key});
   @override
-  Widget build(BuildContext context) {
-    final facets = [
-      const MapEntry(
-        'moi',
-        (L.message736, Symbols.apartment_rounded, L.message737),
-      ),
-      ...journeyFacets.entries,
-    ];
-    return PageFrame(
-      title: L.message153,
-      children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            const gap = Brand.spaceMd;
-            final half = (constraints.maxWidth - gap) / 2;
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (var i = 0; i < facets.length; i++)
-                  SizedBox(
-                    width: i % 5 == 0 ? constraints.maxWidth : half,
-                    child: DomainTile(
-                      key: ValueKey(facets[i].key),
-                      title: facets[i].value.$1,
-                      subtitle: facets[i].value.$3,
-                      icon: facets[i].value.$2,
-                      tall: i % 5 == 0,
-                      onTap: () => context.push(
-                        facets[i].key == 'moi'
-                            ? '/services/moi'
-                            : '/services/category/${facets[i].key}',
+  Widget build(BuildContext context) => RepositoryGate(
+    kind: 'banner',
+    builder: (repo) {
+      final facets = [
+        const MapEntry(
+          'moi',
+          (L.message736, Symbols.apartment_rounded, L.message737),
+        ),
+        ...journeyFacets.entries,
+      ];
+      final banners = repo.all('banner').toList()
+        ..sort(
+          (a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')),
+        );
+      return PageFrame(
+        scrollKey: 'services',
+        texture: PageTextureKind.noise,
+        children: [
+          if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = Brand.spaceMd;
+              final half = (constraints.maxWidth - gap) / 2;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (var i = 0; i < facets.length; i++)
+                    SizedBox(
+                      width: i % 5 == 0 ? constraints.maxWidth : half,
+                      child: DomainTile(
+                        key: ValueKey(facets[i].key),
+                        title: facets[i].value.$1,
+                        subtitle: facets[i].value.$3,
+                        icon: facets[i].value.$2,
+                        tall: i % 5 == 0,
+                        outlined: true,
+                        onTap: () => context.push(
+                          facets[i].key == 'moi'
+                              ? '/services/moi'
+                              : '/services/category/${facets[i].key}',
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            );
-          },
-        ),
-      ],
-    );
-  }
+                ],
+              );
+            },
+          ),
+        ],
+      );
+    },
+  );
 }
 
 class MoiHelpDeskScreen extends StatelessWidget {

@@ -11,7 +11,10 @@ import '../../domain/entities/entity.dart';
 import '../localization/formatters.dart';
 import 'floating_app_bar.dart';
 import 'floating_nav_bar.dart';
+import 'page_background_texture.dart';
 import 'theme.dart';
+
+export 'page_background_texture.dart';
 
 const demoDisclaimer = L.message001;
 
@@ -158,7 +161,7 @@ class AssistantAskCta extends StatelessWidget {
 class PageFrame extends StatelessWidget {
   const PageFrame({
     super.key,
-    required this.title,
+    this.title,
     required this.children,
     this.subtitle,
     this.subtitleWidget,
@@ -168,8 +171,9 @@ class PageFrame extends StatelessWidget {
     this.showDemoLabel = false,
     this.padding,
     this.childSpacing = Brand.spaceLg,
+    this.texture,
   });
-  final String title;
+  final String? title;
   final String? subtitle;
   final Widget? subtitleWidget;
   final List<Widget> children, actions;
@@ -178,6 +182,7 @@ class PageFrame extends StatelessWidget {
   final bool showDemoLabel;
   final EdgeInsetsGeometry? padding;
   final double childSpacing;
+  final PageTextureKind? texture;
   @override
   Widget build(BuildContext context) {
     final navClearance = FloatingNavInset.of(context);
@@ -191,56 +196,74 @@ class PageFrame extends StatelessWidget {
     final subtitleStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
-    return SafeArea(
-      top: appBarClearance == 0,
-      bottom: navClearance == 0,
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: ListView(
-            key: PageStorageKey(scrollKey ?? title),
-            padding: padding ?? defaultPadding,
-            children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(
-                              fontFamily: 'Vazirmatn',
-                              fontWeight: FontWeight.w700,
-                            ),
-                      ),
-                      if (subtitleWidget != null)
-                        DefaultTextStyle.merge(
-                          style: subtitleStyle,
-                          child: subtitleWidget!,
-                        )
-                      else if (subtitle != null)
-                        Text(subtitle!, style: subtitleStyle),
-                    ],
+    final hasTitle = title != null && title!.isNotEmpty;
+    final showHeader =
+        hasTitle ||
+        subtitle != null ||
+        subtitleWidget != null ||
+        actions.isNotEmpty;
+    final content = Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 840),
+        child: ListView(
+          key: PageStorageKey(scrollKey ?? title ?? 'page'),
+          padding: padding ?? defaultPadding,
+          children: [
+            if (showHeader) ...[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (hasTitle)
+                          Text(
+                            title!,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(
+                                  fontFamily: 'Vazirmatn',
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        if (subtitleWidget != null)
+                          DefaultTextStyle.merge(
+                            style: subtitleStyle,
+                            child: subtitleWidget!,
+                          )
+                        else if (subtitle != null)
+                          Text(subtitle!, style: subtitleStyle),
+                      ],
+                    ),
                   ),
-                ),
-                ...actions,
-              ],
-            ),
-            const SizedBox(height: 20),
+                  ...actions,
+                ],
+              ),
+              const SizedBox(height: 20),
+            ],
             for (final child in children) ...[
               child,
               SizedBox(height: childSpacing),
             ],
             if (assistant) const AssistantAskCta(),
             if (showDemoLabel) const DemoLabel(),
-            ],
-          ),
+          ],
         ),
       ),
+    );
+    return SafeArea(
+      top: appBarClearance == 0,
+      bottom: navClearance == 0,
+      child: texture == null
+          ? content
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                PageBackgroundTexture(kind: texture!),
+                content,
+              ],
+            ),
     );
   }
 }
@@ -441,6 +464,7 @@ class DomainTile extends StatelessWidget {
     this.subtitle,
     this.color,
     this.tall = false,
+    this.outlined = false,
   });
   final String title;
   final String? subtitle;
@@ -449,6 +473,9 @@ class DomainTile extends StatelessWidget {
   final Color? color;
   final bool tall;
 
+  /// Transparent fill with a gradient stroke (page texture shows through).
+  final bool outlined;
+
   static const _endTeal = Color(0xFF0F5C6B);
   static const _endInk = Color(0xFF0F3A52);
   static const _endDanger = Color(0xFF7F1D1D);
@@ -456,6 +483,7 @@ class DomainTile extends StatelessWidget {
   static const _darkEnd = Color(0xFF0D6B62);
   static const _darkDangerStart = Color(0xFF7F1D1D);
   static const _darkDangerEnd = Color(0xFF991B1B);
+  static const _borderWidth = 1.5;
 
   (Color, Color) _gradientStops(bool dark) {
     final accent = color;
@@ -472,10 +500,104 @@ class DomainTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final (start, end) = _gradientStops(dark);
+    final accent = color ?? scheme.primary;
     final radius = BorderRadius.circular(Brand.radiusLg);
     final chip = tall ? 48.0 : 40.0;
+    final onGradient = !outlined;
+    final titleColor = onGradient ? Colors.white : null;
+    final subtitleColor = onGradient
+        ? Colors.white.withValues(alpha: .9)
+        : scheme.onSurfaceVariant;
+    final iconColor = onGradient ? Colors.white : accent;
+    final chipBg = onGradient
+        ? Colors.white.withValues(alpha: .14)
+        : accent.withValues(alpha: .1);
+    final watermark = onGradient
+        ? Colors.white.withValues(alpha: .14)
+        : accent.withValues(alpha: .1);
+    final textDirection = Directionality.of(context);
+    final gradient = LinearGradient(
+      begin: AlignmentDirectional.centerStart.resolve(textDirection),
+      end: AlignmentDirectional.centerEnd.resolve(textDirection),
+      colors: [start, end],
+    );
+
+    final body = Stack(
+      children: [
+        Positioned(
+          left: -6,
+          bottom: -10,
+          child: IgnorePointer(
+            child: Icon(
+              icon,
+              size: tall ? 88 : 72,
+              color: watermark,
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(tall ? 18 : Brand.spaceLg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: chip,
+                height: chip,
+                decoration: BoxDecoration(
+                  color: chipBg,
+                  borderRadius: BorderRadius.circular(Brand.radiusMd),
+                ),
+                child: Icon(icon, color: iconColor),
+              ),
+              SizedBox(height: tall ? Brand.spaceMd : Brand.spaceSm),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: titleColor,
+                ),
+              ),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  subtitle!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: subtitleColor,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+
+    if (outlined) {
+      // Stroke-only border so the page texture shows through the tile.
+      return CustomPaint(
+        painter: _GradientBorderPainter(
+          gradient: gradient,
+          radius: Brand.radiusLg,
+          strokeWidth: _borderWidth,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: radius,
+            child: body,
+          ),
+        ),
+      );
+    }
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -498,70 +620,55 @@ class DomainTile extends StatelessWidget {
           child: Ink(
             decoration: BoxDecoration(
               borderRadius: radius,
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-                colors: [start, end],
-              ),
+              gradient: gradient,
             ),
-            child: Stack(
-              children: [
-                Positioned(
-                  left: -6,
-                  bottom: -10,
-                  child: IgnorePointer(
-                    child: Icon(
-                      icon,
-                      size: tall ? 88 : 72,
-                      color: Colors.white.withValues(alpha: .14),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(tall ? 18 : Brand.spaceLg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: chip,
-                        height: chip,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: .14),
-                          borderRadius: BorderRadius.circular(Brand.radiusMd),
-                        ),
-                        child: Icon(icon, color: Colors.white),
-                      ),
-                      SizedBox(height: tall ? Brand.spaceMd : Brand.spaceSm),
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          subtitle!,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: Colors.white.withValues(alpha: .9),
-                                height: 1.45,
-                              ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-            ),
+            child: body,
           ),
         ),
       ),
     );
   }
+}
+
+class _GradientBorderPainter extends CustomPainter {
+  const _GradientBorderPainter({
+    required this.gradient,
+    required this.radius,
+    required this.strokeWidth,
+  });
+
+  final Gradient gradient;
+  final double radius;
+  final double strokeWidth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty || size.width <= strokeWidth || size.height <= strokeWidth) {
+      return;
+    }
+    final inset = strokeWidth / 2;
+    final rect = Rect.fromLTWH(
+      inset,
+      inset,
+      size.width - strokeWidth,
+      size.height - strokeWidth,
+    );
+    final rrect = RRect.fromRectAndRadius(
+      rect,
+      Radius.circular(radius > inset ? radius - inset : 0),
+    );
+    final paint = Paint()
+      ..shader = gradient.createShader(Offset.zero & size)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+    canvas.drawRRect(rrect, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _GradientBorderPainter oldDelegate) =>
+      oldDelegate.gradient != gradient ||
+      oldDelegate.radius != radius ||
+      oldDelegate.strokeWidth != strokeWidth;
 }
 
 class AlertBanner extends StatelessWidget {

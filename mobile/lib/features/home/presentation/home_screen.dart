@@ -40,6 +40,7 @@ class HomeScreen extends StatelessWidget {
       final today = DateTime.now();
       final weather = mockWeatherFor(repo.regionId, today);
       return PageFrame(
+        texture: PageTextureKind.noise,
         title: displayJalaliCalendar(today),
         subtitleWidget: Padding(
           padding: const EdgeInsets.only(top: Brand.spaceXs),
