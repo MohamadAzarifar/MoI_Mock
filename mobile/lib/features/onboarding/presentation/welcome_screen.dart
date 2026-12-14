@@ -1,10 +1,37 @@
+import 'dart:math';
+
 import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/app_providers.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import 'iran_outline_illustration.dart';
+
+const _defaultDemoUserId = 'USR-DEMO-001';
+final _phonePattern = RegExp(r'^09\d{9}$');
+
+String _normalizeDigits(String value) {
+  const persian = '۰۱۲۳۴۵۶۷۸۹';
+  const arabic = '٠١٢٣٤٥٦٧٨٩';
+  final buffer = StringBuffer();
+  for (final code in value.runes) {
+    final ch = String.fromCharCode(code);
+    final p = persian.indexOf(ch);
+    if (p >= 0) {
+      buffer.write(p);
+      continue;
+    }
+    final a = arabic.indexOf(ch);
+    if (a >= 0) {
+      buffer.write(a);
+      continue;
+    }
+    buffer.write(ch);
+  }
+  return buffer.toString();
+}
 
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -14,13 +41,75 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   int slide = 0;
-  String selected = 'USR-DEMO-001';
+  final phoneController = TextEditingController();
+  final otpController = TextEditingController();
+  String? sentOtp;
+  bool otpSent = false;
+  bool phoneError = false;
+  bool otpError = false;
   bool busy = false;
+  bool ssoBusy = false;
+
+  @override
+  void dispose() {
+    phoneController.dispose();
+    otpController.dispose();
+    super.dispose();
+  }
+
+  String get normalizedPhone =>
+      _normalizeDigits(phoneController.text.trim());
+
+  bool get phoneValid => _phonePattern.hasMatch(normalizedPhone);
+
+  Future<void> _sendOtp() async {
+    final valid = phoneValid;
+    setState(() {
+      phoneError = !valid;
+      otpError = false;
+    });
+    if (!valid || busy || ssoBusy) return;
+    setState(() => busy = true);
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    if (!mounted) return;
+    final code = (10000 + Random().nextInt(90000)).toString();
+    setState(() {
+      sentOtp = code;
+      otpSent = true;
+      busy = false;
+      otpController.clear();
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(L.message722(code))),
+    );
+  }
+
+  Future<void> _verifyOtp() async {
+    final entered = _normalizeDigits(otpController.text.trim());
+    final match = sentOtp != null && entered == sentOtp;
+    setState(() => otpError = !match);
+    if (!match || busy || ssoBusy) return;
+    setState(() => busy = true);
+    final repo = ref.read(repositoryProvider);
+    await runAction(context, () => repo.login(_defaultDemoUserId));
+    if (mounted) setState(() => busy = false);
+  }
+
+  Future<void> _loginSso() async {
+    if (busy || ssoBusy) return;
+    setState(() => ssoBusy = true);
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    if (!mounted) return;
+    final repo = ref.read(repositoryProvider);
+    await runAction(context, () => repo.login(_defaultDemoUserId));
+    if (mounted) setState(() => ssoBusy = false);
+  }
 
   @override
   Widget build(BuildContext context) {
     final repo = ref.watch(repositoryProvider);
     final onboarding = !repo.settings.flag('onboarded');
+    final locked = busy || ssoBusy;
 
     return Scaffold(
       body: SafeArea(
@@ -81,53 +170,92 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                 ] else ...[
                   Text(
-                    L.message601,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      height: 1.55,
+                    L.message603,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
+                  const SizedBox(height: Brand.spaceLg),
+                  TextField(
+                    key: const Key('login-phone'),
+                    controller: phoneController,
+                    enabled: !locked,
+                    keyboardType: TextInputType.phone,
+                    textDirection: TextDirection.ltr,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[0-9۰-۹٠-٩]'),
+                      ),
+                      LengthLimitingTextInputFormatter(11),
+                    ],
+                    decoration: InputDecoration(
+                      labelText: L.message716,
+                      hintText: L.message717,
+                      errorText: phoneError ? L.message720 : null,
+                    ),
+                    onChanged: (_) {
+                      if (phoneError || otpSent) {
+                        setState(() {
+                          phoneError = false;
+                          if (otpSent) {
+                            otpSent = false;
+                            sentOtp = null;
+                            otpError = false;
+                            otpController.clear();
+                          }
+                        });
+                      }
+                    },
+                  ),
                   const SizedBox(height: Brand.spaceMd),
-                  RadioGroup<String>(
-                    groupValue: selected,
-                    onChanged: (value) => setState(() => selected = value!),
-                    child: Column(
-                      children: [
-                        for (final profile in repo.all('profile'))
-                          RadioListTile<String>(
-                            value: profile.id,
-                            title: Text(profile.title),
-                            subtitle: const Text(L.message602),
-                            contentPadding: EdgeInsets.zero,
-                          ),
+                  if (!otpSent)
+                    FilledButton(
+                      key: const Key('login-send-otp'),
+                      onPressed: locked ? null : _sendOtp,
+                      child: Text(
+                        busy ? '${L.message718}…' : L.message718,
+                      ),
+                    )
+                  else ...[
+                    TextField(
+                      key: const Key('login-otp'),
+                      controller: otpController,
+                      enabled: !locked,
+                      keyboardType: TextInputType.number,
+                      textDirection: TextDirection.ltr,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'[0-9۰-۹٠-٩]'),
+                        ),
+                        LengthLimitingTextInputFormatter(5),
                       ],
+                      decoration: InputDecoration(
+                        labelText: L.message719,
+                        errorText: otpError ? L.message721 : null,
+                      ),
+                      onChanged: (_) {
+                        if (otpError) setState(() => otpError = false);
+                      },
                     ),
-                  ),
-                  const SizedBox(height: Brand.spaceMd),
-                  FilledButton(
-                    key: const Key('login'),
-                    onPressed: busy
-                        ? null
-                        : () async {
-                            setState(() => busy = true);
-                            await runAction(
-                              context,
-                              () => repo.login(selected),
-                            );
-                            if (mounted) setState(() => busy = false);
-                          },
-                    child: const Text(L.message603),
-                  ),
+                    const SizedBox(height: Brand.spaceMd),
+                    FilledButton(
+                      key: const Key('login'),
+                      onPressed: locked ? null : _verifyOtp,
+                      child: Text(busy ? '${L.message603}…' : L.message603),
+                    ),
+                    TextButton(
+                      onPressed: locked ? null : _sendOtp,
+                      child: const Text(L.message718),
+                    ),
+                  ],
                   const SizedBox(height: Brand.spaceXl),
-                  Text(
-                    demoDisclaimer,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurfaceVariant.withValues(alpha: .85),
-                      fontSize: 11,
-                      height: 1.5,
+                  const Divider(),
+                  const SizedBox(height: Brand.spaceXl),
+                  OutlinedButton(
+                    key: const Key('login-sso'),
+                    onPressed: locked ? null : _loginSso,
+                    child: Text(
+                      ssoBusy ? '${L.message723}…' : L.message723,
                     ),
                   ),
                 ],

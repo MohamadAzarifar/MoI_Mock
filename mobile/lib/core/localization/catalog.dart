@@ -600,9 +600,9 @@ abstract final class L {
   static const message598 = "شروع تجربه";
   static const message599 = "قبلی";
   static const message600 = "رد کردن معرفی";
-  static const message601 = "اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.";
+  static const message601 = "اطلاعات شخصی واقعی وارد نکنید. این ورود نمایشی است و به سرویس واقعی متصل نیست.";
   static const message602 = "شهروند نمونه";
-  static const message603 = "ورود به نسخه نمایشی";
+  static const message603 = "ورود";
   static const message604 = "کشور.دیجیتال · نسخه ۱.۰";
   static const message605 = "نمونه اثبات مفهوم تجربه یکپارچه شهروندی";
   static const message606 = "رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند؛ همه شهروندان، خدمات، پرونده‌ها، مبلغ‌ها و محتوا ساختگی‌اند. دستیار یک شبیه‌ساز قطعی است. این برنامه برای استفاده عمومی واقعی آماده نیست و هیچ اتصال دولتی، پرداخت، احراز هویت یا امدادرسانی ندارد.";
@@ -717,4 +717,12 @@ abstract final class L {
   static const message713 = "دسته‌بندی";
   static const message714 = "نوع تحویل";
   static const message715 = "نوع پرونده";
+  static const message716 = "تلفن همراه";
+  static const message717 = "09xxxxxxxxx";
+  static const message718 = "ارسال رمز یکبار مصرف";
+  static const message719 = "کد تأیید";
+  static const message720 = "شماره موبایل را به صورت ۰۹xxxxxxxxx وارد کنید.";
+  static const message721 = "کد تأیید نادرست است.";
+  static String message722(Object? p0) => ["کد تأیید نمایشی: ", p0, ""].join();
+  static const message723 = "ورود از طریق دولت هوشمند";
 }

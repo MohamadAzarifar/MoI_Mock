@@ -67,9 +67,22 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
   journey(
     'J-01 login, explicit region selection and profile consistency',
     (tester, repo) async {
-      await tapKey(tester, 'login');
+      await tapKey(tester, 'login-sso');
+      await tester.pump(const Duration(milliseconds: 900));
+      await settle(tester);
       expect(find.text('انتخاب منطقه'), findsWidgets);
-      await tapText(tester, 'تهران، منطقه ۲');
+      final regionCard = find.ancestor(
+        of: find.text('تهران، منطقه ۲'),
+        matching: find.byType(InfoCard),
+      );
+      await reveal(tester, regionCard);
+      await tester.tap(
+        find.descendant(
+          of: regionCard,
+          matching: find.widgetWithText(FilledButton, 'انتخاب منطقه'),
+        ),
+      );
+      await settle(tester);
       expect(repo.regionId, 'TEH-CITY-D02');
       expect(find.text('سلام، محمد'), findsOneWidget);
       await go(tester, '/profile');

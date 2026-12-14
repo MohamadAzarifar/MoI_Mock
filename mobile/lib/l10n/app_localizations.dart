@@ -3697,7 +3697,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.'**
+  /// **'اطلاعات شخصی واقعی وارد نکنید. این ورود نمایشی است و به سرویس واقعی متصل نیست.'**
   String get message601;
 
   /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
@@ -3709,7 +3709,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'ورود به نسخه نمایشی'**
+  /// **'ورود'**
   String get message603;
 
   /// UI and local simulator: lib/features/help/presentation/help_screen.dart
@@ -4299,6 +4299,54 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'نوع پرونده'**
   String get message715;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'تلفن همراه'**
+  String get message716;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'09xxxxxxxxx'**
+  String get message717;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال رمز یکبار مصرف'**
+  String get message718;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کد تأیید'**
+  String get message719;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره موبایل را به صورت ۰۹xxxxxxxxx وارد کنید.'**
+  String get message720;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کد تأیید نادرست است.'**
+  String get message721;
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'کد تأیید نمایشی: {p0}'**
+  String message722(String p0);
+
+  /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود از طریق دولت هوشمند'**
+  String get message723;
 }
 
 class _AppLocalizationsDelegate

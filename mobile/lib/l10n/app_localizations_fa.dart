@@ -1931,13 +1931,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message601 =>
-      'اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.';
+      'اطلاعات شخصی واقعی وارد نکنید. این ورود نمایشی است و به سرویس واقعی متصل نیست.';
 
   @override
   String get message602 => 'شهروند نمونه';
 
   @override
-  String get message603 => 'ورود به نسخه نمایشی';
+  String get message603 => 'ورود';
 
   @override
   String get message604 => 'کشور.دیجیتال · نسخه ۱.۰';
@@ -2253,4 +2253,30 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message715 => 'نوع پرونده';
+
+  @override
+  String get message716 => 'تلفن همراه';
+
+  @override
+  String get message717 => '09xxxxxxxxx';
+
+  @override
+  String get message718 => 'ارسال رمز یکبار مصرف';
+
+  @override
+  String get message719 => 'کد تأیید';
+
+  @override
+  String get message720 => 'شماره موبایل را به صورت ۰۹xxxxxxxxx وارد کنید.';
+
+  @override
+  String get message721 => 'کد تأیید نادرست است.';
+
+  @override
+  String message722(String p0) {
+    return 'کد تأیید نمایشی: $p0';
+  }
+
+  @override
+  String get message723 => 'ورود از طریق دولت هوشمند';
 }

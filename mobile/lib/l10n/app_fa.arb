@@ -2616,7 +2616,7 @@
   "@message600": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
-  "message601": "اطلاعات شخصی واقعی وارد نکنید. یکی از دو شهروند ساختگی را انتخاب کنید.",
+  "message601": "اطلاعات شخصی واقعی وارد نکنید. این ورود نمایشی است و به سرویس واقعی متصل نیست.",
   "@message601": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
@@ -2624,7 +2624,7 @@
   "@message602": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
-  "message603": "ورود به نسخه نمایشی",
+  "message603": "ورود",
   "@message603": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
@@ -3029,5 +3029,42 @@
   "message715": "نوع پرونده",
   "@message715": {
     "description": "Filter sheet section for inbox case type"
+  },
+  "message716": "تلفن همراه",
+  "@message716": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message717": "09xxxxxxxxx",
+  "@message717": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message718": "ارسال رمز یکبار مصرف",
+  "@message718": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message719": "کد تأیید",
+  "@message719": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message720": "شماره موبایل را به صورت ۰۹xxxxxxxxx وارد کنید.",
+  "@message720": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message721": "کد تأیید نادرست است.",
+  "@message721": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message722": "کد تأیید نمایشی: {p0}",
+  "@message722": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "message723": "ورود از طریق دولت هوشمند",
+  "@message723": {
+    "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   }
 }

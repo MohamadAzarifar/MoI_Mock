@@ -40,7 +40,8 @@ void main() {
       expect(find.text('بعدی'), findsOneWidget);
       await tapText(tester, 'رد کردن معرفی');
       expect(repo.settings.flag('onboarded'), true);
-      expect(find.byKey(const Key('login')), findsOneWidget);
+      expect(find.byKey(const Key('login-phone')), findsOneWidget);
+      expect(find.byKey(const Key('login-sso')), findsOneWidget);
     } finally {
       await unmountApp(tester, repo);
     }
