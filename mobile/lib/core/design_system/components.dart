@@ -448,48 +448,115 @@ class DomainTile extends StatelessWidget {
   final VoidCallback onTap;
   final Color? color;
   final bool tall;
+
+  static const _endTeal = Color(0xFF0F5C6B);
+  static const _endInk = Color(0xFF0F3A52);
+  static const _endDanger = Color(0xFF7F1D1D);
+  static const _darkStart = Color(0xFF1A3F52);
+  static const _darkEnd = Color(0xFF0D6B62);
+  static const _darkDangerStart = Color(0xFF7F1D1D);
+  static const _darkDangerEnd = Color(0xFF991B1B);
+
+  (Color, Color) _gradientStops(bool dark) {
+    final accent = color;
+    if (dark) {
+      if (accent == Brand.danger) return (_darkDangerStart, _darkDangerEnd);
+      return (_darkStart, _darkEnd);
+    }
+    if (accent == null) return (Brand.primary, _endTeal);
+    if (accent == Brand.teal) return (Brand.teal, _endTeal);
+    if (accent == Brand.ink) return (Brand.ink, _endInk);
+    if (accent == Brand.danger) return (Brand.danger, _endDanger);
+    return (accent, Color.lerp(accent, Colors.black, 0.35)!);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final accent = color ?? scheme.primary;
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Brand.radiusLg),
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.all(tall ? 18 : Brand.spaceLg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: tall ? 48 : 40,
-                height: tall ? 48 : 40,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: .1),
-                  borderRadius: BorderRadius.circular(Brand.radiusMd),
-                ),
-                child: Icon(icon, color: accent),
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final (start, end) = _gradientStops(dark);
+    final radius = BorderRadius.circular(Brand.radiusLg);
+    final chip = tall ? 48.0 : 40.0;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: start.withValues(alpha: dark ? .28 : .2),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.centerStart,
+                end: AlignmentDirectional.centerEnd,
+                colors: [start, end],
               ),
-              SizedBox(height: tall ? Brand.spaceMd : Brand.spaceSm),
-              Text(
-                title,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  left: -6,
+                  bottom: -10,
+                  child: IgnorePointer(
+                    child: Icon(
+                      icon,
+                      size: tall ? 88 : 72,
+                      color: Colors.white.withValues(alpha: .14),
+                    ),
+                  ),
                 ),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  subtitle!,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                    height: 1.45,
+                Padding(
+                  padding: EdgeInsets.all(tall ? 18 : Brand.spaceLg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: chip,
+                        height: chip,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: .14),
+                          borderRadius: BorderRadius.circular(Brand.radiusMd),
+                        ),
+                        child: Icon(icon, color: Colors.white),
+                      ),
+                      SizedBox(height: tall ? Brand.spaceMd : Brand.spaceSm),
+                      Text(
+                        title,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          subtitle!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Colors.white.withValues(alpha: .9),
+                                height: 1.45,
+                              ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ],
-            ],
+            ),
           ),
         ),
       ),

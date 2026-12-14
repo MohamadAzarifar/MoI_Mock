@@ -9,12 +9,13 @@ import '../../../core/localization/formatters.dart';
 
 /// Journey domains on `/services` top level.
 /// Kept separate from Home domains so catalog layout can differ.
-const journeyFacets = <String, (String, IconData)>{
-  'services': (L.message153, Symbols.assignment_rounded),
-  'area': (L.message155, Symbols.location_on_rounded),
-  'civic': (L.message157, Symbols.groups_rounded),
-  'safety': (L.message159, Symbols.shield_rounded),
-  'public': (L.message161, Symbols.account_balance_rounded),
+/// Values: (title, icon, subtitle) — same copy as home `domains`.
+const journeyFacets = <String, (String, IconData, String)>{
+  'services': (L.message153, Symbols.assignment_rounded, L.message154),
+  'area': (L.message155, Symbols.location_on_rounded, L.message156),
+  'civic': (L.message157, Symbols.groups_rounded, L.message158),
+  'safety': (L.message159, Symbols.shield_rounded, L.message160),
+  'public': (L.message161, Symbols.account_balance_rounded, L.message162),
 };
 
 /// MoI help-desk categories nested under `/services/moi`.
@@ -36,71 +37,59 @@ const moiHelpDeskFacets = <String, (String, IconData)>{
 
 /// Combined lookup for category titles/icons (journey + MoI).
 const serviceFacets = <String, (String, IconData)>{
-  ...journeyFacets,
+  'services': (L.message153, Symbols.assignment_rounded),
+  'area': (L.message155, Symbols.location_on_rounded),
+  'civic': (L.message157, Symbols.groups_rounded),
+  'safety': (L.message159, Symbols.shield_rounded),
+  'public': (L.message161, Symbols.account_balance_rounded),
   ...moiHelpDeskFacets,
 };
 
 class ServicesScreen extends StatelessWidget {
   const ServicesScreen({super.key});
   @override
-  Widget build(BuildContext context) => RepositoryGate(
-    kind: 'service',
-    builder: (repo) {
-      final local = repo
-          .all('service')
-          .where((e) => e.items('regionIds').contains(repo.regionId))
-          .toList();
-      final moiKeys = moiHelpDeskFacets.keys.toSet();
-      final moiCount = local.where((s) => moiKeys.contains(s.text('domain'))).length;
-      final facets = [
-        MapEntry('moi', (L.message736, Symbols.apartment_rounded)),
-        ...journeyFacets.entries,
-      ];
-      return PageFrame(
-        title: L.message153,
-        children: [
-          LayoutBuilder(
-            builder: (context, constraints) {
-              const gap = Brand.spaceMd;
-              final half = (constraints.maxWidth - gap) / 2;
-              return Wrap(
-                spacing: gap,
-                runSpacing: gap,
-                children: [
-                  for (var i = 0; i < facets.length; i++)
-                    SizedBox(
-                      width: i % 5 == 0 ? constraints.maxWidth : half,
-                      child: DomainTile(
-                        key: ValueKey(facets[i].key),
-                        title: facets[i].value.$1,
-                        subtitle: L.message524(
-                          fa(
-                            facets[i].key == 'moi'
-                                ? moiCount
-                                : local
-                                    .where(
-                                      (s) => s.text('domain') == facets[i].key,
-                                    )
-                                    .length,
-                          ),
-                        ),
-                        icon: facets[i].value.$2,
-                        tall: i % 5 == 0,
-                        onTap: () => context.push(
-                          facets[i].key == 'moi'
-                              ? '/services/moi'
-                              : '/services/category/${facets[i].key}',
-                        ),
+  Widget build(BuildContext context) {
+    final facets = [
+      const MapEntry(
+        'moi',
+        (L.message736, Symbols.apartment_rounded, L.message737),
+      ),
+      ...journeyFacets.entries,
+    ];
+    return PageFrame(
+      title: L.message153,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = Brand.spaceMd;
+            final half = (constraints.maxWidth - gap) / 2;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (var i = 0; i < facets.length; i++)
+                  SizedBox(
+                    width: i % 5 == 0 ? constraints.maxWidth : half,
+                    child: DomainTile(
+                      key: ValueKey(facets[i].key),
+                      title: facets[i].value.$1,
+                      subtitle: facets[i].value.$3,
+                      icon: facets[i].value.$2,
+                      tall: i % 5 == 0,
+                      onTap: () => context.push(
+                        facets[i].key == 'moi'
+                            ? '/services/moi'
+                            : '/services/category/${facets[i].key}',
                       ),
                     ),
-                ],
-              );
-            },
-          ),
-        ],
-      );
-    },
-  );
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
 }
 
 class MoiHelpDeskScreen extends StatelessWidget {
