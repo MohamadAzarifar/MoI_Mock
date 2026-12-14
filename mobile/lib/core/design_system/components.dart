@@ -1020,6 +1020,7 @@ Future<void> showFilterSheet({
   final scheme = Theme.of(context).colorScheme;
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: scheme.surface.withValues(alpha: .97),
     shape: const RoundedRectangleBorder(
