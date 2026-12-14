@@ -99,7 +99,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
   ) async {
     final before = repo.myCases.length;
     await go(tester, '/search');
-    await tester.enterText(find.byType(TextField).first, 'درخواست اطلاعات');
+    await tester.enterText(find.byType(TextField).first, 'سمن ملی');
     await settle(tester);
     await tapKey(tester, 'search-service-SRV-002');
     await tapKey(tester, 'start-service');

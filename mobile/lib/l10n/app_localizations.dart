@@ -589,7 +589,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
   ///
   /// In fa, this message translates to:
-  /// **'درخواست اطلاعات خدمات محلی'**
+  /// **'صدور مجوز پروانه تأسیس سمن ملی و استانی'**
   String get message083;
 
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
@@ -2329,7 +2329,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/search/presentation/search_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'درخواست اطلاعات'**
+  /// **'سمن ملی'**
   String get message373;
 
   /// UI and local simulator: lib/features/search/presentation/search_screen.dart
@@ -4282,6 +4282,96 @@ abstract class AppLocalizations {
   /// **'تصویر نمادین نقشه ایران'**
   String get message697;
 
+  /// Add custom demo region action
+  ///
+  /// In fa, this message translates to:
+  /// **'افزودن منطقه'**
+  String get message698;
+
+  /// Edit custom demo region title
+  ///
+  /// In fa, this message translates to:
+  /// **'ویرایش منطقه'**
+  String get message699;
+
+  /// Custom demo region title field label
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان منطقه'**
+  String get message700;
+
+  /// Custom demo region parent city field label
+  ///
+  /// In fa, this message translates to:
+  /// **'شهر والد'**
+  String get message701;
+
+  /// Delete custom demo region dialog title
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف منطقه'**
+  String get message702;
+
+  /// Delete custom demo region confirmation body
+  ///
+  /// In fa, this message translates to:
+  /// **'این منطقه نمونه از فهرست حذف می‌شود.'**
+  String get message703;
+
+  /// Validation when custom region title is empty
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان منطقه را وارد کنید.'**
+  String get message704;
+
+  /// Validation when custom region parent city is missing
+  ///
+  /// In fa, this message translates to:
+  /// **'یک شهر والد انتخاب کنید.'**
+  String get message705;
+
+  /// Validation when deleting the active custom region
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.'**
+  String get message706;
+
+  /// Snackbar after adding a custom demo region
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه نمونه افزوده شد.'**
+  String get message707;
+
+  /// Snackbar after updating a custom demo region
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه نمونه به‌روز شد.'**
+  String get message708;
+
+  /// Snackbar after deleting a custom demo region
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه نمونه حذف شد.'**
+  String get message709;
+
+  /// Save action on custom region editor
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره'**
+  String get message710;
+
+  /// Edit action on custom region list
+  ///
+  /// In fa, this message translates to:
+  /// **'ویرایش'**
+  String get message711;
+
+  /// Delete action on custom region list
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف'**
+  String get message712;
+
   /// Primary facet label for service domain strip
   ///
   /// In fa, this message translates to:
@@ -4347,6 +4437,78 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'ورود از طریق دولت هوشمند'**
   String get message723;
+
+  /// Service facet: NGO / civic organizations category
+  ///
+  /// In fa, this message translates to:
+  /// **'سازمان‌های مردم‌نهاد'**
+  String get message724;
+
+  /// Service facet: passenger information category
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات مسافرین'**
+  String get message725;
+
+  /// Service facet: administrative violations category
+  ///
+  /// In fa, this message translates to:
+  /// **'تخلفات اداری'**
+  String get message726;
+
+  /// Service facet: elections category
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخابات'**
+  String get message727;
+
+  /// Service facet: city and village councils category
+  ///
+  /// In fa, this message translates to:
+  /// **'شورای اسلامی شهر و روستا'**
+  String get message728;
+
+  /// Service facet: religious minority associations category
+  ///
+  /// In fa, this message translates to:
+  /// **'انجمن‌های اقلیت‌های دینی'**
+  String get message729;
+
+  /// Service facet: political parties category
+  ///
+  /// In fa, this message translates to:
+  /// **'احزاب و تشکل‌های سیاسی'**
+  String get message730;
+
+  /// Service facet: complaints category
+  ///
+  /// In fa, this message translates to:
+  /// **'رسیدگی به شکایات'**
+  String get message731;
+
+  /// Service facet: immigration / foreign nationals category
+  ///
+  /// In fa, this message translates to:
+  /// **'امور اتباع و مهاجرین'**
+  String get message732;
+
+  /// Service facet: administrative divisions category
+  ///
+  /// In fa, this message translates to:
+  /// **'تقسیمات کشوری'**
+  String get message733;
+
+  /// Service facet: selection / hiring category
+  ///
+  /// In fa, this message translates to:
+  /// **'گزینش'**
+  String get message734;
+
+  /// Service facet: border programs category
+  ///
+  /// In fa, this message translates to:
+  /// **'برنامه‌های مرزی'**
+  String get message735;
 }
 
 class _AppLocalizationsDelegate

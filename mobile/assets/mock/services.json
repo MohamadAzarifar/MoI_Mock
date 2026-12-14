@@ -32,37 +32,6 @@
   },
   {
     "kind": "service",
-    "id": "SRV-002",
-    "isDemo": true,
-    "createdAt": "2026-11-17T05:30:00Z",
-    "updatedAt": "2026-11-17T05:30:00Z",
-    "title": "درخواست اطلاعات خدمات محلی",
-    "domain": "services",
-    "deliveryMode": "native",
-    "target": "apply",
-    "authorityId": "AUTH-CENTER",
-    "description": "درخواست اطلاعات خدمات محلی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
-    "requirements": [
-      "انتخاب منطقه نمونه",
-      "شرح روشن درخواست",
-      "بازبینی و تأیید اطلاعات"
-    ],
-    "documents": [
-      "پیوست نمونه اختیاری"
-    ],
-    "audience": "شهروند نمونه",
-    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
-    "fee": 0,
-    "schemaId": "application",
-    "popularity": 98,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
-  },
-  {
-    "kind": "service",
     "id": "SRV-003",
     "isDemo": true,
     "createdAt": "2026-11-17T05:30:00Z",
@@ -435,16 +404,47 @@
   },
   {
     "kind": "service",
+    "id": "SRV-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز پروانه تأسیس سمن ملی و استانی",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز پروانه تأسیس سمن ملی و استانی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 98,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
     "id": "SRV-015",
     "isDemo": true,
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
-    "title": "درخواست گواهی نمونه با هزینه آزمایشی",
-    "domain": "services",
+    "title": "تطبیق پروانه تأسیس و فعالیت سازمان‌های مردم‌نهاد",
+    "domain": "ngo",
     "deliveryMode": "native",
     "target": "apply",
     "authorityId": "AUTH-CENTER",
-    "description": "درخواست گواهی نمونه با هزینه آزمایشی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "description": "تطبیق پروانه تأسیس و فعالیت سازمان‌های مردم‌نهاد؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
     "requirements": [
       "انتخاب منطقه نمونه",
       "شرح روشن درخواست",
@@ -457,7 +457,1557 @@
     "duration": "زمان تقریبی نمونه: ۳ دقیقه",
     "fee": 150000,
     "schemaId": "application",
+    "popularity": 97,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-016",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور مجوز فعالیت سازمان‌های غیردولتی خارجی در ایران (انجمن‌های دوستی)",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور مجوز فعالیت سازمان‌های غیردولتی خارجی در ایران (انجمن‌های دوستی)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 96,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-017",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "نظارت بر مجامع عمومی و اعلام به ثبت شرکت‌ها",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "نظارت بر مجامع عمومی و اعلام به ثبت شرکت‌ها؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 95,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-018",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز پروانه تأسیس شبکه موضوعی",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز پروانه تأسیس شبکه موضوعی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 94,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-019",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "تمدید وضعیت سازمان‌های مردم‌نهاد",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "تمدید وضعیت سازمان‌های مردم‌نهاد؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 93,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-020",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ارتقای وضعیت سازمان‌های مردم‌نهاد",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "ارتقای وضعیت سازمان‌های مردم‌نهاد؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 92,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-021",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ارائه گزارش عملکرد سازمان‌های مردم‌نهاد",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "ارائه گزارش عملکرد سازمان‌های مردم‌نهاد؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 91,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-022",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست تکمیل اطلاعات پرونده سازمان‌های مردم‌نهاد",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست تکمیل اطلاعات پرونده سازمان‌های مردم‌نهاد؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 90,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-023",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایات از سازمان‌های مردم‌نهاد",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایات از سازمان‌های مردم‌نهاد؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 89,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-024",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "نظارت بر عملکرد فعالیت سازمان‌های مردم‌نهاد و مجامع عمومی آن‌ها",
+    "domain": "ngo",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "نظارت بر عملکرد فعالیت سازمان‌های مردم‌نهاد و مجامع عمومی آن‌ها؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 88,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-025",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اطلاعات مسافرین",
+    "domain": "passengers",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "اطلاعات مسافرین؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 87,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-026",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به درخواست‌های تخلفات اداری در سطح خانواده وزارت کشور",
+    "domain": "adminViolations",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به درخواست‌های تخلفات اداری در سطح خانواده وزارت کشور؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 86,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-027",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به تخلفات دهیاران، شهرداران",
+    "domain": "adminViolations",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به تخلفات دهیاران، شهرداران؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
     "popularity": 85,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-028",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "تجدیدنظر تخلفات اداری",
+    "domain": "adminViolations",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "تجدیدنظر تخلفات اداری؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 84,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-029",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اطلاع‌رسانی مکانی شعب اخذ رأی سراسر کشور",
+    "domain": "elections",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "اطلاع‌رسانی مکانی شعب اخذ رأی سراسر کشور؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 83,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-030",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ثبت‌نام داوطلبین انتخابات و اعلام فهرست نامزدهای تأییدشده",
+    "domain": "elections",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "ثبت‌نام داوطلبین انتخابات و اعلام فهرست نامزدهای تأییدشده؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 82,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-031",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اخذ رأی و احراز هویت رأی‌دهندگان",
+    "domain": "elections",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "اخذ رأی و احراز هویت رأی‌دهندگان؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 81,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-032",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "اعلام نتایج انتخابات",
+    "domain": "elections",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "اعلام نتایج انتخابات؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 80,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-033",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایات انتخابات",
+    "domain": "elections",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایات انتخابات؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 79,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-034",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به اعتراضات اشخاص حقیقی و حقوقی به مصوبه اجرایی‌شده مغایر با قانون شوراها (تبصره ۲ ماده ۹۰ قانون شوراها)",
+    "domain": "councils",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به اعتراضات اشخاص حقیقی و حقوقی به مصوبه اجرایی‌شده مغایر با قانون شوراها (تبصره ۲ ماده ۹۰ قانون شوراها)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 78,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-035",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به اتهامات موضوع ماده ۹۲ قانون شوراها در مورد اعضای شورای استان و شورای عالی استان‌ها (بند ۲ و ۳ ماده ۹۳ قانون شوراها)",
+    "domain": "councils",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به اتهامات موضوع ماده ۹۲ قانون شوراها در مورد اعضای شورای استان و شورای عالی استان‌ها (بند ۲ و ۳ ماده ۹۳ قانون شوراها)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 77,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-036",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به موارد تخلف از قانون شوراها (تبصره ۲ ماده ۸۹ قانون شوراها)",
+    "domain": "councils",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به موارد تخلف از قانون شوراها (تبصره ۲ ماده ۸۹ قانون شوراها)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 76,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-037",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز اجرای مقررات ماده ۲ قانون نوسازی و عمران شهری",
+    "domain": "councils",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز اجرای مقررات ماده ۲ قانون نوسازی و عمران شهری؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 75,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-038",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز تأسیس شهرداری",
+    "domain": "councils",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز تأسیس شهرداری؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 74,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-039",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایات در خصوص موارد تخلف از قانون شوراها",
+    "domain": "councils",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایات در خصوص موارد تخلف از قانون شوراها؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 73,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-040",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور پروانه فعالیت انجمن‌های اقلیت‌های دینی (کلیمیان، مسیحیان، زرتشتیان)",
+    "domain": "religiousMinorities",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور پروانه فعالیت انجمن‌های اقلیت‌های دینی (کلیمیان، مسیحیان، زرتشتیان)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 72,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-041",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور مجوز تأسیس دفاتر شهرستانی انجمن‌های اقلیت‌های دینی",
+    "domain": "religiousMinorities",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور مجوز تأسیس دفاتر شهرستانی انجمن‌های اقلیت‌های دینی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 71,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-042",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور مجوز تأسیس شعب استانی انجمن‌های اقلیت‌های دینی",
+    "domain": "religiousMinorities",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور مجوز تأسیس شعب استانی انجمن‌های اقلیت‌های دینی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 70,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-043",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "تمدید پروانه فعالیت تشکل‌های مشمول قانون فعالیت انجمن اقلیت‌های دینی",
+    "domain": "religiousMinorities",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "تمدید پروانه فعالیت تشکل‌های مشمول قانون فعالیت انجمن اقلیت‌های دینی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 69,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-044",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست انحلال انجمن‌های اقلیت‌های دینی",
+    "domain": "religiousMinorities",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست انحلال انجمن‌های اقلیت‌های دینی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 68,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-045",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور پروانه فعالیت تشکل‌های مشمول قانون فعالیت احزاب و جمعیت‌ها",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور پروانه فعالیت تشکل‌های مشمول قانون فعالیت احزاب و جمعیت‌ها؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 67,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-046",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز دفاتر فرعی احزاب و گروه‌های سیاسی و در سطح استان و شهرستان‌ها",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز دفاتر فرعی احزاب و گروه‌های سیاسی و در سطح استان و شهرستان‌ها؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 66,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-047",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز تأسیس شعبه احزاب در سطح مراکز استان",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز تأسیس شعبه احزاب در سطح مراکز استان؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 65,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-048",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "نظارت بر مجامع عمومی سالیانه احزاب و تشکل‌های سیاسی (کنگره)",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "نظارت بر مجامع عمومی سالیانه احزاب و تشکل‌های سیاسی (کنگره)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 64,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-049",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "ائتلاف احزاب (جبهه)",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "ائتلاف احزاب (جبهه)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 63,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-050",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایات از احزاب و تشکل‌های سیاسی",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایات از احزاب و تشکل‌های سیاسی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 62,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-051",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز راهپیمایی",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز راهپیمایی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 61,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-052",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "صدور مجوز برگزاری تجمعات و مراسم در مکان مسقف",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "صدور مجوز برگزاری تجمعات و مراسم در مکان مسقف؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 60,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-053",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "انحلال پروانه احزاب و گروه‌های سیاسی",
+    "domain": "parties",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "انحلال پروانه احزاب و گروه‌های سیاسی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 59,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-054",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایت از خانواده وزارت کشور، ستاد و صف",
+    "domain": "complaints",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایت از خانواده وزارت کشور، ستاد و صف؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 58,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-055",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایات انتخابات",
+    "domain": "complaints",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایات انتخابات؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 57,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-056",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور پروانه ازدواج بانوان ایرانی با مردان خارجی",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور پروانه ازدواج بانوان ایرانی با مردان خارجی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 56,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-057",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست اعطای تابعیت و تعیین تکلیف فرزندان حاصل از ازدواج مردان خارجی با زنان ایرانی",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست اعطای تابعیت و تعیین تکلیف فرزندان حاصل از ازدواج مردان خارجی با زنان ایرانی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 55,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-058",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور مجوز اجرای پروژه برای پناهندگان توسط سازمان‌های غیردولتی (داخلی و بین‌المللی)",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور مجوز اجرای پروژه برای پناهندگان توسط سازمان‌های غیردولتی (داخلی و بین‌المللی)؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 54,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-059",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست تمدید روادید گذرنامه‌های خانواری اتباع",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست تمدید روادید گذرنامه‌های خانواری اتباع؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 53,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-060",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور و تمدید مجوز فعالیت سازمان‌های غیردولتی بین‌المللی در امور پناهندگان",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور و تمدید مجوز فعالیت سازمان‌های غیردولتی بین‌المللی در امور پناهندگان؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 52,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-061",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست صدور و تجدید کارت شناسایی پناهندگان",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست صدور و تجدید کارت شناسایی پناهندگان؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 51,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-062",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "پذیرش، نگهداری و اخراج اتباع خارجی غیرمجاز و متخلف",
+    "domain": "immigration",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "پذیرش، نگهداری و اخراج اتباع خارجی غیرمجاز و متخلف؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 50,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-063",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "درخواست رسیدگی به درخواست‌ها و موضوعات تقسیمات کشوری",
+    "domain": "divisions",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "درخواست رسیدگی به درخواست‌ها و موضوعات تقسیمات کشوری؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 49,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-064",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی به شکایات گزینش",
+    "domain": "selection",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی به شکایات گزینش؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 48,
+    "regionIds": [
+      "TEH-CITY-D06",
+      "TEH-CITY-D02",
+      "ISF-CITY-D01"
+    ]
+  },
+  {
+    "kind": "service",
+    "id": "SRV-065",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "رسیدگی، تصویب و نظارت بر برنامه‌های مرزی",
+    "domain": "borderPrograms",
+    "deliveryMode": "native",
+    "target": "apply",
+    "authorityId": "AUTH-CENTER",
+    "description": "رسیدگی، تصویب و نظارت بر برنامه‌های مرزی؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.",
+    "requirements": [
+      "انتخاب منطقه نمونه",
+      "شرح روشن درخواست",
+      "بازبینی و تأیید اطلاعات"
+    ],
+    "documents": [
+      "پیوست نمونه اختیاری"
+    ],
+    "audience": "شهروند نمونه",
+    "duration": "زمان تقریبی نمونه: ۳ دقیقه",
+    "fee": 0,
+    "schemaId": "application",
+    "popularity": 47,
     "regionIds": [
       "TEH-CITY-D06",
       "TEH-CITY-D02",

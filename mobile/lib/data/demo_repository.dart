@@ -20,6 +20,8 @@ class DemoRepository extends ChangeNotifier
   final _changes = StreamController<void>.broadcast();
   bool _disposed = false;
   bool _closed = false;
+  /// Bump when asset seed catalog changes so existing installs reseed.
+  static const currentSeedVersion = 2;
   static const privateKinds = {
     'case',
     'draft',
@@ -39,12 +41,21 @@ class DemoRepository extends ChangeNotifier
   Future<void> initialize() async {
     final rows = await database.load();
     _state = {for (final e in rows) '${e.kind}/${e.id}': e};
-    if (_state.isEmpty) {
+    final storedVersion = _state['settings/app']?.number('seedVersion') ?? 0;
+    if (_state.isEmpty || storedVersion != currentSeedVersion) {
+      final user = _state['settings/app']?.text('userId') ?? '';
+      final onboarded = _state['settings/app']?.flag('onboarded') ?? false;
       final fresh = {for (final e in seed) '${e.kind}/${e.id}': e};
-      await database.commit({}, fresh);
+      if (user.isNotEmpty) {
+        fresh['settings/app'] = fresh['settings/app']!.copy({
+          'userId': user,
+          'onboarded': onboarded,
+        });
+      }
+      await database.commit(_state, fresh);
       _state = fresh;
     }
-    if (settings.number('seedVersion') != 1) {
+    if (settings.number('seedVersion') != currentSeedVersion) {
       throw const DemoFailure('version', L.message657);
     }
   }

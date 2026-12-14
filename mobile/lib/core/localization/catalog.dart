@@ -82,7 +82,7 @@ abstract final class L {
   static const message080 = "ورود دستی";
   static const message081 = "عنوان درخواست را بنویسید.";
   static const message082 = "منطقه را بدون استفاده از پروفایل انتخاب کنید.";
-  static const message083 = "درخواست اطلاعات خدمات محلی";
+  static const message083 = "صدور مجوز پروانه تأسیس سمن ملی و استانی";
   static const message084 = "منطقه نمونه معتبر نیست.";
   static String message085(Object? p0) => ["گزارش مشکل ", p0, ""].join();
   static String message086(Object? p0, Object? p1) => ["مرجع پیشنهادی: ", p0, "\n", p1, "\nپیش‌نویس را بررسی یا اصلاح کنید؛ ثبت فقط در صفحه بازبینی و پس از تأیید شما انجام می‌شود."].join();
@@ -372,7 +372,7 @@ abstract final class L {
   static const message370 = "خدمت، مرکز، راهنما یا شناسه پرونده";
   static const message371 = "فقط منطقه انتخابی";
   static const message372 = "جست‌وجوهای پیشنهادی و اخیر";
-  static const message373 = "درخواست اطلاعات";
+  static const message373 = "سمن ملی";
   static const message374 = "نتیجه‌ای پیدا نشد.";
   static const message375 = "راهنمای آگاهی شهروندی — محتوای نمونه";
   static const message376 = "هیچ مقرره، تاریخ یا مرجع فرضی در این بخش به‌عنوان اطلاعات رسمی عرضه نمی‌شود.";
@@ -706,8 +706,7 @@ abstract final class L {
   static const message703 = "این منطقه نمونه از فهرست حذف می‌شود.";
   static const message704 = "عنوان منطقه را وارد کنید.";
   static const message705 = "یک شهر والد انتخاب کنید.";
-  static const message706 =
-      "پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.";
+  static const message706 = "پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.";
   static const message707 = "منطقه نمونه افزوده شد.";
   static const message708 = "منطقه نمونه به‌روز شد.";
   static const message709 = "منطقه نمونه حذف شد.";
@@ -725,4 +724,16 @@ abstract final class L {
   static const message721 = "کد تأیید نادرست است.";
   static String message722(Object? p0) => ["کد تأیید نمایشی: ", p0, ""].join();
   static const message723 = "ورود از طریق دولت هوشمند";
+  static const message724 = "سازمان‌های مردم‌نهاد";
+  static const message725 = "اطلاعات مسافرین";
+  static const message726 = "تخلفات اداری";
+  static const message727 = "انتخابات";
+  static const message728 = "شورای اسلامی شهر و روستا";
+  static const message729 = "انجمن‌های اقلیت‌های دینی";
+  static const message730 = "احزاب و تشکل‌های سیاسی";
+  static const message731 = "رسیدگی به شکایات";
+  static const message732 = "امور اتباع و مهاجرین";
+  static const message733 = "تقسیمات کشوری";
+  static const message734 = "گزینش";
+  static const message735 = "برنامه‌های مرزی";
 }

@@ -261,7 +261,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message082 => 'منطقه را بدون استفاده از پروفایل انتخاب کنید.';
 
   @override
-  String get message083 => 'درخواست اطلاعات خدمات محلی';
+  String get message083 => 'صدور مجوز پروانه تأسیس سمن ملی و استانی';
 
   @override
   String get message084 => 'منطقه نمونه معتبر نیست.';
@@ -1199,7 +1199,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message372 => 'جست‌وجوهای پیشنهادی و اخیر';
 
   @override
-  String get message373 => 'درخواست اطلاعات';
+  String get message373 => 'سمن ملی';
 
   @override
   String get message374 => 'نتیجه‌ای پیدا نشد.';
@@ -2246,6 +2246,52 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message697 => 'تصویر نمادین نقشه ایران';
 
   @override
+  String get message698 => 'افزودن منطقه';
+
+  @override
+  String get message699 => 'ویرایش منطقه';
+
+  @override
+  String get message700 => 'عنوان منطقه';
+
+  @override
+  String get message701 => 'شهر والد';
+
+  @override
+  String get message702 => 'حذف منطقه';
+
+  @override
+  String get message703 => 'این منطقه نمونه از فهرست حذف می‌شود.';
+
+  @override
+  String get message704 => 'عنوان منطقه را وارد کنید.';
+
+  @override
+  String get message705 => 'یک شهر والد انتخاب کنید.';
+
+  @override
+  String get message706 =>
+      'پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.';
+
+  @override
+  String get message707 => 'منطقه نمونه افزوده شد.';
+
+  @override
+  String get message708 => 'منطقه نمونه به‌روز شد.';
+
+  @override
+  String get message709 => 'منطقه نمونه حذف شد.';
+
+  @override
+  String get message710 => 'ذخیره';
+
+  @override
+  String get message711 => 'ویرایش';
+
+  @override
+  String get message712 => 'حذف';
+
+  @override
   String get message713 => 'دسته‌بندی';
 
   @override
@@ -2279,4 +2325,40 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message723 => 'ورود از طریق دولت هوشمند';
+
+  @override
+  String get message724 => 'سازمان‌های مردم‌نهاد';
+
+  @override
+  String get message725 => 'اطلاعات مسافرین';
+
+  @override
+  String get message726 => 'تخلفات اداری';
+
+  @override
+  String get message727 => 'انتخابات';
+
+  @override
+  String get message728 => 'شورای اسلامی شهر و روستا';
+
+  @override
+  String get message729 => 'انجمن‌های اقلیت‌های دینی';
+
+  @override
+  String get message730 => 'احزاب و تشکل‌های سیاسی';
+
+  @override
+  String get message731 => 'رسیدگی به شکایات';
+
+  @override
+  String get message732 => 'امور اتباع و مهاجرین';
+
+  @override
+  String get message733 => 'تقسیمات کشوری';
+
+  @override
+  String get message734 => 'گزینش';
+
+  @override
+  String get message735 => 'برنامه‌های مرزی';
 }

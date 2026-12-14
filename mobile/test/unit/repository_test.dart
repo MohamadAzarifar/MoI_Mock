@@ -318,6 +318,34 @@ void main() {
     await second.close();
     await directory.delete(recursive: true);
   });
+  test('stale seedVersion reseeds MoI catalog and keeps session', () async {
+    await r.close();
+    final db = AppDatabase(NativeDatabase.memory());
+    final seed = await seedData();
+    final stale = {
+      for (final e in seed)
+        '${e.kind}/${e.id}': e.kind == 'settings' && e.id == 'app'
+            ? e.copy({'seedVersion': 1, 'userId': 'USR-DEMO-001', 'onboarded': true})
+            : e,
+    };
+    // Drop MoI apply services so the catalog looks like the pre-v2 install.
+    stale.removeWhere(
+      (key, value) =>
+          value.kind == 'service' && value.text('target') == 'apply',
+    );
+    await db.commit({}, stale);
+    final upgraded = DemoRepository(db, seed);
+    await upgraded.initialize();
+    expect(upgraded.settings.number('seedVersion'), DemoRepository.currentSeedVersion);
+    expect(upgraded.signedIn, isTrue);
+    expect(upgraded.userId, 'USR-DEMO-001');
+    expect(
+      upgraded.all('service').where((e) => e.text('domain') == 'ngo').length,
+      11,
+    );
+    expect(upgraded.get('service', 'SRV-002')!.text('target'), 'apply');
+    await upgraded.close();
+  });
   test(
     'timeline remains ordered when several events share a timestamp',
     () async {

@@ -328,7 +328,7 @@
   "@message082": {
     "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
   },
-  "message083": "درخواست اطلاعات خدمات محلی",
+  "message083": "صدور مجوز پروانه تأسیس سمن ملی و استانی",
   "@message083": {
     "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
   },
@@ -1631,7 +1631,7 @@
   "@message372": {
     "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
   },
-  "message373": "درخواست اطلاعات",
+  "message373": "سمن ملی",
   "@message373": {
     "description": "UI and local simulator: lib/features/search/presentation/search_screen.dart"
   },
@@ -3018,10 +3018,71 @@
   "@message697": {
     "description": "Welcome hero Iran outline illustration semantic label"
   },
+  "message698": "افزودن منطقه",
+  "@message698": {
+    "description": "Add custom demo region action"
+  },
+  "message699": "ویرایش منطقه",
+  "@message699": {
+    "description": "Edit custom demo region title"
+  },
+  "message700": "عنوان منطقه",
+  "@message700": {
+    "description": "Custom demo region title field label"
+  },
+  "message701": "شهر والد",
+  "@message701": {
+    "description": "Custom demo region parent city field label"
+  },
+  "message702": "حذف منطقه",
+  "@message702": {
+    "description": "Delete custom demo region dialog title"
+  },
+  "message703": "این منطقه نمونه از فهرست حذف می‌شود.",
+  "@message703": {
+    "description": "Delete custom demo region confirmation body"
+  },
+  "message704": "عنوان منطقه را وارد کنید.",
+  "@message704": {
+    "description": "Validation when custom region title is empty"
+  },
+  "message705": "یک شهر والد انتخاب کنید.",
+  "@message705": {
+    "description": "Validation when custom region parent city is missing"
+  },
+  "message706": "پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.",
+  "@message706": {
+    "description": "Validation when deleting the active custom region"
+  },
+  "message707": "منطقه نمونه افزوده شد.",
+  "@message707": {
+    "description": "Snackbar after adding a custom demo region"
+  },
+  "message708": "منطقه نمونه به‌روز شد.",
+  "@message708": {
+    "description": "Snackbar after updating a custom demo region"
+  },
+  "message709": "منطقه نمونه حذف شد.",
+  "@message709": {
+    "description": "Snackbar after deleting a custom demo region"
+  },
+  "message710": "ذخیره",
+  "@message710": {
+    "description": "Save action on custom region editor"
+  },
+  "message711": "ویرایش",
+  "@message711": {
+    "description": "Edit action on custom region list"
+  },
+  "message712": "حذف",
+  "@message712": {
+    "description": "Delete action on custom region list"
+  },
   "message713": "دسته‌بندی",
   "@message713": {
     "description": "Primary facet label for service domain strip"
   },
+
   "message714": "نوع تحویل",
   "@message714": {
     "description": "Filter sheet section for service delivery mode"
@@ -3066,5 +3127,53 @@
   "message723": "ورود از طریق دولت هوشمند",
   "@message723": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
+  },
+  "message724": "سازمان‌های مردم‌نهاد",
+  "@message724": {
+    "description": "Service facet: NGO / civic organizations category"
+  },
+  "message725": "اطلاعات مسافرین",
+  "@message725": {
+    "description": "Service facet: passenger information category"
+  },
+  "message726": "تخلفات اداری",
+  "@message726": {
+    "description": "Service facet: administrative violations category"
+  },
+  "message727": "انتخابات",
+  "@message727": {
+    "description": "Service facet: elections category"
+  },
+  "message728": "شورای اسلامی شهر و روستا",
+  "@message728": {
+    "description": "Service facet: city and village councils category"
+  },
+  "message729": "انجمن‌های اقلیت‌های دینی",
+  "@message729": {
+    "description": "Service facet: religious minority associations category"
+  },
+  "message730": "احزاب و تشکل‌های سیاسی",
+  "@message730": {
+    "description": "Service facet: political parties category"
+  },
+  "message731": "رسیدگی به شکایات",
+  "@message731": {
+    "description": "Service facet: complaints category"
+  },
+  "message732": "امور اتباع و مهاجرین",
+  "@message732": {
+    "description": "Service facet: immigration / foreign nationals category"
+  },
+  "message733": "تقسیمات کشوری",
+  "@message733": {
+    "description": "Service facet: administrative divisions category"
+  },
+  "message734": "گزینش",
+  "@message734": {
+    "description": "Service facet: selection / hiring category"
+  },
+  "message735": "برنامه‌های مرزی",
+  "@message735": {
+    "description": "Service facet: border programs category"
   }
 }

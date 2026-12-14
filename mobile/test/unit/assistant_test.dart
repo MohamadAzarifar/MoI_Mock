@@ -26,7 +26,7 @@ void main() {
       );
       var result = await engine.handleTurn(c.id, 'کشف خدمت');
       expect(result.text('state'), 'clarifying');
-      result = await engine.handleTurn(c.id, 'درخواست اطلاعات خدمات محلی');
+      result = await engine.handleTurn(c.id, 'صدور مجوز پروانه تأسیس سمن ملی و استانی');
       expect(result.text('intent'), 'discover_service');
       final message = repo.all('message').last;
       expect((message.items('cards').first as Map)['id'], 'SRV-002');

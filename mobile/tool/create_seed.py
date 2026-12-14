@@ -8,13 +8,90 @@ files={}
 def add(file, kind, id, **data):
     files.setdefault(file,[]).append(dict(kind=kind,id=id,isDemo=True,createdAt=date(),updatedAt=date(),**data))
 u='USR-DEMO-001'; v='USR-DEMO-002'; r='TEH-CITY-D06'; r2='TEH-CITY-D02'; r3='ISF-CITY-D01'; a='AUTH-TEH-MUN-D06'
-add('citizens','settings','app',seedVersion=1,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
+add('citizens','settings','app',seedVersion=2,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
 for id,name,region in [(u,'محمد رضایی',r),(v,'سارا احمدی',r2)]: add('citizens','profile',id,title=name,firstName=name.split()[0],residenceRegionId=region,regionId=region,interests=['خدمات محلی'],notifications=True)
 for id,title,level,parent in [('IR','ایران','country',''),('TEH','استان تهران','province','IR'),('TEH-COUNTY','شهرستان تهران','county','TEH'),('TEH-CITY','شهر تهران','city','TEH-COUNTY'),(r,'تهران، منطقه ۶','urbanDistrict','TEH-CITY'),(r2,'تهران، منطقه ۲','urbanDistrict','TEH-CITY'),('ISF','استان اصفهان','province','IR'),('ISF-COUNTY','شهرستان اصفهان','county','ISF'),('ISF-CITY','شهر اصفهان','city','ISF-COUNTY'),(r3,'اصفهان، منطقه ۱','urbanDistrict','ISF-CITY')]: add('regions','region',id,title=title,level=level,parentId=parent)
 for id,title,region in [(a,'شهرداری منطقه ۶ (نمونه)',r),('AUTH-TEH-MUN-D02','شهرداری منطقه ۲ (نمونه)',r2),('AUTH-ISF-MUN-D01','مدیریت محلی اصفهان (نمونه)',r3),('AUTH-COUNTY','فرمانداری نمونه',''),('AUTH-CENTER','مرکز خدمات شهروندی (نمونه)',''),('AUTH-UNKNOWN','مرجع نیازمند بررسی انسانی','')]: add('authorities','authority',id,title=title,regionId=region,isVerified=False,description='مثال مفهومی مسئولیت؛ بدون اتصال یا تأیید رسمی')
-services=[('ثبت گزارش مشکل محلی','civic','native','/civic/reports/new'),('درخواست اطلاعات خدمات محلی','services','native','apply'),('رزرو نوبت مراجعه اداری','services','integrated','/appointments/new'),('پیگیری پرونده شهروندی','services','native','/inbox'),('مشاهده مراکز خدمات منطقه','area','native','/area/map'),('اطلاع از پروژه‌های محلی','area','native','/area?section=projects'),('ثبت پیشنهاد منطقه‌ای','civic','native','/civic/suggestions/new'),('شرکت در نظرسنجی عمومی غیررسمی','civic','native','/civic?section=polls'),('اعلام علاقه‌مندی به داوطلبی','civic','native','/civic?section=volunteer'),('راهنمای ایمنی و بحران','safety','federated','/safety'),('راهنمای امور عمومی و تشکل‌ها','public','federated','/public/organizations'),('اطلس تقسیمات کشوری نمایشی','public','integrated','/public/divisions'),('راهنمای امور اتباع','public','federated','/public/immigration'),('راهنمای اطلاعیه‌های انتخابات','public','federated','/public/elections'),('درخواست گواهی نمونه با هزینه آزمایشی','services','native','apply')]
-for i,(title,domain,mode,target) in enumerate(services,1):
- add('services','service',f'SRV-{i:03}',title=title,domain=domain,deliveryMode=mode,target=target,authorityId=a if domain in ['civic','area'] else 'AUTH-CENTER',description=f'{title}؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.',requirements=['انتخاب منطقه نمونه','شرح روشن درخواست','بازبینی و تأیید اطلاعات'],documents=['پیوست نمونه اختیاری'],audience='شهروند نمونه',duration='زمان تقریبی نمونه: ۳ دقیقه',fee=150000 if i==15 else 0,schemaId='issue' if i==1 else 'application',popularity=100-i,regionIds=[r,r2,r3])
+def add_service(sid, title, domain, mode, target, *, fee=0, schema='application', popularity=50):
+ add('services','service',sid,title=title,domain=domain,deliveryMode=mode,target=target,authorityId=a if domain in ['civic','area'] else 'AUTH-CENTER',description=f'{title}؛ مسیر قابل پیگیری با اطلاعات کاملاً ساختگی. این خدمت برای نمایش تجربه شهروند طراحی شده است.',requirements=['انتخاب منطقه نمونه','شرح روشن درخواست','بازبینی و تأیید اطلاعات'],documents=['پیوست نمونه اختیاری'],audience='شهروند نمونه',duration='زمان تقریبی نمونه: ۳ دقیقه',fee=fee,schemaId=schema,popularity=popularity,regionIds=[r,r2,r3])
+# Journey deep-link services keep stable IDs used by routes, centers, and demos.
+journey=[
+ ('SRV-001','ثبت گزارش مشکل محلی','civic','native','/civic/reports/new','issue',99),
+ ('SRV-003','رزرو نوبت مراجعه اداری','services','integrated','/appointments/new','application',97),
+ ('SRV-004','پیگیری پرونده شهروندی','services','native','/inbox','application',96),
+ ('SRV-005','مشاهده مراکز خدمات منطقه','area','native','/area/map','application',95),
+ ('SRV-006','اطلاع از پروژه‌های محلی','area','native','/area?section=projects','application',94),
+ ('SRV-007','ثبت پیشنهاد منطقه‌ای','civic','native','/civic/suggestions/new','application',93),
+ ('SRV-008','شرکت در نظرسنجی عمومی غیررسمی','civic','native','/civic?section=polls','application',92),
+ ('SRV-009','اعلام علاقه‌مندی به داوطلبی','civic','native','/civic?section=volunteer','application',91),
+ ('SRV-010','راهنمای ایمنی و بحران','safety','federated','/safety','application',90),
+ ('SRV-011','راهنمای امور عمومی و تشکل‌ها','public','federated','/public/organizations','application',89),
+ ('SRV-012','اطلس تقسیمات کشوری نمایشی','public','integrated','/public/divisions','application',88),
+ ('SRV-013','راهنمای امور اتباع','public','federated','/public/immigration','application',87),
+ ('SRV-014','راهنمای اطلاعیه‌های انتخابات','public','federated','/public/elections','application',86),
+]
+for sid,title,domain,mode,target,schema,pop in journey:
+ add_service(sid,title,domain,mode,target,schema=schema,popularity=pop)
+# MoI apply catalog: SRV-002 first, SRV-015 fee demo, then SRV-016…SRV-065.
+moi=[
+ ('ngo','صدور مجوز پروانه تأسیس سمن ملی و استانی'),
+ ('ngo','تطبیق پروانه تأسیس و فعالیت سازمان‌های مردم‌نهاد'),
+ ('ngo','درخواست صدور مجوز فعالیت سازمان‌های غیردولتی خارجی در ایران (انجمن‌های دوستی)'),
+ ('ngo','نظارت بر مجامع عمومی و اعلام به ثبت شرکت‌ها'),
+ ('ngo','صدور مجوز پروانه تأسیس شبکه موضوعی'),
+ ('ngo','تمدید وضعیت سازمان‌های مردم‌نهاد'),
+ ('ngo','ارتقای وضعیت سازمان‌های مردم‌نهاد'),
+ ('ngo','ارائه گزارش عملکرد سازمان‌های مردم‌نهاد'),
+ ('ngo','درخواست تکمیل اطلاعات پرونده سازمان‌های مردم‌نهاد'),
+ ('ngo','رسیدگی به شکایات از سازمان‌های مردم‌نهاد'),
+ ('ngo','نظارت بر عملکرد فعالیت سازمان‌های مردم‌نهاد و مجامع عمومی آن‌ها'),
+ ('passengers','اطلاعات مسافرین'),
+ ('adminViolations','رسیدگی به درخواست‌های تخلفات اداری در سطح خانواده وزارت کشور'),
+ ('adminViolations','رسیدگی به تخلفات دهیاران، شهرداران'),
+ ('adminViolations','تجدیدنظر تخلفات اداری'),
+ ('elections','اطلاع‌رسانی مکانی شعب اخذ رأی سراسر کشور'),
+ ('elections','ثبت‌نام داوطلبین انتخابات و اعلام فهرست نامزدهای تأییدشده'),
+ ('elections','اخذ رأی و احراز هویت رأی‌دهندگان'),
+ ('elections','اعلام نتایج انتخابات'),
+ ('elections','رسیدگی به شکایات انتخابات'),
+ ('councils','رسیدگی به اعتراضات اشخاص حقیقی و حقوقی به مصوبه اجرایی‌شده مغایر با قانون شوراها (تبصره ۲ ماده ۹۰ قانون شوراها)'),
+ ('councils','رسیدگی به اتهامات موضوع ماده ۹۲ قانون شوراها در مورد اعضای شورای استان و شورای عالی استان‌ها (بند ۲ و ۳ ماده ۹۳ قانون شوراها)'),
+ ('councils','رسیدگی به موارد تخلف از قانون شوراها (تبصره ۲ ماده ۸۹ قانون شوراها)'),
+ ('councils','صدور مجوز اجرای مقررات ماده ۲ قانون نوسازی و عمران شهری'),
+ ('councils','صدور مجوز تأسیس شهرداری'),
+ ('councils','رسیدگی به شکایات در خصوص موارد تخلف از قانون شوراها'),
+ ('religiousMinorities','درخواست صدور پروانه فعالیت انجمن‌های اقلیت‌های دینی (کلیمیان، مسیحیان، زرتشتیان)'),
+ ('religiousMinorities','درخواست صدور مجوز تأسیس دفاتر شهرستانی انجمن‌های اقلیت‌های دینی'),
+ ('religiousMinorities','درخواست صدور مجوز تأسیس شعب استانی انجمن‌های اقلیت‌های دینی'),
+ ('religiousMinorities','تمدید پروانه فعالیت تشکل‌های مشمول قانون فعالیت انجمن اقلیت‌های دینی'),
+ ('religiousMinorities','درخواست انحلال انجمن‌های اقلیت‌های دینی'),
+ ('parties','صدور پروانه فعالیت تشکل‌های مشمول قانون فعالیت احزاب و جمعیت‌ها'),
+ ('parties','صدور مجوز دفاتر فرعی احزاب و گروه‌های سیاسی و در سطح استان و شهرستان‌ها'),
+ ('parties','صدور مجوز تأسیس شعبه احزاب در سطح مراکز استان'),
+ ('parties','نظارت بر مجامع عمومی سالیانه احزاب و تشکل‌های سیاسی (کنگره)'),
+ ('parties','ائتلاف احزاب (جبهه)'),
+ ('parties','رسیدگی به شکایات از احزاب و تشکل‌های سیاسی'),
+ ('parties','صدور مجوز راهپیمایی'),
+ ('parties','صدور مجوز برگزاری تجمعات و مراسم در مکان مسقف'),
+ ('parties','انحلال پروانه احزاب و گروه‌های سیاسی'),
+ ('complaints','رسیدگی به شکایت از خانواده وزارت کشور، ستاد و صف'),
+ ('complaints','رسیدگی به شکایات انتخابات'),
+ ('immigration','درخواست صدور پروانه ازدواج بانوان ایرانی با مردان خارجی'),
+ ('immigration','درخواست اعطای تابعیت و تعیین تکلیف فرزندان حاصل از ازدواج مردان خارجی با زنان ایرانی'),
+ ('immigration','درخواست صدور مجوز اجرای پروژه برای پناهندگان توسط سازمان‌های غیردولتی (داخلی و بین‌المللی)'),
+ ('immigration','درخواست تمدید روادید گذرنامه‌های خانواری اتباع'),
+ ('immigration','درخواست صدور و تمدید مجوز فعالیت سازمان‌های غیردولتی بین‌المللی در امور پناهندگان'),
+ ('immigration','درخواست صدور و تجدید کارت شناسایی پناهندگان'),
+ ('immigration','پذیرش، نگهداری و اخراج اتباع خارجی غیرمجاز و متخلف'),
+ ('divisions','درخواست رسیدگی به درخواست‌ها و موضوعات تقسیمات کشوری'),
+ ('selection','رسیدگی به شکایات گزینش'),
+ ('borderPrograms','رسیدگی، تصویب و نظارت بر برنامه‌های مرزی'),
+]
+assert len(moi)==52
+moi_ids=['SRV-002','SRV-015']+[f'SRV-{i:03}' for i in range(16,66)]
+assert len(moi_ids)==52
+for n,(sid,(domain,title)) in enumerate(zip(moi_ids,moi)):
+ add_service(sid,title,domain,'native','apply',fee=150000 if sid=='SRV-015' else 0,popularity=98-n)
 for id,fields in [('application',[('title','عنوان درخواست',True,3),('description','شرح درخواست',True,10)]),('issue',[('title','عنوان گزارش',True,3),('description','شرح مشکل',True,10),('location','نشانی نمونه',True,5)]),('suggestion',[('title','عنوان پیشنهاد',True,3),('description','شرح پیشنهاد',True,10)]),('incident',[('title','نوع حادثه تمرینی',True,3),('description','شرح حادثه تمرینی',True,10)])]:
  add('services','schema',id,fields=[dict(id=k,label=l,required=req,min=mn,max=1000) for k,l,req,mn in fields])
 for region,auth in [(r,a),(r2,'AUTH-TEH-MUN-D02'),(r3,'AUTH-ISF-MUN-D01')]:
@@ -52,4 +129,4 @@ for i,(topic,title,body) in enumerate([
  ('help','راهنمای پیگیری','پرونده خود را از کارتابل یا دستیار انتخاب کنید. آخرین رویداد و مرجع پیشنهادی از مخزن محلی مشترک خوانده می‌شوند.')],1): add('guides','guide',f'GUIDE-{i:03}',topic=topic,title=title,body=body,source='محتوای آموزشی نمونه — غیررسمی',publisher='گروه محتوای دمو',validUntil=date(30),isOfficial=False)
 for i,title in enumerate(['کشف خدمت','تکمیل کمک‌شده فرم','پیگیری پرونده','گزارش مشکل محلی'],1): add('assistant_scenarios','scenario',f'AJ-{i:02}',title=title)
 for name,data in files.items(): (root/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-(root/'seed_manifest.json').write_text(json.dumps(dict(version=1,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')
+(root/'seed_manifest.json').write_text(json.dumps(dict(version=2,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')

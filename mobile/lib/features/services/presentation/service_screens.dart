@@ -7,7 +7,28 @@ import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../domain/rules/rules.dart';
-import '../../home/presentation/home_screen.dart';
+
+/// Facets for `/services` catalog (journey domains + MoI categories).
+/// Kept separate from Home domains so MoI categories do not appear as home shortcuts.
+const serviceFacets = <String, (String, IconData)>{
+  'services': (L.message153, Symbols.assignment_rounded),
+  'area': (L.message155, Symbols.location_on_rounded),
+  'civic': (L.message157, Symbols.groups_rounded),
+  'safety': (L.message159, Symbols.shield_rounded),
+  'public': (L.message161, Symbols.account_balance_rounded),
+  'ngo': (L.message724, Symbols.groups_rounded),
+  'passengers': (L.message725, Symbols.directions_bus_rounded),
+  'adminViolations': (L.message726, Symbols.gavel_rounded),
+  'elections': (L.message727, Symbols.how_to_vote_rounded),
+  'councils': (L.message728, Symbols.account_balance_rounded),
+  'religiousMinorities': (L.message729, Symbols.church_rounded),
+  'parties': (L.message730, Symbols.flag_rounded),
+  'complaints': (L.message731, Symbols.report_rounded),
+  'immigration': (L.message732, Symbols.public_rounded),
+  'divisions': (L.message733, Symbols.map_rounded),
+  'selection': (L.message734, Symbols.badge_rounded),
+  'borderPrograms': (L.message735, Symbols.travel_explore_rounded),
+};
 
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({
@@ -146,10 +167,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 label: L.message713,
                 values: {
                   'all': L.message215,
-                  for (final e in domains.entries.where(
-                    (e) => e.key != 'assistant',
-                  ))
-                    e.key: e.value.$1,
+                  for (final e in serviceFacets.entries) e.key: e.value.$1,
                 },
                 selected: category,
                 onSelect: (v) => setState(() => category = v),
@@ -195,7 +213,9 @@ class _ServicesScreenState extends State<ServicesScreen> {
                 repo.name('authority', e.text('authorityId')),
                 e.text('duration'),
               ),
-              icon: domains[e.text('domain')]?.$2 ?? Symbols.assignment_rounded,
+              icon:
+                  serviceFacets[e.text('domain')]?.$2 ??
+                  Symbols.assignment_rounded,
               onTap: () => context.push('/services/${e.id}'),
             ),
         ],

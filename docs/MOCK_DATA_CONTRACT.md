@@ -1,6 +1,6 @@
 # قرارداد داده ساختگی
 
-نسخه Seed: **۱**. منبع: `mobile/assets/mock/seed_manifest.json` و فایل‌های نام‌برده در آن. بازتولید: `python3 mobile/tool/create_seed.py`. مقدار زمان مبنا ثابت است تا reset و آزمون‌ها قطعی بمانند.
+نسخه Seed: **۲**. منبع: `mobile/assets/mock/seed_manifest.json` و فایل‌های نام‌برده در آن. بازتولید: `python3 mobile/tool/create_seed.py`. مقدار زمان مبنا ثابت است تا reset و آزمون‌ها قطعی بمانند. اگر `seedVersion` ذخیره‌شده با نسخه جاری برنامه یکی نباشد، مخزن در راه‌اندازی با Seed تازه جایگزین می‌شود (نشست ورود در صورت وجود حفظ می‌شود).
 
 ## موجودیت‌ها
 
@@ -9,7 +9,7 @@
 | profile / settings | citizens.json | دو شهروند؛ منطقه سکونت و منطقه فعال مستقل |
 | region | regions.json | کشور ← استان ← شهرستان ← شهر ← منطقه شهری |
 | authority / rule | authorities.json | مسئولیت نمونه، `isVerified=false`؛ قواعد نسخه‌دار موضوع + منطقه |
-| service / schema | services.json | ۱۵ خدمت؛ شرح، مرجع، شرایط، مدارک، هزینه و مقصد معتبر |
+| service / schema | services.json | ۶۵ خدمت (۱۳ مسیر نمایشی + ۵۲ خدمت وزارت کشور با `target=apply`)؛ شرح، مرجع، شرایط، مدارک، هزینه و مقصد معتبر |
 | case / draft / issue / event | cases.json | یک وضعیت مرجع در پرونده؛ گزارش وضعیت مستقل ندارد |
 | center / slot / appointment | centers.json | ۶ مرکز، ۱۸ زمان نمونه و یک نوبت اولیه |
 | project / notice | projects.json / notices.json | فیلتر منطقه فعال؛ اطلاعیه سراسری بدون regionId |

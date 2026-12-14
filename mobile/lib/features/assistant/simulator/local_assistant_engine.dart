@@ -375,7 +375,7 @@ class LocalAssistantEngine implements AssistantEngine {
             (e) =>
                 normalizePersian(e.title).contains(q) ||
                 q.contains(normalizePersian(e.title)) ||
-                (q.contains(L.message069) && e.id == 'SRV-002'),
+                (q.contains(normalizePersian('سمن')) && e.id == 'SRV-002'),
           )
           .toList();
       if (matches.isNotEmpty) {
