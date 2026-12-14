@@ -56,19 +56,23 @@ class _CitizenAppState extends ConsumerState<CitizenApp> {
       builder: (context, child) {
         final media = MediaQuery.of(context);
         final dark = Theme.of(context).brightness == Brightness.dark;
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: Brand.systemOverlay(dark: dark),
-          child: MediaQuery(
-            data: media.copyWith(
-              textScaler: TextScaler.linear(
-                media.textScaler.scale(1) * settings.decimal('textScale', 1),
+        return GestureDetector(
+          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+          behavior: HitTestBehavior.translucent,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: Brand.systemOverlay(dark: dark),
+            child: MediaQuery(
+              data: media.copyWith(
+                textScaler: TextScaler.linear(
+                  media.textScaler.scale(1) * settings.decimal('textScale', 1),
+                ),
+                disableAnimations:
+                    settings.flag('reduceMotion') || media.disableAnimations,
               ),
-              disableAnimations:
-                  settings.flag('reduceMotion') || media.disableAnimations,
-            ),
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: child!,
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: child!,
+              ),
             ),
           ),
         );
