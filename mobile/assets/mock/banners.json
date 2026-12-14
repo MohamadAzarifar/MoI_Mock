@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "banner",
+    "id": "BANNER-001",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "سازمان‌های مردم‌نهاد",
+    "subtitle": "خدمات صدور، تمدید و پیگیری پروانه سمن‌ها",
+    "destination": "/services/category/ngo",
+    "color": "primary",
+    "sortOrder": 1
+  },
+  {
+    "kind": "banner",
+    "id": "BANNER-002",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "دستیار هوشمند",
+    "subtitle": "سوال بپرسید و مسیر مناسب را پیدا کنید",
+    "destination": "assistant",
+    "color": "teal",
+    "sortOrder": 2
+  },
+  {
+    "kind": "banner",
+    "id": "BANNER-003",
+    "isDemo": true,
+    "createdAt": "2026-11-17T05:30:00Z",
+    "updatedAt": "2026-11-17T05:30:00Z",
+    "title": "انجمن‌های اقلیت‌های دینی",
+    "subtitle": "پروانه فعالیت و مجوز دفاتر و شعب",
+    "destination": "/services/category/religiousMinorities",
+    "color": "ink",
+    "sortOrder": 3
+  }
+]

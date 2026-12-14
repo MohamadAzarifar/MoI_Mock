@@ -4219,7 +4219,7 @@ abstract class AppLocalizations {
   /// UX redesign copy
   ///
   /// In fa, this message translates to:
-  /// **'کاوش'**
+  /// **'خدمات'**
   String get message688;
 
   /// UX redesign copy

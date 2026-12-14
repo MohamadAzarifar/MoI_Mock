@@ -8,7 +8,7 @@ files={}
 def add(file, kind, id, **data):
     files.setdefault(file,[]).append(dict(kind=kind,id=id,isDemo=True,createdAt=date(),updatedAt=date(),**data))
 u='USR-DEMO-001'; v='USR-DEMO-002'; r='TEH-CITY-D06'; r2='TEH-CITY-D02'; r3='ISF-CITY-D01'; a='AUTH-TEH-MUN-D06'
-add('citizens','settings','app',seedVersion=2,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
+add('citizens','settings','app',seedVersion=3,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
 for id,name,region in [(u,'محمد رضایی',r),(v,'سارا احمدی',r2)]: add('citizens','profile',id,title=name,firstName=name.split()[0],residenceRegionId=region,regionId=region,interests=['خدمات محلی'],notifications=True)
 for id,title,level,parent in [('IR','ایران','country',''),('TEH','استان تهران','province','IR'),('TEH-COUNTY','شهرستان تهران','county','TEH'),('TEH-CITY','شهر تهران','city','TEH-COUNTY'),(r,'تهران، منطقه ۶','urbanDistrict','TEH-CITY'),(r2,'تهران، منطقه ۲','urbanDistrict','TEH-CITY'),('ISF','استان اصفهان','province','IR'),('ISF-COUNTY','شهرستان اصفهان','county','ISF'),('ISF-CITY','شهر اصفهان','city','ISF-COUNTY'),(r3,'اصفهان، منطقه ۱','urbanDistrict','ISF-CITY')]: add('regions','region',id,title=title,level=level,parentId=parent)
 for id,title,region in [(a,'شهرداری منطقه ۶ (نمونه)',r),('AUTH-TEH-MUN-D02','شهرداری منطقه ۲ (نمونه)',r2),('AUTH-ISF-MUN-D01','مدیریت محلی اصفهان (نمونه)',r3),('AUTH-COUNTY','فرمانداری نمونه',''),('AUTH-CENTER','مرکز خدمات شهروندی (نمونه)',''),('AUTH-UNKNOWN','مرجع نیازمند بررسی انسانی','')]: add('authorities','authority',id,title=title,regionId=region,isVerified=False,description='مثال مفهومی مسئولیت؛ بدون اتصال یا تأیید رسمی')
@@ -128,5 +128,10 @@ for i,(topic,title,body) in enumerate([
  ('privacy','حریم خصوصی دمو','همه اطلاعات در همین دستگاه ذخیره می‌شوند. اطلاعات شخصی واقعی وارد نکنید. با بازنشانی دمو تغییرات شما پاک می‌شوند.'),
  ('help','راهنمای پیگیری','پرونده خود را از کارتابل یا دستیار انتخاب کنید. آخرین رویداد و مرجع پیشنهادی از مخزن محلی مشترک خوانده می‌شوند.')],1): add('guides','guide',f'GUIDE-{i:03}',topic=topic,title=title,body=body,source='محتوای آموزشی نمونه — غیررسمی',publisher='گروه محتوای دمو',validUntil=date(30),isOfficial=False)
 for i,title in enumerate(['کشف خدمت','تکمیل کمک‌شده فرم','پیگیری پرونده','گزارش مشکل محلی'],1): add('assistant_scenarios','scenario',f'AJ-{i:02}',title=title)
+for i,(title,subtitle,destination,color) in enumerate([
+ ('سازمان‌های مردم‌نهاد','خدمات صدور، تمدید و پیگیری پروانه سمن‌ها','/services/category/ngo','primary'),
+ ('دستیار هوشمند','سوال بپرسید و مسیر مناسب را پیدا کنید','assistant','teal'),
+ ('انجمن‌های اقلیت‌های دینی','پروانه فعالیت و مجوز دفاتر و شعب','/services/category/religiousMinorities','ink'),
+],1): add('banners','banner',f'BANNER-{i:03}',title=title,subtitle=subtitle,destination=destination,color=color,sortOrder=i)
 for name,data in files.items(): (root/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-(root/'seed_manifest.json').write_text(json.dumps(dict(version=2,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')
+(root/'seed_manifest.json').write_text(json.dumps(dict(version=3,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')

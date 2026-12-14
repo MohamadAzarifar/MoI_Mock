@@ -687,7 +687,7 @@ abstract final class L {
   static const message685 = "نیازمند توجه شما";
   static const message686 = "ادامه دهید";
   static String message687(Object? p0) => ["به‌خاطر منطقه ", p0, " نمایش داده می‌شود"].join();
-  static const message688 = "کاوش";
+  static const message688 = "خدمات";
   static const message689 = "برای فعال‌شدن ثبت نهایی، تأیید اطلاعات را علامت بزنید";
   static const message690 = "نزدیک شما";
   static const message691 = "مرتب‌سازی از قدیم به جدید";

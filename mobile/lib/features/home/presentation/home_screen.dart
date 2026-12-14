@@ -6,6 +6,7 @@ import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
+import 'home_banner_carousel.dart';
 
 const domains = <String, (String, IconData, String)>{
   'moi': (L.message736, Symbols.apartment_rounded, L.message737),
@@ -32,10 +33,13 @@ class HomeScreen extends StatelessWidget {
           .take(2)
           .toList();
       final alerts = repo.local('alert').take(1).toList();
+      final banners = repo.all('banner').toList()
+        ..sort((a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')));
       return PageFrame(
         title: L.message165(repo.profile?.text('firstName') ?? ''),
         childSpacing: Brand.spaceXl,
         children: [
+          if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
           InfoCard(
             title: regionName,
             subtitle: L.message167,

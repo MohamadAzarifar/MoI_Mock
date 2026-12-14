@@ -2211,7 +2211,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message688 => 'کاوش';
+  String get message688 => 'خدمات';
 
   @override
   String get message689 =>
