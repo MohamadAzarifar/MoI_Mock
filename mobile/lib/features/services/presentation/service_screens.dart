@@ -53,8 +53,8 @@ class ServicesScreen extends StatelessWidget {
       final moiKeys = moiHelpDeskFacets.keys.toSet();
       final moiCount = local.where((s) => moiKeys.contains(s.text('domain'))).length;
       final facets = [
-        ...journeyFacets.entries,
         MapEntry('moi', (L.message736, Symbols.apartment_rounded)),
+        ...journeyFacets.entries,
       ];
       return PageFrame(
         title: L.message153,
