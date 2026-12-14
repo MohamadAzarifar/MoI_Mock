@@ -1,6 +1,6 @@
 # قرارداد داده ساختگی
 
-نسخه Seed: **۳**. منبع: `mobile/assets/mock/seed_manifest.json` و فایل‌های نام‌برده در آن. بازتولید: `python3 mobile/tool/create_seed.py`. مقدار زمان مبنا ثابت است تا reset و آزمون‌ها قطعی بمانند. اگر `seedVersion` ذخیره‌شده با نسخه جاری برنامه یکی نباشد، مخزن در راه‌اندازی با Seed تازه جایگزین می‌شود (نشست ورود در صورت وجود حفظ می‌شود).
+نسخه Seed: **۴**. منبع: `mobile/assets/mock/seed_manifest.json` و فایل‌های نام‌برده در آن. بازتولید: `python3 mobile/tool/create_seed.py`. مقدار زمان مبنا ثابت است تا reset و آزمون‌ها قطعی بمانند. اگر `seedVersion` ذخیره‌شده با نسخه جاری برنامه یکی نباشد، مخزن در راه‌اندازی با Seed تازه جایگزین می‌شود (نشست ورود در صورت وجود حفظ می‌شود).
 
 ## موجودیت‌ها
 
@@ -16,7 +16,7 @@
 | poll / vote / suggestion / campaign | civic.json | یکتایی رأی و ظرفیت داوطلبی در مخزن |
 | alert / shelter | alerts.json | هشدار و ظرفیت کاملاً تمرینی؛ انقضا از DemoClock |
 | guide / scenario | guides.json / assistant_scenarios.json | ۸ راهنما و ۴ سناریوی دستیار |
-| banner | banners.json | سه بنر خانه با مقصد مسیر یا `assistant` |
+| banner | banners.json | سه بنر خانه با مقصد مسیر یا `assistant` و جزئیات چرخشی |
 | message / conversation / payment / feedback / attachment | ایجاد محلی | مالک‌محور، پایدار، پاک‌شونده با reset |
 
 شناسه‌های مرجع اولیه: `CASE-DEMO-000218`، `ISS-DEMO-000218`، `CASE-DEMO-000112` و `APT-DEMO-000042`. شناسه ثبت جدید از شمارنده مشترک با پیشوند مصنوعی ساخته می‌شود؛ شناسه اولیه دوباره مصرف نمی‌شود.

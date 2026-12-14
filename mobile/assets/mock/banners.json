@@ -9,6 +9,11 @@
     "subtitle": "خدمات صدور، تمدید و پیگیری پروانه سمن‌ها",
     "destination": "/services/category/ngo",
     "color": "primary",
+    "details": [
+      "صدور و تمدید پروانه",
+      "پیگیری آنلاین",
+      "بدون مراجعه حضوری"
+    ],
     "sortOrder": 1
   },
   {
@@ -21,6 +26,11 @@
     "subtitle": "سوال بپرسید و مسیر مناسب را پیدا کنید",
     "destination": "assistant",
     "color": "teal",
+    "details": [
+      "پاسخ فوری",
+      "پیشنهاد مسیر خدمت",
+      "۲۴ ساعته در دمو"
+    ],
     "sortOrder": 2
   },
   {
@@ -33,6 +43,11 @@
     "subtitle": "پروانه فعالیت و مجوز دفاتر و شعب",
     "destination": "/services/category/religiousMinorities",
     "color": "ink",
+    "details": [
+      "پروانه فعالیت",
+      "مجوز دفتر و شعبه",
+      "پیگیری درخواست"
+    ],
     "sortOrder": 3
   }
 ]
