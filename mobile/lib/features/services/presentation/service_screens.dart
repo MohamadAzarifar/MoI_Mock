@@ -39,19 +39,44 @@ class ServicesScreen extends StatelessWidget {
           .all('service')
           .where((e) => e.items('regionIds').contains(repo.regionId))
           .toList();
+      final facets = serviceFacets.entries.toList();
       return PageFrame(
         title: L.message153,
         children: [
-          for (final e in serviceFacets.entries)
-            ServiceTile(
-              key: ValueKey(e.key),
-              title: e.value.$1,
-              subtitle: L.message524(
-                fa(local.where((s) => s.text('domain') == e.key).length),
-              ),
-              icon: e.value.$2,
-              onTap: () => context.push('/services/category/${e.key}'),
-            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = Brand.spaceMd;
+              final half = (constraints.maxWidth - gap) / 2;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (var i = 0; i < facets.length; i++)
+                    SizedBox(
+                      width: i % 5 == 0 ? constraints.maxWidth : half,
+                      child: DomainTile(
+                        key: ValueKey(facets[i].key),
+                        title: facets[i].value.$1,
+                        subtitle: L.message524(
+                          fa(
+                            local
+                                .where(
+                                  (s) => s.text('domain') == facets[i].key,
+                                )
+                                .length,
+                          ),
+                        ),
+                        icon: facets[i].value.$2,
+                        tall: i % 5 == 0,
+                        onTap: () => context.push(
+                          '/services/category/${facets[i].key}',
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ],
       );
     },
