@@ -109,10 +109,7 @@ class MoiHelpDeskScreen extends StatelessWidget {
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'service',
     builder: (repo) {
-      final local = repo
-          .all('service')
-          .where((e) => e.items('regionIds').contains(repo.regionId))
-          .toList();
+      final local = repo.all('service').where(repo.servesRegion).toList();
       final facets = moiHelpDeskFacets.entries.toList();
       return PageFrame(
         title: L.message736,
@@ -155,8 +152,7 @@ class _ServiceCategoryScreenState extends State<ServiceCategoryScreen> {
             .all('service')
             .where(
               (e) =>
-                  e.text('domain') == widget.domain &&
-                  e.items('regionIds').contains(repo.regionId),
+                  e.text('domain') == widget.domain && repo.servesRegion(e),
             )
             .toList();
         items.sort(

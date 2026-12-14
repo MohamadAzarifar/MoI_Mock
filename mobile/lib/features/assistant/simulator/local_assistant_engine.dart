@@ -235,7 +235,7 @@ class LocalAssistantEngine implements AssistantEngine {
         values: {'regionId': region},
         cards: repository
             .all('service')
-            .where((e) => e.items('regionIds').contains(region))
+            .where((e) => repository.servesRegion(e, region))
             .take(5)
             .map((e) => link('service', e.id, '/services/${e.id}'))
             .toList(),

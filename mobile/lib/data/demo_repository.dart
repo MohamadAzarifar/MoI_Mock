@@ -86,6 +86,22 @@ class DemoRepository extends ChangeNotifier
   List<Entity> local(String kind) => all(
     kind,
   ).where((e) => e.regionId.isEmpty || e.regionId == regionId).toList();
+
+  /// True when [service] lists [activeRegionId], or shares the same city parent
+  /// with any listed urban district (covers user-created districts).
+  bool servesRegion(Entity service, [String? activeRegionId]) {
+    final id = activeRegionId ?? regionId;
+    final ids = service.items('regionIds');
+    if (ids.isEmpty || ids.contains(id)) return true;
+    final activeParent = get('region', id)?.text('parentId') ?? '';
+    if (activeParent.isEmpty) return false;
+    return ids.any((listed) {
+      final listedId = listed?.toString() ?? '';
+      return listedId.isNotEmpty &&
+          get('region', listedId)?.text('parentId') == activeParent;
+    });
+  }
+
   String name(String kind, String id) => get(kind, id)?.title ?? L.message658;
   @override
   List<Entity> get myCases =>
