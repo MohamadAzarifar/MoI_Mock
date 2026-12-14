@@ -12,30 +12,49 @@ import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
 import '../simulator/local_assistant_engine.dart';
 
+/// Callbacks the sheet chrome can invoke without owning chat state.
+class AssistantHeaderActions {
+  VoidCallback? showHistory;
+  VoidCallback? newChat;
+}
+
 class AssistantScreen extends ConsumerStatefulWidget {
   const AssistantScreen({
     super.key,
     this.intent = '',
     this.contextId = '',
     this.contextRoute = '',
+    this.scrollController,
+    this.showHeaderActions = true,
+    this.headerActions,
   });
   final String intent, contextId, contextRoute;
+  /// Shared with [DraggableScrollableSheet] when presented as a modal sheet.
+  final ScrollController? scrollController;
+  /// When false, history/new-chat live in the sheet chrome instead.
+  final bool showHeaderActions;
+  final AssistantHeaderActions? headerActions;
   @override
   ConsumerState<AssistantScreen> createState() => _AssistantScreenState();
 }
 
 class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   final input = TextEditingController();
-  final scroll = ScrollController();
+  ScrollController? _ownedScroll;
   String? conversationId, error;
   bool busy = false;
   bool restoring = false;
   bool contextChipDismissed = false;
   String failedInput = '';
 
+  ScrollController get scroll => widget.scrollController ?? _ownedScroll!;
+
   @override
   void initState() {
     super.initState();
+    if (widget.scrollController == null) {
+      _ownedScroll = ScrollController();
+    }
     input.addListener(_onInputChanged);
     Future.microtask(_start);
   }
@@ -44,7 +63,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   void dispose() {
     input.removeListener(_onInputChanged);
     input.dispose();
-    scroll.dispose();
+    _ownedScroll?.dispose();
     super.dispose();
   }
 
@@ -233,52 +252,68 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     final iconColor = scheme.onSurfaceVariant;
     final bottomSafe = MediaQuery.paddingOf(context).bottom;
 
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 840),
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                8,
-                8 + appBarClearance,
-                8,
-                0,
-              ),
-              child: Row(
-                children: [
-                  const Spacer(),
-                  IconButton(
-                    tooltip: L.message132,
-                    onPressed: () => _showHistory(repo),
-                    icon: Icon(
-                      Symbols.history_rounded,
-                      color: iconColor,
-                      weight: 400,
-                      size: 22,
-                    ),
+    final header = widget.headerActions;
+    if (header != null) {
+      header.showHistory = () => _showHistory(repo);
+      header.newChat = busy ? null : () => _start(force: true);
+    }
+
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 840),
+          child: Column(
+            children: [
+              if (widget.showHeaderActions)
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    FloatingChromeMetrics.horizontalInset,
+                    8 + appBarClearance,
+                    FloatingChromeMetrics.horizontalInset,
+                    0,
                   ),
-                  IconButton(
-                    tooltip: L.message134,
-                    onPressed: busy ? null : () => _start(force: true),
-                    icon: Icon(
-                      Symbols.add_comment_rounded,
-                      color: busy
-                          ? iconColor.withValues(alpha: 0.38)
-                          : iconColor,
-                      weight: 400,
-                      size: 22,
-                    ),
+                  child: Row(
+                    children: [
+                      const Spacer(),
+                      FloatingGlassPill(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            FloatingChromeIconButton(
+                              icon: Symbols.history_rounded,
+                              tooltip: L.message132,
+                              onTap: () => _showHistory(repo),
+                            ),
+                            FloatingChromeIconButton(
+                              icon: Symbols.add_comment_rounded,
+                              tooltip: L.message134,
+                              onTap: () {
+                                if (!busy) _start(force: true);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                controller: scroll,
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                children: [
+                ),
+              Expanded(
+                child: ListView(
+                  controller: scroll,
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  // When sheet chrome overlays this list, top padding scrolls
+                  // under the gradient scrim (same pattern as PageFrame).
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    widget.showHeaderActions ? 8 : 8 + appBarClearance,
+                    16,
+                    16,
+                  ),
+                  children: [
                   if (messages.isEmpty) ...[
                     const SizedBox(height: 32),
                     Icon(
@@ -510,6 +545,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

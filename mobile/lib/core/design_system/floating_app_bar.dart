@@ -50,11 +50,15 @@ class FloatingEdgeScrim extends StatelessWidget {
     super.key,
     required this.edge,
     required this.height,
+    this.color,
   });
 
   /// `top` fades downward into content; `bottom` fades upward.
   final FloatingEdge edge;
   final double height;
+
+  /// Gradient tint; defaults to scaffold page color for the current brightness.
+  final Color? color;
 
   static const _steps = 4;
   static const _minSigma = 0.0;
@@ -63,7 +67,7 @@ class FloatingEdgeScrim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final base = isDark ? Brand.pageDark : Brand.page;
+    final base = color ?? (isDark ? Brand.pageDark : Brand.page);
     final isTop = edge == FloatingEdge.top;
     final begin = isTop ? Alignment.topCenter : Alignment.bottomCenter;
     final end = isTop ? Alignment.bottomCenter : Alignment.topCenter;
@@ -248,8 +252,9 @@ class FloatingCircleButton extends StatelessWidget {
   }
 }
 
-class _ChromeIconButton extends StatelessWidget {
-  const _ChromeIconButton({
+class FloatingChromeIconButton extends StatelessWidget {
+  const FloatingChromeIconButton({
+    super.key,
     required this.icon,
     required this.tooltip,
     required this.onTap,
@@ -330,18 +335,18 @@ class FloatingShellAppBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _ChromeIconButton(
+                  FloatingChromeIconButton(
                     icon: Symbols.search_rounded,
                     tooltip: L.message171,
                     onTap: onSearch,
                   ),
-                  _ChromeIconButton(
+                  FloatingChromeIconButton(
                     icon: Symbols.notifications_rounded,
                     tooltip: L.message043,
                     onTap: onNotifications,
                     badgeCount: notificationCount,
                   ),
-                  _ChromeIconButton(
+                  FloatingChromeIconButton(
                     icon: Symbols.chat_rounded,
                     tooltip: L.message041,
                     onTap: onAssistant,
