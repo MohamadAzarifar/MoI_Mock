@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/navigation.dart';
+import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/catalog.dart';
 import '../../../domain/entities/entity.dart';
@@ -38,7 +39,7 @@ List<String> _bannerDetails(Entity banner) => banner
     .toList();
 
 /// Swipeable branded promo cards for the home dashboard.
-class HomeBannerCarousel extends StatefulWidget {
+class HomeBannerCarousel extends StatefulWidget with EdgeToEdgeWidget {
   const HomeBannerCarousel({super.key, required this.banners});
   final List<Entity> banners;
 
@@ -57,7 +58,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
   @override
   void initState() {
     super.initState();
-    _controller = PageController(viewportFraction: 0.92);
+    _controller = PageController(viewportFraction: 0.86);
   }
 
   @override
@@ -145,7 +146,6 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
           child: PageView.builder(
             controller: _controller,
             itemCount: banners.length,
-            padEnds: false,
             onPageChanged: (i) {
               setState(() {
                 _index = i;
@@ -170,8 +170,8 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
                   opacity: opacity,
                   duration: const Duration(milliseconds: 220),
                   child: Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      end: i < banners.length - 1 ? Brand.spaceMd : 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Brand.spaceSm,
                     ),
                     child: DecoratedBox(
                       decoration: BoxDecoration(

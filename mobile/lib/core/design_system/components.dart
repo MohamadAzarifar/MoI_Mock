@@ -158,6 +158,17 @@ class AssistantAskCta extends StatelessWidget {
   }
 }
 
+/// Marks a [PageFrame] child that should ignore horizontal page padding.
+mixin EdgeToEdgeWidget on Widget {}
+
+/// Wraps any child so [PageFrame] lays it out edge-to-edge.
+class EdgeToEdge extends StatelessWidget with EdgeToEdgeWidget {
+  const EdgeToEdge({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => child;
+}
+
 class PageFrame extends StatelessWidget {
   const PageFrame({
     super.key,
@@ -193,6 +204,19 @@ class PageFrame extends StatelessWidget {
       Brand.spaceLg,
       Brand.spaceXl + navClearance,
     );
+    final resolved = (padding ?? defaultPadding).resolve(
+      Directionality.of(context),
+    );
+    final listPadding = EdgeInsets.only(
+      top: resolved.top,
+      bottom: resolved.bottom,
+    );
+    final horizontalPadding = EdgeInsets.only(
+      left: resolved.left,
+      right: resolved.right,
+    );
+    Widget inset(Widget child) =>
+        Padding(padding: horizontalPadding, child: child);
     final subtitleStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
@@ -208,46 +232,48 @@ class PageFrame extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 840),
         child: ListView(
           key: PageStorageKey(scrollKey ?? title ?? 'page'),
-          padding: padding ?? defaultPadding,
+          padding: listPadding,
           children: [
             if (showHeader) ...[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (hasTitle)
-                          Text(
-                            title!,
-                            style: Theme.of(context).textTheme.headlineSmall
-                                ?.copyWith(
-                                  fontFamily: 'Vazirmatn',
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        if (subtitleWidget != null)
-                          DefaultTextStyle.merge(
-                            style: subtitleStyle,
-                            child: subtitleWidget!,
-                          )
-                        else if (subtitle != null)
-                          Text(subtitle!, style: subtitleStyle),
-                      ],
+              inset(
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (hasTitle)
+                            Text(
+                              title!,
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(
+                                    fontFamily: 'Vazirmatn',
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                          if (subtitleWidget != null)
+                            DefaultTextStyle.merge(
+                              style: subtitleStyle,
+                              child: subtitleWidget!,
+                            )
+                          else if (subtitle != null)
+                            Text(subtitle!, style: subtitleStyle),
+                        ],
+                      ),
                     ),
-                  ),
-                  ...actions,
-                ],
+                    ...actions,
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
             ],
             for (final child in children) ...[
-              child,
+              child is EdgeToEdgeWidget ? child : inset(child),
               SizedBox(height: childSpacing),
             ],
-            if (assistant) const AssistantAskCta(),
-            if (showDemoLabel) const DemoLabel(),
+            if (assistant) inset(const AssistantAskCta()),
+            if (showDemoLabel) inset(const DemoLabel()),
           ],
         ),
       ),
@@ -279,9 +305,7 @@ class DetailScaffold extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           MediaQuery(
-            data: media.copyWith(
-              padding: media.padding.copyWith(top: 0),
-            ),
+            data: media.copyWith(padding: media.padding.copyWith(top: 0)),
             child: FloatingAppBarInset(
               clearance:
                   FloatingChromeMetrics.contentClearance + media.padding.top,
@@ -390,10 +414,7 @@ class InfoCard extends StatelessWidget {
                       color: (color ?? Brand.primary).withValues(alpha: .09),
                       borderRadius: BorderRadius.circular(Brand.radiusMd),
                     ),
-                    child: Icon(
-                      icon,
-                      color: color ?? scheme.primary,
-                    ),
+                    child: Icon(icon, color: color ?? scheme.primary),
                   ),
                   const SizedBox(width: Brand.spaceMd),
                   Expanded(
@@ -423,10 +444,7 @@ class InfoCard extends StatelessWidget {
                     const NavChevron(),
                 ],
               ),
-              if (child != null) ...[
-                const SizedBox(height: 14),
-                child!,
-              ],
+              if (child != null) ...[const SizedBox(height: 14), child!],
             ],
           ),
         ),
@@ -447,12 +465,8 @@ class ServiceTile extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => InfoCard(
-    title: title,
-    subtitle: subtitle,
-    icon: icon,
-    onTap: onTap,
-  );
+  Widget build(BuildContext context) =>
+      InfoCard(title: title, subtitle: subtitle, icon: icon, onTap: onTap);
 }
 
 class DomainTile extends StatelessWidget {
@@ -531,11 +545,7 @@ class DomainTile extends StatelessWidget {
           left: -6,
           bottom: -10,
           child: IgnorePointer(
-            child: Icon(
-              icon,
-              size: tall ? 88 : 72,
-              color: watermark,
-            ),
+            child: Icon(icon, size: tall ? 88 : 72, color: watermark),
           ),
         ),
         Padding(
@@ -590,11 +600,7 @@ class DomainTile extends StatelessWidget {
           color: Colors.transparent,
           borderRadius: radius,
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: radius,
-            child: body,
-          ),
+          child: InkWell(onTap: onTap, borderRadius: radius, child: body),
         ),
       );
     }
@@ -618,10 +624,7 @@ class DomainTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: radius,
           child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              gradient: gradient,
-            ),
+            decoration: BoxDecoration(borderRadius: radius, gradient: gradient),
             child: body,
           ),
         ),
@@ -643,7 +646,9 @@ class _GradientBorderPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (size.isEmpty || size.width <= strokeWidth || size.height <= strokeWidth) {
+    if (size.isEmpty ||
+        size.width <= strokeWidth ||
+        size.height <= strokeWidth) {
       return;
     }
     final inset = strokeWidth / 2;
@@ -684,7 +689,8 @@ class AlertBanner extends StatelessWidget {
   final bool expired;
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    final tokens =
+        Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
     return InfoCard(
       title: title,
       subtitle: subtitle,
@@ -722,7 +728,8 @@ class CaseCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(repositoryProvider);
-    final tokens = Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    final tokens =
+        Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
     final urgent = entity.status == 'actionRequired';
     return Card(
       shape: RoundedRectangleBorder(
@@ -730,9 +737,9 @@ class CaseCard extends ConsumerWidget {
         side: BorderSide(
           color: urgent
               ? tokens.warning.withValues(alpha: .55)
-              : Theme.of(context).colorScheme.outlineVariant.withValues(
-                  alpha: .5,
-                ),
+              : Theme.of(
+                  context,
+                ).colorScheme.outlineVariant.withValues(alpha: .5),
           width: urgent ? 1.2 : 1,
         ),
       ),
@@ -1200,9 +1207,7 @@ Future<void> showFilterSheet({
     isScrollControlled: true,
     backgroundColor: scheme.surface.withValues(alpha: .97),
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(Brand.radiusXl),
-      ),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(Brand.radiusXl)),
     ),
     builder: (context) => SafeArea(
       child: Padding(
