@@ -4509,6 +4509,12 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'برنامه‌های مرزی'**
   String get message735;
+
+  /// Services catalog parent tile for MoI help desk categories
+  ///
+  /// In fa, this message translates to:
+  /// **'میز خدمت وزارت کشور'**
+  String get message736;
 }
 
 class _AppLocalizationsDelegate

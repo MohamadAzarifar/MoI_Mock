@@ -118,6 +118,7 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
         '/services/category/:domain',
         (s) => ServiceCategoryScreen(s.pathParameters['domain']!),
       ),
+      detail('/services/moi', (s) => const MoiHelpDeskScreen()),
       detail(
         '/services/:id',
         (s) => ServiceDetailScreen(s.pathParameters['id']!),

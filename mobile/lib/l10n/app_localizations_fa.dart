@@ -2361,4 +2361,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message735 => 'برنامه‌های مرزی';
+
+  @override
+  String get message736 => 'میز خدمت وزارت کشور';
 }

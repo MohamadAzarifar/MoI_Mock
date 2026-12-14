@@ -3175,5 +3175,9 @@
   "message735": "برنامه‌های مرزی",
   "@message735": {
     "description": "Service facet: border programs category"
+  },
+  "message736": "میز خدمت وزارت کشور",
+  "@message736": {
+    "description": "Services catalog parent tile for MoI help desk categories"
   }
 }
