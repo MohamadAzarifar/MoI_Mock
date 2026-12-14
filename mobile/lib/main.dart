@@ -17,7 +17,7 @@ import 'features/onboarding/presentation/iran_outline_illustration.dart';
 const _splashBg = Color(0xFF05080F);
 const _splashAccent = Color(0xFF00E5FF);
 const _splashTagline = Color(0xFF8EE5DA);
-const _splashMinDuration = Duration(seconds: 5);
+const _splashMinDuration = Duration(seconds: 15);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
