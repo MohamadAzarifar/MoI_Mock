@@ -737,4 +737,5 @@ abstract final class L {
   static const message734 = "گزینش";
   static const message735 = "برنامه‌های مرزی";
   static const message736 = "میز خدمت وزارت کشور";
+  static const message737 = "خدمات و درخواست‌های وزارت کشور";
 }

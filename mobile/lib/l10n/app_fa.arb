@@ -3179,5 +3179,9 @@
   "message736": "میز خدمت وزارت کشور",
   "@message736": {
     "description": "Services catalog parent tile for MoI help desk categories"
+  },
+  "message737": "خدمات و درخواست‌های وزارت کشور",
+  "@message737": {
+    "description": "Home explore domain tile subtitle for MoI help desk"
   }
 }

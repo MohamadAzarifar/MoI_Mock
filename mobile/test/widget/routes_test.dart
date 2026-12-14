@@ -86,12 +86,12 @@ void main() {
   ) async {
     final repo = await mountApp(tester);
     for (final title in [
+      'میز خدمت وزارت کشور',
       'خدمات من',
       'زندگی در منطقه من',
       'مشارکت شهروندی',
       'امنیت و بحران',
       'امور عمومی کشور',
-      'دستیار هوشمند',
     ]) {
       await reveal(tester, find.text(title));
       expect(find.text(title), findsWidgets);

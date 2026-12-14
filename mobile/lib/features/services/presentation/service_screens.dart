@@ -18,7 +18,7 @@ const journeyFacets = <String, (String, IconData)>{
 };
 
 /// MoI help-desk categories nested under `/services/moi`.
-/// Kept off Home so they do not appear as home shortcuts.
+/// Home links to the MoI parent via `/services/moi`; these facets stay nested.
 const moiHelpDeskFacets = <String, (String, IconData)>{
   'ngo': (L.message724, Symbols.groups_rounded),
   'passengers': (L.message725, Symbols.directions_bus_rounded),

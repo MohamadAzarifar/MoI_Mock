@@ -2364,4 +2364,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message736 => 'میز خدمت وزارت کشور';
+
+  @override
+  String get message737 => 'خدمات و درخواست‌های وزارت کشور';
 }

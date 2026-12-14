@@ -8,12 +8,12 @@ import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 
 const domains = <String, (String, IconData, String)>{
+  'moi': (L.message736, Symbols.apartment_rounded, L.message737),
   'services': (L.message153, Symbols.assignment_rounded, L.message154),
   'area': (L.message155, Symbols.location_on_rounded, L.message156),
-  'civic': (L.message157, Symbols.groups_rounded, L.message158),
   'safety': (L.message159, Symbols.shield_rounded, L.message160),
+  'civic': (L.message157, Symbols.groups_rounded, L.message158),
   'public': (L.message161, Symbols.account_balance_rounded, L.message162),
-  'assistant': (L.message163, Symbols.auto_awesome_rounded, L.message164),
 };
 
 class HomeScreen extends StatelessWidget {
@@ -83,7 +83,10 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Symbols.auto_awesome_rounded, color: Color(0xFF8EE5DA)),
+                      const Icon(
+                        Symbols.auto_awesome_rounded,
+                        color: Color(0xFF8EE5DA),
+                      ),
                       const SizedBox(width: Brand.spaceMd),
                       Expanded(
                         child: Column(
@@ -175,21 +178,21 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   for (final e in domains.entries)
                     SizedBox(
-                      width: e.key == 'safety' && alerts.isNotEmpty
+                      width:
+                          e.key == 'moi' ||
+                              (e.key == 'safety' && alerts.isNotEmpty)
                           ? constraints.maxWidth
                           : half,
                       child: DomainTile(
                         title: e.value.$1,
                         subtitle: e.value.$3,
                         icon: e.value.$2,
-                        tall: e.key == 'safety' && alerts.isNotEmpty,
-                        color: e.key == 'safety'
-                            ? Brand.danger
-                            : e.key == 'assistant'
-                            ? Brand.teal
-                            : null,
-                        onTap: () => e.key == 'assistant'
-                            ? context.openAssistant()
+                        tall:
+                            e.key == 'moi' ||
+                            (e.key == 'safety' && alerts.isNotEmpty),
+                        color: e.key == 'safety' ? Brand.danger : null,
+                        onTap: () => e.key == 'moi'
+                            ? context.push('/services/moi')
                             : context.openRoute('/${e.key}'),
                       ),
                     ),

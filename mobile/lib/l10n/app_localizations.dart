@@ -4515,6 +4515,12 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'میز خدمت وزارت کشور'**
   String get message736;
+
+  /// Home explore domain tile subtitle for MoI help desk
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات و درخواست‌های وزارت کشور'**
+  String get message737;
 }
 
 class _AppLocalizationsDelegate
