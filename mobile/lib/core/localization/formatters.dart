@@ -26,9 +26,10 @@ String displayDate(String iso, {bool time = false}) {
   );
 }
 
-/// Readable Jalali calendar line without year, e.g. `دوشنبه ۲۶ آبان`.
+/// Readable Jalali calendar line without year, e.g. `دوشنبه ۲۳ آذر`.
+/// Uses the date's local calendar day (pass [DateTime.now] for today).
 String displayJalaliCalendar(DateTime date) {
-  final j = Jalali.fromDateTime(_iranLocal(date));
+  final j = Jalali.fromDateTime(date.toLocal());
   final f = j.formatter;
   return fa('${f.wN} ${f.d} ${f.mN}');
 }

@@ -37,22 +37,31 @@ class HomeScreen extends StatelessWidget {
       final alerts = repo.local('alert').take(1).toList();
       final banners = repo.all('banner').toList()
         ..sort((a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')));
-      final weather = mockWeatherFor(repo.regionId, repo.clock.now);
+      final today = DateTime.now();
+      final weather = mockWeatherFor(repo.regionId, today);
       return PageFrame(
-        title: displayJalaliCalendar(repo.clock.now),
-        subtitleWidget: Row(
-          children: [
-            Icon(weather.icon, size: 18, color: Brand.warning),
-            const SizedBox(width: Brand.spaceXs),
-            Text('${fa('${weather.tempC}°')} · ${weather.label}'),
-          ],
-        ),
-        actions: [
-          HomeRegionWeatherChip(
-            regionName: regionName,
-            onPressed: () => context.push('/area/selector'),
+        title: displayJalaliCalendar(today),
+        subtitleWidget: Padding(
+          padding: const EdgeInsets.only(top: Brand.spaceXs),
+          child: Row(
+            children: [
+              HomeRegionWeatherChip(
+                regionName: regionName,
+                onPressed: () => context.push('/area/selector'),
+              ),
+              const SizedBox(width: Brand.spaceSm),
+              Icon(weather.icon, size: 18, color: Brand.warning),
+              const SizedBox(width: Brand.spaceXs),
+              Flexible(
+                child: Text(
+                  '${fa('${weather.tempC}°')} · ${weather.label}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
         childSpacing: Brand.spaceXl,
         children: [
           if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
