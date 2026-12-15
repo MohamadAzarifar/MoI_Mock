@@ -1255,7 +1255,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'مبلغ فرضی'**
+  /// **'مبلغ'**
   String get message196;
 
   /// UI and local simulator: lib/features/payments/presentation/payment_screen.dart
@@ -4479,6 +4479,180 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'برفی'**
   String get message742;
+
+  /// NGO register wizard step: intro title
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع ثبت‌نام سمن'**
+  String get message743;
+
+  /// NGO register offline demo disclaimer
+  ///
+  /// In fa, this message translates to:
+  /// **'این مسیر نمایشی است و به سامانه واقعی متصل نیست. فرم بر اساس قرارداد نمونهٔ ثبت سمن طراحی شده و مرحله‌به‌مرحله تکمیل می‌شود.'**
+  String get message744;
+
+  /// NGO wizard step: identity
+  ///
+  /// In fa, this message translates to:
+  /// **'هویت سمن'**
+  String get message745;
+
+  /// NGO wizard step: activity taxonomy
+  ///
+  /// In fa, this message translates to:
+  /// **'موضوع فعالیت'**
+  String get message746;
+
+  /// NGO wizard step: goals and execution
+  ///
+  /// In fa, this message translates to:
+  /// **'هدف و اجرا'**
+  String get message747;
+
+  /// NGO wizard step: board and scope
+  ///
+  /// In fa, this message translates to:
+  /// **'ساختار و محدوده'**
+  String get message748;
+
+  /// NGO wizard step: location and contact
+  ///
+  /// In fa, this message translates to:
+  /// **'محل و تماس'**
+  String get message749;
+
+  /// NGO wizard step: statute membership
+  ///
+  /// In fa, this message translates to:
+  /// **'اساسنامه · اعضا'**
+  String get message750;
+
+  /// NGO wizard step: statute meetings and finance
+  ///
+  /// In fa, this message translates to:
+  /// **'اساسنامه · جلسات و مال'**
+  String get message751;
+
+  /// NGO wizard step: review
+  ///
+  /// In fa, this message translates to:
+  /// **'بازبینی'**
+  String get message752;
+
+  /// NGO wizard step: payment
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت هزینه'**
+  String get message753;
+
+  /// Searchable picker hint for long NGO lookup lists
+  ///
+  /// In fa, this message translates to:
+  /// **'جستجوی گزینه'**
+  String get message754;
+
+  /// Empty dropdown placeholder
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب کنید'**
+  String get message755;
+
+  /// Label for activity province when contract label is null
+  ///
+  /// In fa, this message translates to:
+  /// **'استان'**
+  String get message756;
+
+  /// Label for activity city when contract label is null
+  ///
+  /// In fa, this message translates to:
+  /// **'شهر'**
+  String get message757;
+
+  /// Label for activity district when contract label is null
+  ///
+  /// In fa, this message translates to:
+  /// **'منطقه / ناحیه'**
+  String get message758;
+
+  /// Label for ngoSubject when contract label is null
+  ///
+  /// In fa, this message translates to:
+  /// **'موضوع فعالیت (سایر)'**
+  String get message759;
+
+  /// Helper when NGO payment is still required
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت را انجام دهید'**
+  String get message760;
+
+  /// NGO payment success banner
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت با موفقیت ثبت شد'**
+  String get message761;
+
+  /// NGO submit CTA matching partner action caption
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت موقت متقاضی'**
+  String get message762;
+
+  /// Receipt label for NGO track number
+  ///
+  /// In fa, this message translates to:
+  /// **'کد رهگیری سمن'**
+  String get message763;
+
+  /// NGO validation: distinct proposed names
+  ///
+  /// In fa, this message translates to:
+  /// **'سه نام پیشنهادی باید متفاوت باشند.'**
+  String get message764;
+
+  /// NGO validation: invalid number
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار عددی نامعتبر است.'**
+  String get message765;
+
+  /// NGO validation: invalid email
+  ///
+  /// In fa, this message translates to:
+  /// **'ایمیل نامعتبر است.'**
+  String get message766;
+
+  /// NGO validation: invalid phone
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره تماس نامعتبر است.'**
+  String get message767;
+
+  /// NGO validation: required field
+  ///
+  /// In fa, this message translates to:
+  /// **'این فیلد الزامی است.'**
+  String get message768;
+
+  /// NGO validation: max length
+  ///
+  /// In fa, this message translates to:
+  /// **'طول متن بیش از حد مجاز است.'**
+  String get message769;
+
+  /// NGO review CTA when fee is unpaid
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه به پرداخت'**
+  String get message770;
+
+  /// NGO intro acceptance checkbox
+  ///
+  /// In fa, this message translates to:
+  /// **'شرایط ثبت‌نام نمایشی را می‌پذیرم.'**
+  String get message771;
 }
 
 class _AppLocalizationsDelegate

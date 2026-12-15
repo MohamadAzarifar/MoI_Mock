@@ -131,7 +131,7 @@ void main() {
   testWidgets('application validates input and blocks unchecked confirmation', (
     tester,
   ) async {
-    final repo = await mountApp(tester, route: '/services/SRV-002/apply');
+    final repo = await mountApp(tester, route: '/services/SRV-016/apply');
     await tapText(tester, 'شرایط خدمت را خوانده‌ام.');
     await tapKey(tester, 'next-step');
     expect(find.text('این فیلد را تکمیل کنید.'), findsOneWidget);

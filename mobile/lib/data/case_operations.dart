@@ -11,6 +11,7 @@ extension CaseOperations on DemoRepository {
       'localIssue' => 'issue',
       'suggestion' => 'suggestion',
       'incidentDemo' => 'incident',
+      'ngoRegister' => 'ngoRegister',
       _ => 'application',
     };
     final d = tx.make('draft', 'DRF', {
@@ -24,6 +25,9 @@ extension CaseOperations on DemoRepository {
       'category': 'waste_collection',
       'attachments': <String>[],
       'step': 0,
+      if (caseType == 'ngoRegister') 'ngoValues': <String, dynamic>{},
+      if (caseType == 'ngoRegister') 'ngoStep': 0,
+      if (caseType == 'ngoRegister') 'trackNumber': '',
       ...values,
       'status': 'draft',
     });
@@ -48,6 +52,9 @@ extension CaseOperations on DemoRepository {
           'mapX',
           'mapY',
           'profileConsent',
+          'ngoValues',
+          'ngoStep',
+          'trackNumber',
         };
         tx.put(
           draft.copy({
@@ -68,6 +75,17 @@ extension CaseOperations on DemoRepository {
         tx.put(d.copy({'status': 'cancelled', 'updatedAt': tx.now}));
       });
   Map<String, String> draftErrors(Entity draft) {
+    if (draft.text('caseType') == 'ngoRegister') {
+      final values = Map<String, dynamic>.from(draft.object('ngoValues'));
+      if ((values['ngoName1']?.toString().trim() ?? '').length < 3) {
+        return {'ngoName1': L.message768};
+      }
+      if ((values['ngoObjective']?.toString().trim() ?? '').length < 10 &&
+          (values['ngoReason']?.toString().trim() ?? '').length < 10) {
+        return {'ngoReason': L.message768};
+      }
+      return {};
+    }
     final schema = get('schema', draft.text('schemaId'));
     final errors = <String, String>{};
     for (final item in schema?.items('fields') ?? []) {
@@ -101,6 +119,18 @@ extension CaseOperations on DemoRepository {
     }
     final service = tx.required('service', d.text('serviceId'));
     final isIssue = d.text('caseType') == 'localIssue';
+    final isNgo = d.text('caseType') == 'ngoRegister';
+    if (isNgo && service.number('fee') > 0) {
+      final paid = tx
+          .list('payment')
+          .any(
+            (p) =>
+                p.ownerId == tx.user &&
+                p.text('draftId') == id &&
+                p.status == 'success',
+          );
+      if (!paid) throw const DemoFailure('validation', L.message760);
+    }
     final authority = isIssue
         ? routeIssue(
             tx.list('rule'),
@@ -108,7 +138,7 @@ extension CaseOperations on DemoRepository {
             d.regionId,
           ).authorityId
         : service.text('authorityId');
-    final c = tx.make('case', 'CASE', {
+    var c = tx.make('case', 'CASE', {
       'title': d.title,
       'description': d.text('description'),
       'location': d.text('location'),
@@ -123,7 +153,20 @@ extension CaseOperations on DemoRepository {
       'attachments': d.items('attachments'),
       'fee': service.number('fee'),
       'actionDescription': '',
+      if (isNgo) 'ngoValues': d.object('ngoValues'),
     });
+    if (isNgo) {
+      final digits = RegExp(r'\d+')
+          .allMatches(c.id)
+          .map((m) => m.group(0)!)
+          .join();
+      final track =
+          d.text('trackNumber').isNotEmpty
+              ? d.text('trackNumber')
+              : '0021${digits.padLeft(6, '0')}';
+      c = c.copy({'trackNumber': track});
+      tx.put(c);
+    }
     var result = c;
     if (isIssue) {
       final issue = tx.make('issue', 'ISS', {
@@ -160,6 +203,7 @@ extension CaseOperations on DemoRepository {
         'caseId': c.id,
         'confirmedAt': tx.now,
         'updatedAt': tx.now,
+        if (isNgo) 'trackNumber': result.text('trackNumber'),
       }),
     );
     for (final p

@@ -628,7 +628,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message195 => 'عنوان هزینه';
 
   @override
-  String get message196 => 'مبلغ فرضی';
+  String get message196 => 'مبلغ';
 
   @override
   String get message197 => 'نتیجه ناموفق';
@@ -2324,4 +2324,92 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message742 => 'برفی';
+
+  @override
+  String get message743 => 'شروع ثبت‌نام سمن';
+
+  @override
+  String get message744 =>
+      'این مسیر نمایشی است و به سامانه واقعی متصل نیست. فرم بر اساس قرارداد نمونهٔ ثبت سمن طراحی شده و مرحله‌به‌مرحله تکمیل می‌شود.';
+
+  @override
+  String get message745 => 'هویت سمن';
+
+  @override
+  String get message746 => 'موضوع فعالیت';
+
+  @override
+  String get message747 => 'هدف و اجرا';
+
+  @override
+  String get message748 => 'ساختار و محدوده';
+
+  @override
+  String get message749 => 'محل و تماس';
+
+  @override
+  String get message750 => 'اساسنامه · اعضا';
+
+  @override
+  String get message751 => 'اساسنامه · جلسات و مال';
+
+  @override
+  String get message752 => 'بازبینی';
+
+  @override
+  String get message753 => 'پرداخت هزینه';
+
+  @override
+  String get message754 => 'جستجوی گزینه';
+
+  @override
+  String get message755 => 'انتخاب کنید';
+
+  @override
+  String get message756 => 'استان';
+
+  @override
+  String get message757 => 'شهر';
+
+  @override
+  String get message758 => 'منطقه / ناحیه';
+
+  @override
+  String get message759 => 'موضوع فعالیت (سایر)';
+
+  @override
+  String get message760 => 'پرداخت را انجام دهید';
+
+  @override
+  String get message761 => 'پرداخت با موفقیت ثبت شد';
+
+  @override
+  String get message762 => 'ثبت موقت متقاضی';
+
+  @override
+  String get message763 => 'کد رهگیری سمن';
+
+  @override
+  String get message764 => 'سه نام پیشنهادی باید متفاوت باشند.';
+
+  @override
+  String get message765 => 'مقدار عددی نامعتبر است.';
+
+  @override
+  String get message766 => 'ایمیل نامعتبر است.';
+
+  @override
+  String get message767 => 'شماره تماس نامعتبر است.';
+
+  @override
+  String get message768 => 'این فیلد الزامی است.';
+
+  @override
+  String get message769 => 'طول متن بیش از حد مجاز است.';
+
+  @override
+  String get message770 => 'ادامه به پرداخت';
+
+  @override
+  String get message771 => 'شرایط ثبت‌نام نمایشی را می‌پذیرم.';
 }

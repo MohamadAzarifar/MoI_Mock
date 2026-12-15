@@ -1,0 +1,51 @@
+{
+  "requestId": "57720aea-4ce4-4250-a9bc-22f7056fed7c",
+  "contractVersion": "NGO_F00_GeneralForm@1/start/v1",
+  "values": {
+    "organization":    { "group": "NGOTYPE",    "code": "NGOTYPE01" },
+    "activityAxis":    { "group": "NGOAXIS",    "code": "NGOAXIS01" },
+    "activityField":   { "group": "NGOAREA",    "code": "<CHECK: child of NGOAXIS01 or parentless>" },
+    "activitySubject": { "group": "NGOSUBJECT", "code": "<CHECK: child of the field above, not 'other'>" },
+    "scope":           { "group": "SCOPE",      "code": "SCOPE01" },
+    "boardType":       { "group": "MANAGETYPE", "code": "MANAGETYPE01" },
+    "activityDistrict": "<CHECK: GOEP_Code of a DIVISION05 row>",
+
+    "ngoName1": "سمن آزمایشی یک",
+    "ngoName2": "سمن آزمایشی دو",
+    "ngoName3": "سمن آزمایشی سه",
+    "ngoObjective": "هدف آزمایشی",
+    "ngoExecutive": "روش اجرایی آزمایشی",
+    "ngoReason": "بیان مساله آزمایشی",
+    "permanentAddress": "تهران، خیابان آزمایش، پلاک ۱",
+    "NGOphnumber": "02112345678",
+    "ngoFax": "02112345679",
+    "NGOmail": "test-ngo@example.com",
+    "poBox": "1234567890",
+
+    "gamPeriod": { "group": "SOLARMONTH", "code": "<CHECK: e.g. first month code>" },
+    "fiscalEnd": { "group": "SOLARMONTH", "code": "<CHECK: e.g. last month code>" },
+    "newspaper": "روزنامه آزمایشی",
+    "membershipCondition": "شرایط عضویت آزمایشی",
+    "membershipList": [
+      { "group": "NGO_membershipType", "code": "<CHECK: code A>" },
+      { "group": "NGO_membershipType", "code": "<CHECK: code B>" }
+    ],
+    "finSourceList": [
+      { "group": "NGO_finSourceType", "code": "<CHECK: code A>" },
+      { "group": "NGO_finSourceType", "code": "<CHECK: code B>" }
+    ],
+
+    "mainBoard": 7,
+    "substitute": 2,
+    "mainTrustee": 7,
+    "mainInspector": 1,
+    "subsInspector": 1,
+    "minToMeet": 3,
+    "timeToInvite": 15,
+    "monthlyMeet": 1,
+    "consAbsence": 2,
+    "altAbsence": 4,
+    "property": 1000000,
+    "allowTrans": 10
+  }
+}

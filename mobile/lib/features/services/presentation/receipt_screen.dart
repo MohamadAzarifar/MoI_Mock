@@ -30,6 +30,8 @@ class ReceiptScreen extends StatelessWidget {
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             KeyValue(L.message254, fa(c.id)),
+            if (c.text('trackNumber').isNotEmpty)
+              KeyValue(L.message763, fa(c.text('trackNumber'))),
             KeyValue(L.message511, c.title),
             KeyValue(
               L.message512,

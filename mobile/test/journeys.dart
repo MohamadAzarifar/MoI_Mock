@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moi/core/localization/catalog.dart';
 import 'package:moi/core/localization/formatters.dart';
 import 'package:moi/data/demo_repository.dart';
 import 'package:moi/core/design_system/components.dart' show InfoCard;
+import 'package:moi/features/services/ngo/ngo_assets.dart';
+import 'package:moi/features/services/ngo/ngo_sample_values.dart';
+import 'package:moi/features/services/ngo/ngo_steps.dart';
 import 'helpers.dart';
 
 void registerJourneys({Future<DemoRepository> Function()? create}) {
@@ -99,9 +103,9 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
   ) async {
     final before = repo.myCases.length;
     await go(tester, '/search');
-    await tester.enterText(find.byType(TextField).first, 'سمن ملی');
+    await tester.enterText(find.byType(TextField).first, 'انجمن‌های دوستی');
     await settle(tester);
-    await tapKey(tester, 'search-service-SRV-002');
+    await tapKey(tester, 'search-service-SRV-016');
     await tapKey(tester, 'start-service');
     await tester.enterText(
       find.byKey(const Key('field-title')),
@@ -136,7 +140,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     await tapKey(tester, 'view-case');
     expect(find.text(c.title), findsWidgets);
     expect(repo.timeline(c.id).length, 1);
-    await go(tester, '/services/SRV-002/receipt?caseId=${c.id}');
+    await go(tester, '/services/SRV-016/receipt?caseId=${c.id}');
     expect(repo.myCases.length, before + 1);
   });
   journey(
@@ -399,5 +403,55 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     expect(repo.myCases.length, 4);
     await go(tester, '/home');
     expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
+  });
+
+  journey('J-NGO SRV-002 wizard review, payment gate, track number receipt', (
+    tester,
+    repo,
+  ) async {
+    final before = repo.myCases.length;
+    final assets = await tester.runAsync(NgoAssets.load);
+    expect(assets, isNotNull);
+    await go(tester, '/services/SRV-002');
+    await tapKey(tester, 'start-service');
+    expect(find.textContaining('ثبت‌نام سمن'), findsWidgets);
+    await tapKey(tester, 'ngo-accept');
+    await tapKey(tester, 'next-step');
+    final draft = repo
+        .all('draft')
+        .lastWhere((d) => d.text('serviceId') == 'SRV-002');
+    final sample = buildNgoSampleValues(assets!.lookups);
+    await tester.runAsync(
+      () => repo.saveDraft(draft.id, {
+        'ngoValues': sample,
+        'ngoStep': ngoWizardSteps.length - 2,
+        'title': sample['ngoName1'],
+        'description': sample['ngoReason'],
+      }),
+    );
+    await go(tester, '/services/SRV-002/review?draftId=${draft.id}');
+    await settle(tester);
+    expect(find.textContaining(L.message752), findsWidgets);
+    await tapKey(tester, 'confirm-draft');
+    await tapKey(tester, 'next-step');
+    await settle(tester);
+    expect(find.textContaining(L.message753), findsWidgets);
+    await tapKey(tester, 'ngo-pay');
+    await settle(tester);
+    expect(
+      repo
+          .all('payment')
+          .any((p) => p.text('draftId') == draft.id && p.status == 'success'),
+      isTrue,
+    );
+    await tapKey(tester, 'submit-draft');
+    await settle(tester);
+    expect(repo.myCases.length, before + 1);
+    final submitted = repo.get('draft', draft.id)!;
+    final c = repo.caseById(submitted.text('caseId'))!;
+    expect(c.text('trackNumber'), startsWith('0021'));
+    expect(find.textContaining(fa(c.text('trackNumber'))), findsWidgets);
+    await tapKey(tester, 'view-case');
+    expect(find.text(c.title), findsWidgets);
   });
 }

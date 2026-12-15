@@ -11,6 +11,7 @@ import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/services/presentation/service_screens.dart';
 import '../features/services/presentation/application_screen.dart';
+import '../features/services/presentation/ngo_register_screen.dart';
 import '../features/services/presentation/receipt_screen.dart';
 import '../features/inbox/presentation/inbox_screens.dart';
 import '../features/area/presentation/area_screens.dart';
@@ -42,6 +43,15 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
               : MaterialPage(key: key, child: page);
         },
       );
+  Widget draftReview(String draftId) {
+    final draft = repo.get('draft', draftId);
+    if (draft?.text('caseType') == 'ngoRegister' ||
+        draft?.text('serviceId') == 'SRV-002') {
+      return NgoRegisterScreen(draftId: draftId, review: true);
+    }
+    return ApplicationScreen(draftId: draftId, review: true);
+  }
+
   return GoRouter(
     initialLocation: initialLocation,
     refreshListenable: repo,
@@ -125,19 +135,33 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
       ),
       detail(
         '/services/:id/apply',
-        (s) => ApplicationScreen(
-          serviceId: s.pathParameters['id']!,
-          draftId: s.uri.queryParameters['draftId'],
-          prefillTitle: s.uri.queryParameters['title'] ?? '',
-        ),
+        (s) {
+          final id = s.pathParameters['id']!;
+          final draftId = s.uri.queryParameters['draftId'];
+          if (id == 'SRV-002') {
+            return NgoRegisterScreen(draftId: draftId);
+          }
+          return ApplicationScreen(
+            serviceId: id,
+            draftId: draftId,
+            prefillTitle: s.uri.queryParameters['title'] ?? '',
+          );
+        },
       ),
       detail(
         '/services/:id/review',
-        (s) => ApplicationScreen(
-          serviceId: s.pathParameters['id']!,
-          draftId: s.uri.queryParameters['draftId'],
-          review: true,
-        ),
+        (s) {
+          final id = s.pathParameters['id']!;
+          final draftId = s.uri.queryParameters['draftId'];
+          if (id == 'SRV-002') {
+            return NgoRegisterScreen(draftId: draftId, review: true);
+          }
+          return ApplicationScreen(
+            serviceId: id,
+            draftId: draftId,
+            review: true,
+          );
+        },
       ),
       detail(
         '/services/:id/receipt',
@@ -225,8 +249,7 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
       ),
       detail(
         '/assistant/drafts/:id',
-        (s) =>
-            ApplicationScreen(draftId: s.pathParameters['id']!, review: true),
+        (s) => draftReview(s.pathParameters['id']!),
       ),
       detail('/profile', (s) => const ProfileScreen()),
       detail('/settings', (s) => const SettingsScreen()),

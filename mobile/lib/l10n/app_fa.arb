@@ -840,7 +840,7 @@
   "@message195": {
     "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
   },
-  "message196": "مبلغ فرضی",
+  "message196": "مبلغ",
   "@message196": {
     "description": "UI and local simulator: lib/features/payments/presentation/payment_screen.dart"
   },
@@ -3154,5 +3154,121 @@
   "message742": "برفی",
   "@message742": {
     "description": "Mock weather condition: snowy"
+  },
+  "message743": "شروع ثبت‌نام سمن",
+  "@message743": {
+    "description": "NGO register wizard step: intro title"
+  },
+  "message744": "این مسیر نمایشی است و به سامانه واقعی متصل نیست. فرم بر اساس قرارداد نمونهٔ ثبت سمن طراحی شده و مرحله‌به‌مرحله تکمیل می‌شود.",
+  "@message744": {
+    "description": "NGO register offline demo disclaimer"
+  },
+  "message745": "هویت سمن",
+  "@message745": {
+    "description": "NGO wizard step: identity"
+  },
+  "message746": "موضوع فعالیت",
+  "@message746": {
+    "description": "NGO wizard step: activity taxonomy"
+  },
+  "message747": "هدف و اجرا",
+  "@message747": {
+    "description": "NGO wizard step: goals and execution"
+  },
+  "message748": "ساختار و محدوده",
+  "@message748": {
+    "description": "NGO wizard step: board and scope"
+  },
+  "message749": "محل و تماس",
+  "@message749": {
+    "description": "NGO wizard step: location and contact"
+  },
+  "message750": "اساسنامه · اعضا",
+  "@message750": {
+    "description": "NGO wizard step: statute membership"
+  },
+  "message751": "اساسنامه · جلسات و مال",
+  "@message751": {
+    "description": "NGO wizard step: statute meetings and finance"
+  },
+  "message752": "بازبینی",
+  "@message752": {
+    "description": "NGO wizard step: review"
+  },
+  "message753": "پرداخت هزینه",
+  "@message753": {
+    "description": "NGO wizard step: payment"
+  },
+  "message754": "جستجوی گزینه",
+  "@message754": {
+    "description": "Searchable picker hint for long NGO lookup lists"
+  },
+  "message755": "انتخاب کنید",
+  "@message755": {
+    "description": "Empty dropdown placeholder"
+  },
+  "message756": "استان",
+  "@message756": {
+    "description": "Label for activity province when contract label is null"
+  },
+  "message757": "شهر",
+  "@message757": {
+    "description": "Label for activity city when contract label is null"
+  },
+  "message758": "منطقه / ناحیه",
+  "@message758": {
+    "description": "Label for activity district when contract label is null"
+  },
+  "message759": "موضوع فعالیت (سایر)",
+  "@message759": {
+    "description": "Label for ngoSubject when contract label is null"
+  },
+  "message760": "پرداخت را انجام دهید",
+  "@message760": {
+    "description": "Helper when NGO payment is still required"
+  },
+  "message761": "پرداخت با موفقیت ثبت شد",
+  "@message761": {
+    "description": "NGO payment success banner"
+  },
+  "message762": "ثبت موقت متقاضی",
+  "@message762": {
+    "description": "NGO submit CTA matching partner action caption"
+  },
+  "message763": "کد رهگیری سمن",
+  "@message763": {
+    "description": "Receipt label for NGO track number"
+  },
+  "message764": "سه نام پیشنهادی باید متفاوت باشند.",
+  "@message764": {
+    "description": "NGO validation: distinct proposed names"
+  },
+  "message765": "مقدار عددی نامعتبر است.",
+  "@message765": {
+    "description": "NGO validation: invalid number"
+  },
+  "message766": "ایمیل نامعتبر است.",
+  "@message766": {
+    "description": "NGO validation: invalid email"
+  },
+  "message767": "شماره تماس نامعتبر است.",
+  "@message767": {
+    "description": "NGO validation: invalid phone"
+  },
+  "message768": "این فیلد الزامی است.",
+  "@message768": {
+    "description": "NGO validation: required field"
+  },
+  "message769": "طول متن بیش از حد مجاز است.",
+  "@message769": {
+    "description": "NGO validation: max length"
+  },
+  "message770": "ادامه به پرداخت",
+  "@message770": {
+    "description": "NGO review CTA when fee is unpaid"
+  },
+  "message771": "شرایط ثبت‌نام نمایشی را می‌پذیرم.",
+  "@message771": {
+    "description": "NGO intro acceptance checkbox"
   }
 }

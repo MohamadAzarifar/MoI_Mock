@@ -1,0 +1,122 @@
+### NGO register v1 — sample calls (VS Code "REST Client" / IntelliJ HTTP Client)
+### Replace the variables below. Codes marked <CHECK> are placeholders: use real codes
+### from PublicCategory / MOI_GeoPos on your server.
+###
+### Server needs epic properties:  ngo.v1.enabled = true   and   ngo.v1.apiKey = <API_KEY — ask the legacy team>
+### (TEST key only — never use it in production)
+
+@host = http://LEGACY-HOST:8083/epic-web/rest
+@apiKey = <API_KEY — ask the legacy team>
+# test national code (checksum-valid); must exist in the legacy org chart (oc)
+@nationalCode = 0012345679
+
+### 1) Get the form contract  -> 200
+GET {{host}}/api/ngo/v1/register/form
+X-Api-Key: {{apiKey}}
+X-National-Code: {{nationalCode}}
+Accept: application/json
+
+### 2) Submit a request  -> 201 { infoId, trackNumber, processInstanceId, message }
+###    {{$guid}} = new requestId (UUID) on every send (VS Code REST Client).
+###    IntelliJ HTTP Client: use {{$random.uuid}} instead.
+# @name submit
+POST {{host}}/api/ngo/v1/register/requests
+X-Api-Key: {{apiKey}}
+X-National-Code: {{nationalCode}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "requestId": "{{$guid}}",
+  "contractVersion": "NGO_F00_GeneralForm@1/start/v1",
+  "values": {
+    "organization":    { "group": "NGOTYPE",    "code": "NGOTYPE01" },
+    "activityAxis":    { "group": "NGOAXIS",    "code": "NGOAXIS01" },
+    "activityField":   { "group": "NGOAREA",    "code": "<CHECK: child of NGOAXIS01 or parentless>" },
+    "activitySubject": { "group": "NGOSUBJECT", "code": "<CHECK: child of the field above, not 'other'>" },
+    "scope":           { "group": "SCOPE",      "code": "SCOPE01" },
+    "boardType":       { "group": "MANAGETYPE", "code": "MANAGETYPE01" },
+    "activityDistrict": "<CHECK: GOEP_Code of a DIVISION05 row>",
+
+    "ngoName1": "سمن آزمایشی یک",
+    "ngoName2": "سمن آزمایشی دو",
+    "ngoName3": "سمن آزمایشی سه",
+    "ngoObjective": "هدف آزمایشی",
+    "ngoExecutive": "روش اجرایی آزمایشی",
+    "ngoReason": "بیان مساله آزمایشی",
+    "permanentAddress": "تهران، خیابان آزمایش، پلاک ۱",
+    "NGOphnumber": "02112345678",
+    "ngoFax": "02112345679",
+    "NGOmail": "test-ngo@example.com",
+    "poBox": "1234567890",
+
+    "gamPeriod": { "group": "SOLARMONTH", "code": "<CHECK: e.g. first month code>" },
+    "fiscalEnd": { "group": "SOLARMONTH", "code": "<CHECK: e.g. last month code>" },
+    "newspaper": "روزنامه آزمایشی",
+    "membershipCondition": "شرایط عضویت آزمایشی",
+    "membershipList": [
+      { "group": "NGO_membershipType", "code": "<CHECK: code A>" },
+      { "group": "NGO_membershipType", "code": "<CHECK: code B>" }
+    ],
+    "finSourceList": [
+      { "group": "NGO_finSourceType", "code": "<CHECK: code A>" },
+      { "group": "NGO_finSourceType", "code": "<CHECK: code B>" }
+    ],
+
+    "mainBoard": 7,
+    "substitute": 2,
+    "mainTrustee": 7,
+    "mainInspector": 1,
+    "subsInspector": 1,
+    "minToMeet": 3,
+    "timeToInvite": 15,
+    "monthlyMeet": 1,
+    "consAbsence": 2,
+    "altAbsence": 4,
+    "property": 1000000,
+    "allowTrans": 10
+  }
+}
+
+### 3) Same requestId again  -> 409 duplicate request
+###    Run right after a successful (201) request 2: reuses its requestId.
+###    The duplicate check runs before validation, so empty values are enough.
+POST {{host}}/api/ngo/v1/register/requests
+X-Api-Key: {{apiKey}}
+X-National-Code: {{nationalCode}}
+Content-Type: application/json
+Accept: application/json
+
+{ "requestId": "{{submit.request.body.$.requestId}}", "values": {} }
+
+### 4) Validation errors  -> 422 (bad codes, rules, unknown key; nothing is saved)
+POST {{host}}/api/ngo/v1/register/requests
+X-Api-Key: {{apiKey}}
+X-National-Code: {{nationalCode}}
+Content-Type: application/json
+
+{
+  "requestId": "da55028e-1f5d-491f-9f9d-9935de3050ff",
+  "values": {
+    "organization": "NGOTYPE01",
+    "scope": { "group": "SCOPE", "code": "SCOPE02" },
+    "ngoName1": "یک نام",
+    "ngoName2": "یک نام",
+    "mainBoard": 3,
+    "NGOmail": "not-an-email",
+    "somethingElse": "x"
+  }
+}
+
+### 5) Wrong / missing API key  -> 401
+GET {{host}}/api/ngo/v1/register/form
+X-Api-Key: wrong
+X-National-Code: {{nationalCode}}
+
+### 6) Bad requestId (not a UUID)  -> 422
+POST {{host}}/api/ngo/v1/register/requests
+X-Api-Key: {{apiKey}}
+X-National-Code: {{nationalCode}}
+Content-Type: application/json
+
+{ "requestId": "1 or 1=1", "values": {} }

@@ -118,11 +118,17 @@ class _PaymentScreenState extends State<PaymentScreen> {
               icon: Symbols.error_rounded,
             ),
           OutlinedButton(
-            onPressed: () => context.push(
-              d.status == 'submitted'
-                  ? '/inbox/${d.text('caseId')}'
-                  : '/services/${d.text('serviceId')}/review?draftId=${d.id}',
-            ),
+            onPressed: () {
+              if (d.status == 'submitted') {
+                context.push('/inbox/${d.text('caseId')}');
+                return;
+              }
+              final serviceId = d.text('serviceId');
+              final path = serviceId == 'SRV-002'
+                  ? '/services/$serviceId/apply?draftId=${d.id}'
+                  : '/services/$serviceId/review?draftId=${d.id}';
+              context.push(path);
+            },
             child: Text(d.status == 'submitted' ? L.message206 : L.message207),
           ),
         ],

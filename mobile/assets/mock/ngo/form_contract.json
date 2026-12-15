@@ -1,0 +1,1128 @@
+{
+  "contractVersion": "NGO_F00_GeneralForm@1/start/v1",
+  "flags": {
+    "internationalNGO": false,
+    "appNationalCode": "0012345679",
+    "ApplicantTask": true,
+    "backEnabled": false,
+    "showReport": false
+  },
+  "tabs": [
+    {
+      "name": "ngoSpecTBI",
+      "path": [
+        "اطلاعات سمن"
+      ],
+      "visible": true
+    },
+    {
+      "name": "statementTAB",
+      "path": [
+        "اساسنامه"
+      ],
+      "visible": true
+    }
+  ],
+  "fields": [
+    {
+      "name": "selectedNameTXT",
+      "widget": "textfield",
+      "bind": "selectedName",
+      "label": "نام سمن:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "100"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "trackNumberTXT",
+      "widget": "textfield",
+      "bind": "trackNumber",
+      "label": "شماره پرونده:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "boardTypeTXT",
+      "widget": "textfield",
+      "bind": "board",
+      "label": "ساختار سازمانی:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "ceoNameTXT",
+      "widget": "textfield",
+      "bind": "ceoName",
+      "label": "مدیرعامل:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "40"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "ngoApplicantFullNameTXT",
+      "widget": "textfield",
+      "bind": "ngoApplicantFullName",
+      "label": "نماینده سمن:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "50"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "ngoApplicantCellphoneTXT",
+      "widget": "textfield",
+      "bind": "ngoApplicantCellphone",
+      "label": "تلفن نماینده:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "12"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "requestDateDTPK",
+      "widget": "datepicker",
+      "bind": "requestDate",
+      "label": "تاریخ ثبت درخواست:",
+      "tab": "",
+      "visible": true,
+      "editable": false,
+      "mode": "date",
+      "calendar": "jalali",
+      "validators": []
+    },
+    {
+      "name": "ngoTypeCMBX",
+      "widget": "dropdown",
+      "bind": "organization",
+      "label": "نوع سازمان مردم نهاد",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "NGOTYPE",
+        "exclude": [
+          {
+            "group": "NGOTYPE",
+            "code": "NGOTYPE07"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ngoReasonTXA",
+      "widget": "textarea",
+      "bind": "ngoReason",
+      "label": "بیان مساله",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "4000"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "ngoName1TXT",
+      "widget": "textfield",
+      "bind": "ngoName1",
+      "label": "نام پیشنهادی 1 سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "100"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "ngoName2TXT",
+      "widget": "textfield",
+      "bind": "ngoName2",
+      "label": "نام پیشنهادی 2 سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "100"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "ngoName3TXT",
+      "widget": "textfield",
+      "bind": "ngoName3",
+      "label": "نام پیشنهادی 3 سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "100"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "ngoObjectiveTXA",
+      "widget": "textarea",
+      "bind": "ngoObjective",
+      "label": "هدف",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "4000"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "activityAxisCMBX",
+      "widget": "dropdown",
+      "bind": "activityAxis",
+      "label": "موضوع فعالیت",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": "!internationalNGO",
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "NGOAXIS",
+        "rules": [
+          {
+            "when": "internationalNGO",
+            "include": [
+              {
+                "group": "NGOAXIS",
+                "code": "NGOAXIS03"
+              }
+            ],
+            "autoSelect": true
+          },
+          {
+            "when": "else",
+            "exclude": [
+              {
+                "group": "NGOAXIS",
+                "code": "NGOAXIS03"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "activityFieldCMBX",
+      "widget": "dropdown",
+      "bind": "activityField",
+      "label": "حوزه فعالیت",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "NGOAREA",
+        "dependsOn": "activityAxis",
+        "parentFrom": "activityAxis",
+        "includeParentless": true
+      }
+    },
+    {
+      "name": "activitySubjectCMBX",
+      "widget": "dropdown",
+      "bind": "activitySubject",
+      "label": "محور فعالیت",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "NGOSUBJECT",
+        "dependsOn": "activityField",
+        "parentFrom": "activityField",
+        "includeParentless": true
+      }
+    },
+    {
+      "name": "ngoExecutiveTXA",
+      "widget": "textarea",
+      "bind": "ngoExecutive",
+      "label": "شیوه اجرا",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "4000"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "ngoSubjectTXT",
+      "widget": "textfield",
+      "bind": "ngoSubject",
+      "label": null,
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": {
+        "field": "activitySubject",
+        "equals": {
+          "group": "NGOSUBJECT",
+          "code": "other"
+        }
+      },
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "40"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "boardTypeCMBX",
+      "widget": "dropdown",
+      "bind": "boardType",
+      "label": "ساختار سازمانی",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "MANAGETYPE",
+        "rules": [
+          {
+            "when": "internationalNGO",
+            "include": [
+              {
+                "group": "MANAGETYPE",
+                "code": "MANAGETYPE01"
+              }
+            ],
+            "autoSelect": true
+          },
+          {
+            "when": "else"
+          }
+        ]
+      }
+    },
+    {
+      "name": "requestForReviewTXT",
+      "widget": "textfield",
+      "bind": "requestForReview",
+      "label": null,
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "50"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "ngoSelectedNameTXT",
+      "widget": "textfield",
+      "bind": "ngoSelectedName",
+      "label": "نام سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "100"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "NGOmailTXT",
+      "widget": "textfield",
+      "bind": "NGOmail",
+      "label": "پست الکترونیک سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "email"
+        },
+        {
+          "type": "max-length",
+          "value": "200"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "scopeCMBX",
+      "widget": "dropdown",
+      "bind": "scope",
+      "label": "محدوده فعالیت تشکل",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": "!internationalNGO",
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "SCOPE",
+        "dependsOn": "activityAxis",
+        "rules": [
+          {
+            "when": {
+              "field": "activityAxis",
+              "equals": {
+                "group": "NGOAXIS",
+                "code": "NGOAXIS03"
+              }
+            },
+            "include": [
+              {
+                "group": "SCOPE",
+                "code": "SCOPE00"
+              }
+            ],
+            "autoSelect": true
+          },
+          {
+            "when": "else",
+            "include": [
+              {
+                "group": "SCOPE",
+                "code": "SCOPE01"
+              },
+              {
+                "group": "SCOPE",
+                "code": "SCOPE03"
+              },
+              {
+                "group": "SCOPE",
+                "code": "SCOPE04"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "countryCMBX",
+      "widget": "dropdown",
+      "bind": "country",
+      "label": "کشور",
+      "tab": "اطلاعات سمن",
+      "visible": "internationalNGO",
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "GeoPos",
+        "geoType": "DIVISION02"
+      }
+    },
+    {
+      "name": "NGOphonenmberTXT",
+      "widget": "textfield",
+      "bind": "NGOphnumber",
+      "label": "شماره تلفن سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "11"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "provinceCMB",
+      "widget": "dropdown",
+      "bind": "activityProvince",
+      "label": "استان محل دفتر اصلی",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "GeoPos",
+        "geoType": "DIVISION03"
+      }
+    },
+    {
+      "name": "countyCMB",
+      "widget": "dropdown",
+      "bind": "activityCity",
+      "label": null,
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "GeoPos",
+        "geoType": "DIVISION04",
+        "dependsOn": "activityProvince",
+        "parentFrom": "activityProvince"
+      }
+    },
+    {
+      "name": "districtCMB",
+      "widget": "dropdown",
+      "bind": "activityDistrict",
+      "label": null,
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "GeoPos",
+        "geoType": "DIVISION05",
+        "dependsOn": "activityCity",
+        "parentFrom": "activityCity"
+      }
+    },
+    {
+      "name": "ngoFaxTXT",
+      "widget": "textfield",
+      "bind": "ngoFax",
+      "label": "شماره فکس سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "11"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "PermanentAddressNGOTXT",
+      "widget": "textfield",
+      "bind": "permanentAddress",
+      "label": "آدرس کامل سمن",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "250"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "poBoxTXT",
+      "widget": "textfield",
+      "bind": "poBox",
+      "label": "کدپستی",
+      "tab": "اطلاعات سمن",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "number",
+          "integer": "false",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "10"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "membershipConditionPubTXT",
+      "widget": "textarea",
+      "bind": "membershipConditionPub",
+      "label": "شرایط عضویت عمومی",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": false,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "590"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "membershipConditionTXT",
+      "widget": "textarea",
+      "bind": "membershipCondition",
+      "label": "شرایط عضویت مجمعی",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "max-length",
+          "value": "590"
+        }
+      ],
+      "required": false
+    },
+    {
+      "name": "membershipCHKX",
+      "widget": "checkbox-group",
+      "bind": "membershipList",
+      "label": "انواع عضویت",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [],
+      "required": false,
+      "options": {
+        "source": "PublicCategory",
+        "group": "NGO_membershipType"
+      }
+    },
+    {
+      "name": "mainBoardTXT",
+      "widget": "textfield",
+      "bind": "mainBoard",
+      "label": "تعداد اعضای اصلی هیئت مدیره",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "minimum-value": "5",
+          "maximum-value": "20",
+          "include-minimum-boundry": "true",
+          "include-maximum-boundry": "true"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "substituteTXT",
+      "widget": "textfield",
+      "bind": "substitute",
+      "label": "تعداد اعضای علی البدل هیئت مدیره",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "minimum-value": "2",
+          "maximum-value": "5",
+          "include-minimum-boundry": "true",
+          "include-maximum-boundry": "true"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "mainTrusteeTXT",
+      "widget": "textfield",
+      "bind": "mainTrustee",
+      "label": "تعداد اعضای اصلی مجمع امنا",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "minimum-value": "7",
+          "maximum-value": "50",
+          "include-minimum-boundry": "true",
+          "include-maximum-boundry": "true"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "mainInspectorTXT",
+      "widget": "textfield",
+      "bind": "mainInspector",
+      "label": "تعداد بازرسان اصلی",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "minimum-value": "1",
+          "maximum-value": "3",
+          "include-minimum-boundry": "true",
+          "include-maximum-boundry": "true"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "subsInspectorTXT",
+      "widget": "textfield",
+      "bind": "subsInspector",
+      "label": "تعداد بازرسان علی البدل",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "minimum-value": "1",
+          "maximum-value": "3",
+          "include-minimum-boundry": "true",
+          "include-maximum-boundry": "true"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "minToMeetTXT",
+      "widget": "textfield",
+      "bind": "minToMeet",
+      "label": "حداقل زمان دعوت اعضای هیئت مدیره به جلسه",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "timeToInviteTXT",
+      "widget": "textfield",
+      "bind": "timeToInvite",
+      "label": "حداقل زمان دعوت اعضا به مجامع عمومی",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "finSourceCHKX",
+      "widget": "checkbox-group",
+      "bind": "finSourceList",
+      "label": "منبع درآمد*:",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "NGO_finSourceType"
+      },
+      "validators": []
+    },
+    {
+      "name": "monthlyMeetTXT",
+      "widget": "textfield",
+      "bind": "monthlyMeet",
+      "label": "فاصله زمانی جلسات هیات مدیره",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "propertyTXT",
+      "widget": "textfield",
+      "bind": "property",
+      "label": "میزان داریی منقول و غیر منقول",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "consAbsenceTXT",
+      "widget": "textfield",
+      "bind": "consAbsence",
+      "label": "تعداد غیبت مجاز متوالی اعضا هیئت مدیره",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "maximum-value": "3",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "fiscalEndCMB",
+      "widget": "dropdown",
+      "bind": "fiscalEnd",
+      "label": "پایان سال مالی",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "SOLARMONTH"
+      }
+    },
+    {
+      "name": "altAbsenceTXT",
+      "widget": "textfield",
+      "bind": "altAbsence",
+      "label": "تعداد غیبت مجاز متناوب اعضا هیئت مدیره",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "maximum-value": "6",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "Combobox101735",
+      "widget": "dropdown",
+      "bind": "gamPeriod",
+      "label": "بازه تشکیل مجمع در زبانه اساسنامه",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        }
+      ],
+      "required": true,
+      "options": {
+        "source": "PublicCategory",
+        "group": "SOLARMONTH"
+      }
+    },
+    {
+      "name": "allowTransTXT",
+      "widget": "textfield",
+      "bind": "allowTrans",
+      "label": "سقف مجاز معاملات هیئت مدیره بدون کسب اجازه مجمع عمومی",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "number",
+          "integer": "true",
+          "include-minimum-boundry": "false",
+          "include-maximum-boundry": "false"
+        },
+        {
+          "type": "max-length",
+          "value": "20"
+        }
+      ],
+      "required": true
+    },
+    {
+      "name": "newspaperTXT",
+      "widget": "textfield",
+      "bind": "newspaper",
+      "label": "نام روزنامه منتخب",
+      "tab": "اساسنامه",
+      "visible": true,
+      "editable": true,
+      "validators": [
+        {
+          "type": "required"
+        },
+        {
+          "type": "max-length",
+          "value": "50"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "TemporaryEditRequestByApplicantBTN",
+      "caption": "ثبت موقت متقاضی",
+      "tab": "",
+      "action": "close",
+      "visible": "appNationalCode != null",
+      "enabled": true,
+      "opens": []
+    }
+  ],
+  "values": {}
+}

@@ -8,12 +8,12 @@ files={}
 def add(file, kind, id, **data):
     files.setdefault(file,[]).append(dict(kind=kind,id=id,isDemo=True,createdAt=date(),updatedAt=date(),**data))
 u='USR-DEMO-001'; v='USR-DEMO-002'; r='TEH-CITY-D06'; r2='TEH-CITY-D02'; r3='ISF-CITY-D01'; a='AUTH-TEH-MUN-D06'
-add('citizens','settings','app',seedVersion=4,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
+add('citizens','settings','app',seedVersion=5,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
 for id,name,region in [(u,'محمد رضایی',r),(v,'سارا احمدی',r2)]: add('citizens','profile',id,title=name,firstName=name.split()[0],residenceRegionId=region,regionId=region,interests=['خدمات محلی'],notifications=True)
 for id,title,level,parent in [('IR','ایران','country',''),('TEH','استان تهران','province','IR'),('TEH-COUNTY','شهرستان تهران','county','TEH'),('TEH-CITY','شهر تهران','city','TEH-COUNTY'),(r,'تهران، منطقه ۶','urbanDistrict','TEH-CITY'),(r2,'تهران، منطقه ۲','urbanDistrict','TEH-CITY'),('ISF','استان اصفهان','province','IR'),('ISF-COUNTY','شهرستان اصفهان','county','ISF'),('ISF-CITY','شهر اصفهان','city','ISF-COUNTY'),(r3,'اصفهان، منطقه ۱','urbanDistrict','ISF-CITY')]: add('regions','region',id,title=title,level=level,parentId=parent)
 for id,title,region in [(a,'شهرداری منطقه ۶',r),('AUTH-TEH-MUN-D02','شهرداری منطقه ۲',r2),('AUTH-ISF-MUN-D01','مدیریت محلی اصفهان',r3),('AUTH-COUNTY','فرمانداری',''),('AUTH-CENTER','مرکز خدمات شهروندی',''),('AUTH-UNKNOWN','مرجع نیازمند بررسی انسانی','')]: add('authorities','authority',id,title=title,regionId=region,isVerified=False,description='مثال مفهومی مسئولیت؛ بدون اتصال یا تأیید رسمی')
-def add_service(sid, title, domain, mode, target, *, fee=0, schema='application', popularity=50):
- add('services','service',sid,title=title,domain=domain,deliveryMode=mode,target=target,authorityId=a if domain in ['civic','area'] else 'AUTH-CENTER',description=f'{title}؛ مسیر قابل پیگیری . این خدمت برای نمایش تجربه شهروند طراحی شده است.',requirements=['انتخاب منطقه','شرح روشن درخواست','بازبینی و تأیید اطلاعات'],documents=['پیوست اختیاری'],audience='شهروند',duration='زمان تقریبی: ۳ دقیقه',fee=fee,schemaId=schema,popularity=popularity,regionIds=[r,r2,r3])
+def add_service(sid, title, domain, mode, target, *, fee=0, schema='application', popularity=50, requirements=None, documents=None, duration='زمان تقریبی: ۳ دقیقه'):
+ add('services','service',sid,title=title,domain=domain,deliveryMode=mode,target=target,authorityId=a if domain in ['civic','area'] else 'AUTH-CENTER',description=f'{title}؛ مسیر قابل پیگیری . این خدمت برای نمایش تجربه شهروند طراحی شده است.',requirements=requirements or ['انتخاب منطقه','شرح روشن درخواست','بازبینی و تأیید اطلاعات'],documents=documents or ['پیوست اختیاری'],audience='شهروند',duration=duration,fee=fee,schemaId=schema,popularity=popularity,regionIds=[r,r2,r3])
 # Journey deep-link services keep stable IDs used by routes, centers, and demos.
 journey=[
  ('SRV-001','ثبت گزارش مشکل محلی','civic','native','/civic/reports/new','issue',99),
@@ -91,8 +91,14 @@ assert len(moi)==52
 moi_ids=['SRV-002','SRV-015']+[f'SRV-{i:03}' for i in range(16,66)]
 assert len(moi_ids)==52
 for n,(sid,(domain,title)) in enumerate(zip(moi_ids,moi)):
- add_service(sid,title,domain,'native','apply',fee=150000 if sid=='SRV-015' else 0,popularity=98-n)
-for id,fields in [('application',[('title','عنوان درخواست',True,3),('description','شرح درخواست',True,10)]),('issue',[('title','عنوان گزارش',True,3),('description','شرح مشکل',True,10),('location','نشانی',True,5)]),('suggestion',[('title','عنوان پیشنهاد',True,3),('description','شرح پیشنهاد',True,10)]),('incident',[('title','نوع حادثه',True,3),('description','شرح حادثه',True,10)])]:
+ if sid=='SRV-002':
+  add_service(sid,title,domain,'native','apply',fee=250000,schema='ngoRegister',popularity=98-n,duration='زمان تقریبی: ۱۲ دقیقه',requirements=['اطلاعات هویت و نام‌های پیشنهادی سمن','موضوع، حوزه و محور فعالیت','محل دفتر و راه‌های ارتباطی','مفاد اساسنامه و ساختار هیئت مدیره','پرداخت هزینه نمایشی و بازبینی نهایی'],documents=['بدون پیوست در نسخه نمایشی'])
+ elif sid=='SRV-015':
+  add_service(sid,title,domain,'native','apply',fee=150000,popularity=98-n)
+ else:
+  add_service(sid,title,domain,'native','apply',fee=0,popularity=98-n)
+
+for id,fields in [('application',[('title','عنوان درخواست',True,3),('description','شرح درخواست',True,10)]),('issue',[('title','عنوان گزارش',True,3),('description','شرح مشکل',True,10),('location','نشانی',True,5)]),('suggestion',[('title','عنوان پیشنهاد',True,3),('description','شرح پیشنهاد',True,10)]),('incident',[('title','نوع حادثه',True,3),('description','شرح حادثه',True,10)]),('ngoRegister',[('title','نام پیشنهادی سمن',True,3),('description','هدف و بیان مساله',True,10)])]:
  add('services','schema',id,fields=[dict(id=k,label=l,required=req,min=mn,max=1000) for k,l,req,mn in fields])
 for region,auth in [(r,a),(r2,'AUTH-TEH-MUN-D02'),(r3,'AUTH-ISF-MUN-D01')]:
  for cat in ['waste_collection','lighting','road','obstruction','green_space']:
@@ -103,7 +109,7 @@ for cid,title,status,typ,owner,region in case_data:
  history=['submitted'] if status=='submitted' else ['submitted','underReview',status] if status!='underReview' else ['submitted','underReview']
  for n,st in enumerate(history): add('cases','event',f'EVT-{cid}-{n}',caseId=cid,ownerId=owner,status=st,type='SeedEvent',message='رویداد رسیدگی',authorityId=a,occurredAt=date(-3+n))
 add('cases','issue','ISS-DEMO-000218',ownerId=u,caseId='CASE-DEMO-000218',category='waste_collection',description='چند روز است پسماند محله جمع‌آوری نشده است.',regionId=r,location='تهران، منطقه ۶، خیابان فاطمی، نزدیک تقاطع کارگر',authorityId=a,mapX=0.45,mapY=0.55,attachments=[])
-add('cases','draft','DRF-DEMO-000001',ownerId=u,serviceId='SRV-002',schemaId='application',title='پرسش درباره خدمات محله',description='درباره خدمات محلی اطلاعات بیشتری می‌خواهم.',regionId=r,status='draft',step=1,attachments=[],idempotencyKey='DRF-DEMO-000001',caseType='serviceApplication')
+add('cases','draft','DRF-DEMO-000001',ownerId=u,serviceId='SRV-016',schemaId='application',title='پرسش درباره خدمات محله',description='درباره خدمات محلی اطلاعات بیشتری می‌خواهم.',regionId=r,status='draft',step=1,attachments=[],idempotencyKey='DRF-DEMO-000001',caseType='serviceApplication')
 for i in range(6):
  region=[r,r,r,r2,r2,r3][i]; center=f'CTR-{i+1:03}'
  add('centers','center',center,title=['خانه خدمات فاطمی','مرکز اداری سرو','خانه شهروند لاله','مرکز خدمات نیایش','دفتر اداری آسمان','خانه خدمات اصفهان'][i],regionId=region,category=['service','administrative','safety'][i%3],address='نشانی: میدان مرکزی، کوچه شهروند، پلاک ۱۲',phone='DEMO-PHONE — قابل تماس نیست',hours='شنبه تا چهارشنبه، ۸ تا ۱۴',authorityId='AUTH-CENTER',serviceIds=['SRV-002','SRV-003','SRV-015'],x=[.25,.7,.45,.3,.65,.5][i],y=[.3,.45,.75,.35,.7,.5][i])
@@ -134,4 +140,4 @@ for i,(title,subtitle,destination,color,details) in enumerate([
  ('انجمن‌های اقلیت‌های دینی','پروانه فعالیت و مجوز دفاتر و شعب','/services/category/religiousMinorities','ink',['پروانه فعالیت','مجوز دفتر و شعبه','پیگیری درخواست']),
 ],1): add('banners','banner',f'BANNER-{i:03}',title=title,subtitle=subtitle,destination=destination,color=color,details=details,sortOrder=i)
 for name,data in files.items(): (root/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-(root/'seed_manifest.json').write_text(json.dumps(dict(version=4,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')
+(root/'seed_manifest.json').write_text(json.dumps(dict(version=5,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')
