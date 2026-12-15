@@ -249,6 +249,24 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     expect(repo.get('appointment', a.id)!.status, 'cancelled');
     expect(repo.get('slot', 'SLOT-001-2')!.number('reserved'), 0);
   });
+  journey('J-WALLET hub, unpaid dues, top-up and receipt', (
+    tester,
+    repo,
+  ) async {
+    await go(tester, '/wallet');
+    expect(find.text('کیف پول'), findsWidgets);
+    expect(find.text('موجودی'), findsOneWidget);
+    expect(repo.currentWallet!.number('balance'), 2500000);
+    expect(repo.unpaidFeeDrafts().any((d) => d.id == 'DRF-DEMO-000015'), isTrue);
+    await reveal(tester, find.textContaining('پرداخت‌های در انتظار'));
+    await tapKey(tester, 'wallet-top-up');
+    expect(find.text('شارژ کیف پول'), findsWidgets);
+    await tapText(tester, L.message190(fa(100000)));
+    await tapKey(tester, 'wallet-topup-confirm');
+    await tapText(tester, 'تأیید');
+    expect(find.text('جزئیات تراکنش'), findsOneWidget);
+    expect(repo.currentWallet!.number('balance'), 2600000);
+  });
   journey('J-06 simulated failed payment retries to a unique receipt', (
     tester,
     repo,
@@ -267,13 +285,36 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     await tapKey(tester, 'next-step');
     await tapKey(tester, 'next-step');
     await tapText(tester, 'پرداخت و رسید');
+    final draftId = repo.all('draft').last.id;
     await tapText(tester, 'نتیجه ناموفق');
     await tapText(tester, 'پرداخت');
-    expect(repo.all('payment').last.status, 'failed');
-    expect(repo.all('payment').last.text('receiptNumber'), isEmpty);
+    await tapText(tester, 'تأیید');
+    expect(
+      repo
+          .all('payment')
+          .where((p) => p.text('draftId') == draftId)
+          .last
+          .status,
+      'failed',
+    );
+    expect(
+      repo
+          .all('payment')
+          .where((p) => p.text('draftId') == draftId)
+          .last
+          .text('receiptNumber'),
+      isEmpty,
+    );
     await tapText(tester, 'نتیجه ناموفق');
     await tapText(tester, 'پرداخت');
-    expect(repo.all('payment').where((p) => p.status == 'success').length, 1);
+    await tapText(tester, 'تأیید');
+    expect(
+      repo
+          .all('payment')
+          .where((p) => p.text('draftId') == draftId && p.status == 'success')
+          .length,
+      1,
+    );
     expect(find.text('پرداخت موفق بود.'), findsOneWidget);
   });
   journey('J-07 map pin, center, project feedback and regional filtering', (

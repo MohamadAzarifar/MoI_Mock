@@ -73,7 +73,8 @@ extension BookingOperations on DemoRepository {
         if (!confirmed) throw const DemoFailure('confirmation', L.message632);
         final d = tx.owned('draft', draftId);
         final service = tx.required('service', d.text('serviceId'));
-        if (service.number('fee') <= 0 || d.status == 'cancelled') {
+        final fee = service.number('fee');
+        if (fee <= 0 || d.status == 'cancelled') {
           throw const DemoFailure('validation', L.message633);
         }
         final existing = tx
@@ -82,31 +83,67 @@ extension BookingOperations on DemoRepository {
               (p) =>
                   p.ownerId == tx.user &&
                   p.text('draftId') == draftId &&
-                  p.status == 'success',
+                  p.status == 'success' &&
+                  (p.text('type').isEmpty || p.text('type') == 'fee'),
             )
             .firstOrNull;
         if (existing != null) return existing;
+
+        final wallet = tx
+            .list('wallet')
+            .where((w) => w.ownerId == tx.user)
+            .firstOrNull;
+        if (wallet == null) {
+          throw const DemoFailure('notFound', L.message784);
+        }
+        if (wallet.status == 'frozen') {
+          throw const DemoFailure('conflict', L.message785);
+        }
+
         final fails = tx.required('settings', 'app').flag('paymentFails');
+        final insufficient = wallet.number('balance') < fee;
+        if (fails || insufficient) {
+          return tx.make('payment', 'PAY', {
+            'type': 'fee',
+            'method': 'wallet',
+            'title': service.title,
+            'draftId': draftId,
+            'caseId': d.text('caseId'),
+            'serviceId': service.id,
+            'amount': fee,
+            'status': 'failed',
+          });
+        }
+        if (wallet.number('dailySpent') + fee > wallet.number('dailyLimit')) {
+          throw const DemoFailure('validation', L.message786);
+        }
         final payment = tx.make('payment', 'PAY', {
+          'type': 'fee',
+          'method': 'wallet',
+          'title': service.title,
           'draftId': draftId,
           'caseId': d.text('caseId'),
-          'amount': service.number('fee'),
-          'status': fails ? 'failed' : 'success',
+          'serviceId': service.id,
+          'amount': fee,
+          'status': 'success',
         });
-        final result = fails
-            ? payment
-            : payment.copy({'receiptNumber': 'RECEIPT-${payment.id}'});
+        final result = payment.copy({'receiptNumber': 'RECEIPT-${payment.id}'});
         tx.put(result);
-        if (!fails) {
-          if (d.text('caseId').isNotEmpty) {
-            tx.event(
-              tx.owned('case', d.text('caseId')),
-              'DemoPaymentSucceeded',
-              L.message634,
-            );
-          }
-          tx.notify(L.message635, service.title, '/payments/$draftId');
+        tx.put(
+          wallet.copy({
+            'balance': wallet.number('balance') - fee,
+            'dailySpent': wallet.number('dailySpent') + fee,
+            'updatedAt': tx.now,
+          }),
+        );
+        if (d.text('caseId').isNotEmpty) {
+          tx.event(
+            tx.owned('case', d.text('caseId')),
+            'DemoPaymentSucceeded',
+            L.message634,
+          );
         }
+        tx.notify(L.message635, service.title, '/payments/$draftId');
         return result;
       }, fault: 'payment');
 }

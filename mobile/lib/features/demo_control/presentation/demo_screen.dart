@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
+import '../../../data/demo_repository.dart';
 import '../../../domain/rules/rules.dart';
 
 const demoSteps = <(String, String)>[
@@ -166,6 +167,7 @@ class _DemoScreenState extends State<DemoScreen> {
               DropdownMenuItem(value: 'assistant', child: Text(L.message041)),
               DropdownMenuItem(value: 'appointment', child: Text(L.message483)),
               DropdownMenuItem(value: 'payment', child: Text(L.message484)),
+              DropdownMenuItem(value: 'wallet', child: Text(L.message776)),
             ],
             onChanged: (v) => repo.configure({'forcedError': v}),
           ),
@@ -181,6 +183,15 @@ class _DemoScreenState extends State<DemoScreen> {
             title: const Text(L.message487),
             value: repo.settings.flag('paymentFails'),
             onChanged: (v) => repo.configure({'paymentFails': v}),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text(L.message812),
+            value: repo.currentWallet?.status == 'frozen',
+            onChanged: (v) => runAction(
+              context,
+              () => repo.setWalletFrozen(v),
+            ),
           ),
           const SectionTitle(L.message488),
           OutlinedButton(

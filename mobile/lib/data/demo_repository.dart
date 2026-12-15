@@ -9,6 +9,7 @@ import 'app_database.dart';
 part 'case_operations.dart';
 part 'engagement_operations.dart';
 part 'booking_operations.dart';
+part 'wallet_operations.dart';
 
 class DemoRepository extends ChangeNotifier
     implements CaseRepository, IssueRepository {
@@ -21,7 +22,7 @@ class DemoRepository extends ChangeNotifier
   bool _disposed = false;
   bool _closed = false;
   /// Bump when asset seed catalog changes so existing installs reseed.
-  static const currentSeedVersion = 7;
+  static const currentSeedVersion = 8;
   static const privateKinds = {
     'case',
     'draft',
@@ -30,6 +31,7 @@ class DemoRepository extends ChangeNotifier
     'notification',
     'appointment',
     'payment',
+    'wallet',
     'vote',
     'suggestion',
     'enrollment',

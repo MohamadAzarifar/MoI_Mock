@@ -52,6 +52,8 @@ String statusLabel(String status) =>
       'pending': L.message032,
       'active': L.message033,
       'full': L.message034,
+      'frozen': L.message787,
+      'refunded': L.message795,
     }[status] ??
     status;
 String errorMessage(Object error) =>

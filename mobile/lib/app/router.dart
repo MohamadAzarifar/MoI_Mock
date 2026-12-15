@@ -93,7 +93,7 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
             routes: [
               GoRoute(
                 path: '/wallet',
-                builder: (context, state) => const PaymentsScreen(),
+                builder: (context, state) => const WalletScreen(),
               ),
             ],
           ),
@@ -186,6 +186,11 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
         ),
       ),
       detail('/payments/:id', (s) => PaymentScreen(s.pathParameters['id']!)),
+      detail('/wallet/top-up', (s) => const WalletTopUpScreen()),
+      detail(
+        '/wallet/tx/:id',
+        (s) => WalletTxnScreen(s.pathParameters['id']!),
+      ),
       detail(
         '/area/selector',
         (s) => RegionSelectorScreen(nextRoute: s.uri.queryParameters['next']),

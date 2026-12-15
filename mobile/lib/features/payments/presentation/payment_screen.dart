@@ -3,35 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
+import 'wallet_screens.dart';
+export 'wallet_screens.dart';
 
-class PaymentsScreen extends StatelessWidget {
-  const PaymentsScreen({super.key});
-  @override
-  Widget build(BuildContext context) => RepositoryGate(
-    kind: 'payment',
-    builder: (repo) => PageFrame(
-      texture: PageTextureKind.noise,
-      title: L.message776,
-      children: [
-        if (repo.all('payment').isEmpty)
-          const EmptyState(
-            message: L.message188,
-            action: L.message189,
-            route: '/services/SRV-015',
-          ),
-        for (final p in repo.all('payment'))
-          InfoCard(
-            title: L.message190(fa(p.number('amount'))),
-            subtitle: statusLabel(p.status),
-            icon: Symbols.receipt_long_rounded,
-            onTap: () => context.push('/payments/${p.text('draftId')}'),
-          ),
-      ],
-    ),
-  );
-}
+typedef PaymentsScreen = WalletScreen;
 
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen(this.draftId, {super.key});
@@ -55,16 +33,35 @@ class _PaymentScreenState extends State<PaymentScreen> {
         );
       }
       final service = repo.get('service', d.text('serviceId'))!;
+      final wallet = repo.currentWallet;
+      final fee = service.number('fee');
       final payments = repo
           .all('payment')
           .where((p) => p.text('draftId') == d.id)
           .toList();
-      final success = payments.where((p) => p.status == 'success').firstOrNull;
+      final success = payments
+          .where(
+            (p) =>
+                p.status == 'success' &&
+                (p.text('type').isEmpty || p.text('type') == 'fee'),
+          )
+          .firstOrNull;
+      final frozen = wallet?.status == 'frozen';
+      final balance = wallet?.number('balance') ?? 0;
+      final canAfford = balance >= fee;
       return PageFrame(
         title: L.message193,
         children: [
           KeyValue(L.message195, service.title),
-          KeyValue(L.message196, L.message190(fa(service.number('fee')))),
+          KeyValue(L.message196, L.message190(fa(fee))),
+          if (wallet != null) ...[
+            KeyValue(L.message788, L.message190(fa(balance))),
+            if (success == null && canAfford)
+              Text(L.message806(L.message190(fa(balance - fee)))),
+          ],
+          if (frozen) DemoLabel(text: L.message785, danger: true),
+          if (!frozen && success == null && !canAfford)
+            DemoLabel(text: L.message805, danger: true),
           if (success == null)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -76,7 +73,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           if (success != null) ...[
             const Icon(
               Symbols.check_circle_rounded,
-              color: Color(0xFF15803D),
+              color: Brand.success,
               size: 60,
             ),
             const Text(L.message198),
@@ -89,20 +86,34 @@ class _PaymentScreenState extends State<PaymentScreen> {
               onPressed: () => copyId(context, success.text('receiptNumber')),
               child: const Text(L.message201),
             ),
-          ] else
+          ] else ...[
             FilledButton(
-              onPressed: busy || service.number('fee') <= 0
+              onPressed: busy || fee <= 0 || frozen
                   ? null
                   : () async {
+                      final ok = await confirmAction(
+                        context,
+                        L.message193,
+                        L.message190(fa(fee)),
+                      );
+                      if (!ok || !mounted) return;
                       setState(() => busy = true);
                       try {
                         final payment = await repo.pay(d.id, confirmed: true);
                         if (mounted) {
-                          setState(
-                            () => error = payment.status == 'failed'
-                                ? L.message202
-                                : null,
-                          );
+                          setState(() {
+                            if (payment.status == 'failed') {
+                              final stillBroke =
+                                  (repo.currentWallet?.number('balance') ?? 0) <
+                                  fee;
+                              error = stillBroke &&
+                                      !repo.settings.flag('paymentFails')
+                                  ? L.message805
+                                  : L.message202;
+                            } else {
+                              error = null;
+                            }
+                          });
                         }
                       } catch (e) {
                         if (mounted) setState(() => error = errorMessage(e));
@@ -112,6 +123,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     },
               child: Text(busy ? L.message203 : L.message204),
             ),
+            if (!canAfford && !frozen)
+              OutlinedButton(
+                onPressed: () => context.push('/wallet/top-up'),
+                child: const Text(L.message790),
+              ),
+          ],
           for (final p in payments.where((p) => p.status == 'failed'))
             InfoCard(
               title: L.message205,

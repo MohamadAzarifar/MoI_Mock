@@ -2428,4 +2428,133 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message776 => 'کیف پول';
+
+  @override
+  String get message777 => 'تأیید برای ادامه لازم است.';
+
+  @override
+  String get message778 => 'مبلغ شارژ معتبر نیست.';
+
+  @override
+  String get message779 => 'شارژ کیف پول';
+
+  @override
+  String get message780 => 'شارژ ثبت شد';
+
+  @override
+  String get message781 => 'این تراکنش قابل استرداد نیست.';
+
+  @override
+  String get message782 => 'استرداد هزینه خدمت';
+
+  @override
+  String get message783 => 'استرداد ثبت شد';
+
+  @override
+  String get message784 => 'کیف پول پیدا نشد.';
+
+  @override
+  String get message785 => 'کیف پول مسدود است. پرداخت و شارژ ممکن نیست.';
+
+  @override
+  String get message786 => 'سقف تراکنش روزانه پر شده است.';
+
+  @override
+  String get message787 => 'مسدود';
+
+  @override
+  String get message788 => 'موجودی';
+
+  @override
+  String message789(String p0, String p1) {
+    return 'مصرف امروز از سقف روزانه: $p0 از $p1';
+  }
+
+  @override
+  String get message790 => 'شارژ';
+
+  @override
+  String get message791 => 'بدهی‌ها';
+
+  @override
+  String get message792 => 'پرداخت‌های در انتظار';
+
+  @override
+  String get message793 => 'تاریخچه تراکنش‌ها';
+
+  @override
+  String get message794 => 'همه';
+
+  @override
+  String get message795 => 'استرداد';
+
+  @override
+  String get message796 => 'هنوز تراکنشی ثبت نشده است.';
+
+  @override
+  String get message797 => 'برای پرداخت هزینه خدمت، ابتدا موجودی را شارژ کنید.';
+
+  @override
+  String get message798 => 'مبلغ شارژ';
+
+  @override
+  String get message799 => 'مبلغ دلخواه (ریال)';
+
+  @override
+  String get message800 => 'تأیید و شارژ';
+
+  @override
+  String get message801 => 'جزئیات تراکنش';
+
+  @override
+  String get message802 => 'نوع تراکنش';
+
+  @override
+  String get message803 => 'روش پرداخت';
+
+  @override
+  String get message804 => 'کیف پول نمایشی';
+
+  @override
+  String get message805 => 'موجودی کافی نیست. ابتدا شارژ کنید.';
+
+  @override
+  String message806(String p0) {
+    return 'موجودی پس از پرداخت: $p0';
+  }
+
+  @override
+  String get message807 => 'راهنمای کیف پول';
+
+  @override
+  String get message808 => 'چگونه شارژ کنم؟';
+
+  @override
+  String get message809 =>
+      'از دکمه شارژ مبلغ را انتخاب یا وارد کنید. شارژ فقط در همین دستگاه شبیه‌سازی می‌شود و به درگاه واقعی وصل نیست.';
+
+  @override
+  String get message810 => 'اگر کیف پول مسدود باشد چه می‌شود؟';
+
+  @override
+  String get message811 =>
+      'در حالت مسدود، شارژ و پرداخت هزینه انجام نمی‌شود. از کنترل سناریو یا سوئیچ نمایشی می‌توانید مسدودسازی را بردارید.';
+
+  @override
+  String get message812 => 'مسدودسازی کیف پول (نمایشی)';
+
+  @override
+  String get message813 => 'هزینه خدمت';
+
+  @override
+  String get message814 => 'بدهی پرداخت‌نشده‌ای ندارید.';
+
+  @override
+  String get message815 => 'شارژ کیف پول';
+
+  @override
+  String get message816 => 'تراکنش پیدا نشد';
+
+  @override
+  String get message817 => 'کپی شناسه رسید';
 }

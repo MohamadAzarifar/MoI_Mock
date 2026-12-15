@@ -36,6 +36,8 @@ void main() {
     '/appointments',
     '/appointments/new',
     '/wallet',
+    '/wallet/top-up',
+    '/wallet/tx/PAY-DEMO-000201',
     '/profile',
     '/settings',
     '/demo',

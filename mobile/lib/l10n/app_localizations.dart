@@ -4683,6 +4683,252 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'کیف پول'**
   String get message776;
+
+  /// Wallet confirmation required
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید برای ادامه لازم است.'**
+  String get message777;
+
+  /// Wallet invalid top-up amount
+  ///
+  /// In fa, this message translates to:
+  /// **'مبلغ شارژ معتبر نیست.'**
+  String get message778;
+
+  /// Wallet top-up payment title
+  ///
+  /// In fa, this message translates to:
+  /// **'شارژ کیف پول'**
+  String get message779;
+
+  /// Wallet top-up notification title
+  ///
+  /// In fa, this message translates to:
+  /// **'شارژ ثبت شد'**
+  String get message780;
+
+  /// Wallet refund validation
+  ///
+  /// In fa, this message translates to:
+  /// **'این تراکنش قابل استرداد نیست.'**
+  String get message781;
+
+  /// Wallet refund payment title
+  ///
+  /// In fa, this message translates to:
+  /// **'استرداد هزینه خدمت'**
+  String get message782;
+
+  /// Wallet refund notification title
+  ///
+  /// In fa, this message translates to:
+  /// **'استرداد ثبت شد'**
+  String get message783;
+
+  /// Wallet missing
+  ///
+  /// In fa, this message translates to:
+  /// **'کیف پول پیدا نشد.'**
+  String get message784;
+
+  /// Wallet frozen block
+  ///
+  /// In fa, this message translates to:
+  /// **'کیف پول مسدود است. پرداخت و شارژ ممکن نیست.'**
+  String get message785;
+
+  /// Wallet daily limit
+  ///
+  /// In fa, this message translates to:
+  /// **'سقف تراکنش روزانه پر شده است.'**
+  String get message786;
+
+  /// Wallet status frozen
+  ///
+  /// In fa, this message translates to:
+  /// **'مسدود'**
+  String get message787;
+
+  /// Wallet balance label
+  ///
+  /// In fa, this message translates to:
+  /// **'موجودی'**
+  String get message788;
+
+  /// Wallet daily spent hint
+  ///
+  /// In fa, this message translates to:
+  /// **'مصرف امروز از سقف روزانه: {p0} از {p1}'**
+  String message789(String p0, String p1);
+
+  /// Wallet quick action top-up
+  ///
+  /// In fa, this message translates to:
+  /// **'شارژ'**
+  String get message790;
+
+  /// Wallet quick action unpaid
+  ///
+  /// In fa, this message translates to:
+  /// **'بدهی‌ها'**
+  String get message791;
+
+  /// Wallet unpaid section title
+  ///
+  /// In fa, this message translates to:
+  /// **'پرداخت‌های در انتظار'**
+  String get message792;
+
+  /// Wallet history section title
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخچه تراکنش‌ها'**
+  String get message793;
+
+  /// Wallet history filter all
+  ///
+  /// In fa, this message translates to:
+  /// **'همه'**
+  String get message794;
+
+  /// Wallet history filter refund
+  ///
+  /// In fa, this message translates to:
+  /// **'استرداد'**
+  String get message795;
+
+  /// Wallet empty history
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز تراکنشی ثبت نشده است.'**
+  String get message796;
+
+  /// Wallet empty unpaid CTA hint
+  ///
+  /// In fa, this message translates to:
+  /// **'برای پرداخت هزینه خدمت، ابتدا موجودی را شارژ کنید.'**
+  String get message797;
+
+  /// Wallet top-up amount label
+  ///
+  /// In fa, this message translates to:
+  /// **'مبلغ شارژ'**
+  String get message798;
+
+  /// Wallet custom top-up field
+  ///
+  /// In fa, this message translates to:
+  /// **'مبلغ دلخواه (ریال)'**
+  String get message799;
+
+  /// Wallet confirm top-up CTA
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید و شارژ'**
+  String get message800;
+
+  /// Wallet txn detail title
+  ///
+  /// In fa, this message translates to:
+  /// **'جزئیات تراکنش'**
+  String get message801;
+
+  /// Wallet txn type label
+  ///
+  /// In fa, this message translates to:
+  /// **'نوع تراکنش'**
+  String get message802;
+
+  /// Wallet method label
+  ///
+  /// In fa, this message translates to:
+  /// **'روش پرداخت'**
+  String get message803;
+
+  /// Wallet method value
+  ///
+  /// In fa, this message translates to:
+  /// **'کیف پول نمایشی'**
+  String get message804;
+
+  /// Wallet insufficient funds
+  ///
+  /// In fa, this message translates to:
+  /// **'موجودی کافی نیست. ابتدا شارژ کنید.'**
+  String get message805;
+
+  /// Wallet balance after pay preview
+  ///
+  /// In fa, this message translates to:
+  /// **'موجودی پس از پرداخت: {p0}'**
+  String message806(String p0);
+
+  /// Wallet FAQ section
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنمای کیف پول'**
+  String get message807;
+
+  /// Wallet FAQ top-up question
+  ///
+  /// In fa, this message translates to:
+  /// **'چگونه شارژ کنم؟'**
+  String get message808;
+
+  /// Wallet FAQ top-up answer
+  ///
+  /// In fa, this message translates to:
+  /// **'از دکمه شارژ مبلغ را انتخاب یا وارد کنید. شارژ فقط در همین دستگاه شبیه‌سازی می‌شود و به درگاه واقعی وصل نیست.'**
+  String get message809;
+
+  /// Wallet FAQ freeze question
+  ///
+  /// In fa, this message translates to:
+  /// **'اگر کیف پول مسدود باشد چه می‌شود؟'**
+  String get message810;
+
+  /// Wallet FAQ freeze answer
+  ///
+  /// In fa, this message translates to:
+  /// **'در حالت مسدود، شارژ و پرداخت هزینه انجام نمی‌شود. از کنترل سناریو یا سوئیچ نمایشی می‌توانید مسدودسازی را بردارید.'**
+  String get message811;
+
+  /// Wallet freeze demo switch
+  ///
+  /// In fa, this message translates to:
+  /// **'مسدودسازی کیف پول (نمایشی)'**
+  String get message812;
+
+  /// Wallet fee type label
+  ///
+  /// In fa, this message translates to:
+  /// **'هزینه خدمت'**
+  String get message813;
+
+  /// Wallet unpaid empty
+  ///
+  /// In fa, this message translates to:
+  /// **'بدهی پرداخت‌نشده‌ای ندارید.'**
+  String get message814;
+
+  /// Wallet top-up screen title
+  ///
+  /// In fa, this message translates to:
+  /// **'شارژ کیف پول'**
+  String get message815;
+
+  /// Wallet txn missing
+  ///
+  /// In fa, this message translates to:
+  /// **'تراکنش پیدا نشد'**
+  String get message816;
+
+  /// Wallet copy receipt
+  ///
+  /// In fa, this message translates to:
+  /// **'کپی شناسه رسید'**
+  String get message817;
 }
 
 class _AppLocalizationsDelegate

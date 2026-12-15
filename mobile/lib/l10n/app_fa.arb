@@ -3290,5 +3290,176 @@
   "message776": "کیف پول",
   "@message776": {
     "description": "Shell tab: wallet"
+  },
+  "message777": "تأیید برای ادامه لازم است.",
+  "@message777": {
+    "description": "Wallet confirmation required"
+  },
+  "message778": "مبلغ شارژ معتبر نیست.",
+  "@message778": {
+    "description": "Wallet invalid top-up amount"
+  },
+  "message779": "شارژ کیف پول",
+  "@message779": {
+    "description": "Wallet top-up payment title"
+  },
+  "message780": "شارژ ثبت شد",
+  "@message780": {
+    "description": "Wallet top-up notification title"
+  },
+  "message781": "این تراکنش قابل استرداد نیست.",
+  "@message781": {
+    "description": "Wallet refund validation"
+  },
+  "message782": "استرداد هزینه خدمت",
+  "@message782": {
+    "description": "Wallet refund payment title"
+  },
+  "message783": "استرداد ثبت شد",
+  "@message783": {
+    "description": "Wallet refund notification title"
+  },
+  "message784": "کیف پول پیدا نشد.",
+  "@message784": {
+    "description": "Wallet missing"
+  },
+  "message785": "کیف پول مسدود است. پرداخت و شارژ ممکن نیست.",
+  "@message785": {
+    "description": "Wallet frozen block"
+  },
+  "message786": "سقف تراکنش روزانه پر شده است.",
+  "@message786": {
+    "description": "Wallet daily limit"
+  },
+  "message787": "مسدود",
+  "@message787": {
+    "description": "Wallet status frozen"
+  },
+  "message788": "موجودی",
+  "@message788": {
+    "description": "Wallet balance label"
+  },
+  "message789": "مصرف امروز از سقف روزانه: {p0} از {p1}",
+  "@message789": {
+    "description": "Wallet daily spent hint",
+    "placeholders": {
+      "p0": {"type": "String"},
+      "p1": {"type": "String"}
+    }
+  },
+  "message790": "شارژ",
+  "@message790": {
+    "description": "Wallet quick action top-up"
+  },
+  "message791": "بدهی‌ها",
+  "@message791": {
+    "description": "Wallet quick action unpaid"
+  },
+  "message792": "پرداخت‌های در انتظار",
+  "@message792": {
+    "description": "Wallet unpaid section title"
+  },
+  "message793": "تاریخچه تراکنش‌ها",
+  "@message793": {
+    "description": "Wallet history section title"
+  },
+  "message794": "همه",
+  "@message794": {
+    "description": "Wallet history filter all"
+  },
+  "message795": "استرداد",
+  "@message795": {
+    "description": "Wallet history filter refund"
+  },
+  "message796": "هنوز تراکنشی ثبت نشده است.",
+  "@message796": {
+    "description": "Wallet empty history"
+  },
+  "message797": "برای پرداخت هزینه خدمت، ابتدا موجودی را شارژ کنید.",
+  "@message797": {
+    "description": "Wallet empty unpaid CTA hint"
+  },
+  "message798": "مبلغ شارژ",
+  "@message798": {
+    "description": "Wallet top-up amount label"
+  },
+  "message799": "مبلغ دلخواه (ریال)",
+  "@message799": {
+    "description": "Wallet custom top-up field"
+  },
+  "message800": "تأیید و شارژ",
+  "@message800": {
+    "description": "Wallet confirm top-up CTA"
+  },
+  "message801": "جزئیات تراکنش",
+  "@message801": {
+    "description": "Wallet txn detail title"
+  },
+  "message802": "نوع تراکنش",
+  "@message802": {
+    "description": "Wallet txn type label"
+  },
+  "message803": "روش پرداخت",
+  "@message803": {
+    "description": "Wallet method label"
+  },
+  "message804": "کیف پول نمایشی",
+  "@message804": {
+    "description": "Wallet method value"
+  },
+  "message805": "موجودی کافی نیست. ابتدا شارژ کنید.",
+  "@message805": {
+    "description": "Wallet insufficient funds"
+  },
+  "message806": "موجودی پس از پرداخت: {p0}",
+  "@message806": {
+    "description": "Wallet balance after pay preview",
+    "placeholders": {
+      "p0": {"type": "String"}
+    }
+  },
+  "message807": "راهنمای کیف پول",
+  "@message807": {
+    "description": "Wallet FAQ section"
+  },
+  "message808": "چگونه شارژ کنم؟",
+  "@message808": {
+    "description": "Wallet FAQ top-up question"
+  },
+  "message809": "از دکمه شارژ مبلغ را انتخاب یا وارد کنید. شارژ فقط در همین دستگاه شبیه‌سازی می‌شود و به درگاه واقعی وصل نیست.",
+  "@message809": {
+    "description": "Wallet FAQ top-up answer"
+  },
+  "message810": "اگر کیف پول مسدود باشد چه می‌شود؟",
+  "@message810": {
+    "description": "Wallet FAQ freeze question"
+  },
+  "message811": "در حالت مسدود، شارژ و پرداخت هزینه انجام نمی‌شود. از کنترل سناریو یا سوئیچ نمایشی می‌توانید مسدودسازی را بردارید.",
+  "@message811": {
+    "description": "Wallet FAQ freeze answer"
+  },
+  "message812": "مسدودسازی کیف پول (نمایشی)",
+  "@message812": {
+    "description": "Wallet freeze demo switch"
+  },
+  "message813": "هزینه خدمت",
+  "@message813": {
+    "description": "Wallet fee type label"
+  },
+  "message814": "بدهی پرداخت‌نشده‌ای ندارید.",
+  "@message814": {
+    "description": "Wallet unpaid empty"
+  },
+  "message815": "شارژ کیف پول",
+  "@message815": {
+    "description": "Wallet top-up screen title"
+  },
+  "message816": "تراکنش پیدا نشد",
+  "@message816": {
+    "description": "Wallet txn missing"
+  },
+  "message817": "کپی شناسه رسید",
+  "@message817": {
+    "description": "Wallet copy receipt"
   }
 }

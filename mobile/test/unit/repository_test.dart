@@ -178,17 +178,67 @@ void main() {
     'failed payment has no receipt and retry produces one success',
     () async {
       final d = await r.createDraft(serviceId: 'SRV-015');
+      final balanceBefore = r.currentWallet!.number('balance');
       await r.configure({'paymentFails': true});
       final fail = await r.pay(d.id, confirmed: true);
       expect(fail.status, 'failed');
       expect(fail.text('receiptNumber'), isEmpty);
+      expect(r.currentWallet!.number('balance'), balanceBefore);
       await r.configure({'paymentFails': false});
       final success = await r.pay(d.id, confirmed: true);
       final repeated = await r.pay(d.id, confirmed: true);
       expect(success.id, repeated.id);
       expect(success.text('receiptNumber'), isNotEmpty);
+      expect(
+        r.currentWallet!.number('balance'),
+        balanceBefore - success.number('amount'),
+      );
     },
   );
+  test('wallet top-up credits balance and pay debits', () async {
+    expect(r.currentWallet, isNotNull);
+    expect(r.get('wallet', 'WAL-DEMO-001'), isNotNull);
+    expect(r.all('payment'), isNotEmpty);
+    final before = r.currentWallet!.number('balance');
+    final topUp = await r.topUp(100000, confirmed: true);
+    expect(topUp.status, 'success');
+    expect(topUp.text('type'), 'topUp');
+    expect(r.currentWallet!.number('balance'), before + 100000);
+    final d = await r.createDraft(serviceId: 'SRV-015');
+    final paid = await r.pay(d.id, confirmed: true);
+    expect(paid.status, 'success');
+    expect(
+      r.currentWallet!.number('balance'),
+      before + 100000 - paid.number('amount'),
+    );
+  });
+  test('frozen wallet blocks top-up and pay', () async {
+    await r.setWalletFrozen(true);
+    await expectLater(
+      r.topUp(100000, confirmed: true),
+      throwsA(isA<DemoFailure>()),
+    );
+    final d = await r.createDraft(serviceId: 'SRV-015');
+    await expectLater(
+      r.pay(d.id, confirmed: true),
+      throwsA(isA<DemoFailure>()),
+    );
+    await r.setWalletFrozen(false);
+  });
+  test('insufficient balance fails fee without debit', () async {
+    await r.login('USR-DEMO-002');
+    final before = r.currentWallet!.number('balance');
+    expect(before, lessThan(150000));
+    final d = await r.createDraft(serviceId: 'SRV-015');
+    final fail = await r.pay(d.id, confirmed: true);
+    expect(fail.status, 'failed');
+    expect(r.currentWallet!.number('balance'), before);
+  });
+  test('unpaid fee drafts exclude already paid seed draft', () async {
+    final unpaidIds = r.unpaidFeeDrafts().map((e) => e.id).toSet();
+    expect(unpaidIds, contains('DRF-DEMO-000015'));
+    expect(unpaidIds, isNot(contains('DRF-DEMO-000014')));
+  });
   test(
     'owner isolation covers reads, writes, drafts and notifications',
     () async {
