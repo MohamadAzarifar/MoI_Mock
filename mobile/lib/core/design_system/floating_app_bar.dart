@@ -269,7 +269,7 @@ class FloatingChromeIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
-    final iconWidget = Icon(icon, size: 22, color: color, weight: 400);
+    final iconWidget = Icon(icon, size: 24, color: color, weight: 400);
     return Tooltip(
       message: tooltip,
       child: GestureDetector(
