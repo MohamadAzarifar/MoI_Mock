@@ -82,7 +82,7 @@ extension EngagementOperations on DemoRepository {
     String contextRoute = '',
     String contextId = '',
   }) => _write('ConversationStarted', (tx) {
-    final c = tx.make('conversation', 'CHAT', {
+    return tx.make('conversation', 'CHAT', {
       'title': L.message674,
       'contextRoute': contextRoute,
       'contextId': contextId,
@@ -90,13 +90,6 @@ extension EngagementOperations on DemoRepository {
       'intent': '',
       'pendingDraftId': '',
     });
-    tx.make('message', 'MSG', {
-      'conversationId': c.id,
-      'sender': 'assistant',
-      'text': L.message675,
-      'cards': [],
-    });
-    return c;
   });
   Future<void> appendChat(
     String conversationId, {

@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../localization/catalog.dart';
 import '../localization/formatters.dart';
+import 'assistant_presence.dart';
 import 'floating_nav_bar.dart';
 import 'theme.dart';
 
@@ -255,13 +256,15 @@ class FloatingCircleButton extends StatelessWidget {
 class FloatingChromeIconButton extends StatelessWidget {
   const FloatingChromeIconButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.child,
     required this.tooltip,
     required this.onTap,
     this.badgeCount = 0,
-  });
+  }) : assert(icon != null || child != null);
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? child;
   final String tooltip;
   final VoidCallback onTap;
   final int badgeCount;
@@ -269,7 +272,8 @@ class FloatingChromeIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
-    final iconWidget = Icon(icon, size: 24, color: color, weight: 400);
+    final content =
+        child ?? Icon(icon!, size: 24, color: color, weight: 400);
     return Tooltip(
       message: tooltip,
       child: GestureDetector(
@@ -283,9 +287,9 @@ class FloatingChromeIconButton extends StatelessWidget {
                 ? Badge(
                     isLabelVisible: true,
                     label: Text(fa(badgeCount)),
-                    child: iconWidget,
+                    child: content,
                   )
-                : iconWidget,
+                : content,
           ),
         ),
       ),
@@ -347,9 +351,13 @@ class FloatingShellAppBar extends StatelessWidget {
                     badgeCount: notificationCount,
                   ),
                   FloatingChromeIconButton(
-                    icon: Symbols.chat_rounded,
                     tooltip: L.message041,
                     onTap: onAssistant,
+                    child: const AssistantPresence(
+                      size: 24,
+                      state: AssistantPresenceState.idle,
+                      excludeSemantics: true,
+                    ),
                   ),
                 ],
               ),

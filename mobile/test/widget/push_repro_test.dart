@@ -56,4 +56,49 @@ void main() {
 
     await unmountApp(tester, repo);
   });
+
+  testWidgets('push same detail uri twice uses unique page keys', (tester) async {
+    final repo = await mountApp(tester, route: '/home');
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+    router.push('/notifications');
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'first notifications');
+
+    router.push('/notifications');
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'second notifications');
+
+    await unmountApp(tester, repo);
+  });
+
+  testWidgets('push wallet top-up twice does not duplicate keys', (tester) async {
+    final repo = await mountApp(tester, route: '/wallet');
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+    router.push('/wallet/top-up');
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'first top-up');
+
+    router.push('/wallet/top-up');
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'second top-up');
+
+    await unmountApp(tester, repo);
+  });
+
+  testWidgets('pushRoute converts shell tab to go', (tester) async {
+    final repo = await mountApp(tester, route: '/home');
+    final context = tester.element(find.byType(Scaffold).first);
+
+    GoRouter.of(context).push('/notifications');
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+
+    await tester.element(find.byType(Scaffold).first).pushRoute('/wallet');
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'pushRoute shell over detail');
+
+    await unmountApp(tester, repo);
+  });
 }

@@ -12,12 +12,24 @@ bool isShellLocation(String location) =>
 
 extension AppNavigation on BuildContext {
   /// Opens [location] with [go] for shell tabs and [push] for detail routes.
+  ///
+  /// Never [push] a shell tab while a root detail sits above the shell — that
+  /// clones the [StatefulShellRoute] page key and asserts in Navigator.
   void openRoute(String location) {
     if (isShellLocation(location)) {
       go(location);
     } else {
       push(location);
     }
+  }
+
+  /// Like [push], but routes shell tabs through [go] (see [openRoute]).
+  Future<T?> pushRoute<T extends Object?>(String location, {Object? extra}) {
+    if (isShellLocation(location)) {
+      go(location, extra: extra);
+      return Future<T?>.value();
+    }
+    return push<T>(location, extra: extra);
   }
 
   Future<void> openAssistant({

@@ -35,12 +35,12 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
         path: path,
         pageBuilder: (context, state) {
           final page = DetailScaffold(child: builder(state));
-          // state.pageKey is the route pattern (e.g. /services/:id). Using the
-          // concrete URI keeps stacked pushes of the same pattern unique.
-          final key = ValueKey<String>(state.uri.toString());
+          // Prefer go_router's pageKey: imperative pushes get a unique key, so
+          // stacking the same URI (or same pattern with different ids) is safe.
+          // URI keys collide on a second push of the same location.
           return repo.settings.flag('reduceMotion')
-              ? NoTransitionPage(key: key, child: page)
-              : MaterialPage(key: key, child: page);
+              ? NoTransitionPage(key: state.pageKey, child: page)
+              : MaterialPage(key: state.pageKey, child: page);
         },
       );
   Widget draftReview(String draftId) {

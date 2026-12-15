@@ -54,6 +54,9 @@ void main() {
         final previous = repo.all('conversation').last.id;
         await go(tester, '/demo');
         await tester.runAsync(() => repo.reset(confirmed: true));
+        // Reset reloads seed settings (reduceMotion: false); restore the
+        // mountApp convention so AssistantPresence does not block settle.
+        await tester.runAsync(() => repo.configure({'reduceMotion': true}));
         await settle(tester);
         expect(repo.all('conversation'), isEmpty);
         await go(tester, '/assistant');

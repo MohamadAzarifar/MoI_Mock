@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/app_providers.dart';
 import '../../../app/navigation.dart';
+import '../../../core/design_system/assistant_presence.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/floating_app_bar.dart';
 import '../../../core/design_system/theme.dart';
@@ -108,6 +109,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       failedInput = message;
     });
     try {
+      // Hold thinking presence long enough to read the character.
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+      if (!mounted) return;
       await LocalAssistantEngine(
         ref.read(repositoryProvider),
       ).handleTurn(conversationId!, message);
@@ -316,10 +320,11 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                   children: [
                   if (messages.isEmpty) ...[
                     const SizedBox(height: 32),
-                    Icon(
-                      Symbols.auto_awesome_rounded,
-                      size: 48,
-                      color: scheme.primary,
+                    const Center(
+                      child: AssistantPresence(
+                        size: 72,
+                        state: AssistantPresenceState.idle,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -421,11 +426,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(
-                                Symbols.more_horiz_rounded,
-                                size: 20,
-                                color: scheme.primary,
-                                weight: 400,
+                              const AssistantPresence(
+                                size: 28,
+                                state: AssistantPresenceState.thinking,
+                                excludeSemantics: true,
                               ),
                               const SizedBox(width: 8),
                               Text(
