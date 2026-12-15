@@ -38,7 +38,7 @@ abstract final class L {
   static const message037 = "بازگشت به خانه";
   static const message038 = "خدمات";
   static const message039 = "کارتابل";
-  static const message040 = "منطقه من";
+  static const message040 = "منطقه";
   static const message041 = "دستیار";
   static const message042 = "پروفایل و تنظیمات";
   static const message043 = "اعلان‌ها";

@@ -325,7 +325,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/app/router.dart
   ///
   /// In fa, this message translates to:
-  /// **'منطقه من'**
+  /// **'منطقه'**
   String get message040;
 
   /// UI and local simulator: lib/app/router.dart

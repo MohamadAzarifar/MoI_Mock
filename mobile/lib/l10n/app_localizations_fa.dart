@@ -124,7 +124,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message039 => 'کارتابل';
 
   @override
-  String get message040 => 'منطقه من';
+  String get message040 => 'منطقه';
 
   @override
   String get message041 => 'دستیار';

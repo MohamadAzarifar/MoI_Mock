@@ -181,6 +181,7 @@ class _AreaScreenState extends State<AreaScreen> {
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'area',
     builder: (repo) => PageFrame(
+      texture: PageTextureKind.noise,
       title: L.message155,
       subtitle: repo.name('region', repo.regionId),
       children: [

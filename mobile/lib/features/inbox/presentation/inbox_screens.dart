@@ -120,6 +120,7 @@ class _InboxScreenState extends State<InboxScreen> {
           (kindLabels[kind]!, () => setState(() => kind = 'all')),
       ];
       return PageFrame(
+        texture: PageTextureKind.noise,
         title: L.message262,
         subtitle: L.message263,
         children: [
