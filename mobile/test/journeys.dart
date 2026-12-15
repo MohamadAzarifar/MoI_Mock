@@ -257,8 +257,10 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     expect(find.text('کیف پول'), findsWidgets);
     expect(find.text('موجودی'), findsOneWidget);
     expect(repo.currentWallet!.number('balance'), 2500000);
-    expect(repo.unpaidFeeDrafts().any((d) => d.id == 'DRF-DEMO-000015'), isTrue);
-    await reveal(tester, find.textContaining('پرداخت‌های در انتظار'));
+    expect(
+      repo.unpaidFeeDrafts().any((d) => d.id == 'DRF-DEMO-000015'),
+      isTrue,
+    );
     await tapKey(tester, 'wallet-top-up');
     expect(find.text('شارژ کیف پول'), findsWidgets);
     await tapText(tester, L.message190(fa(100000)));

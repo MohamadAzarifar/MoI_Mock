@@ -29,7 +29,7 @@ class WalletScreen extends StatefulWidget {
 
 class _WalletScreenState extends State<WalletScreen> {
   String filter = 'all';
-  final unpaidKey = GlobalKey();
+  bool showAllHistory = false;
 
   @override
   Widget build(BuildContext context) => RepositoryGate(
@@ -40,15 +40,13 @@ class _WalletScreenState extends State<WalletScreen> {
       final payments = repo.all('payment').toList()
         ..sort((a, b) => b.text('createdAt').compareTo(a.text('createdAt')));
       final filtered = payments.where((p) {
-        final type = p.text('type').isEmpty ? 'fee' : p.text('type');
         return switch (filter) {
           'success' => p.status == 'success',
           'failed' => p.status == 'failed',
-          'topUp' => type == 'topUp',
-          'refund' => type == 'refund' || p.status == 'refunded',
           _ => true,
         };
       }).toList();
+      final visible = showAllHistory ? filtered : filtered.take(5).toList();
       final frozen = wallet?.status == 'frozen';
       return PageFrame(
         texture: PageTextureKind.noise,
@@ -58,56 +56,16 @@ class _WalletScreenState extends State<WalletScreen> {
             const EmptyState(message: L.message784)
           else ...[
             _BalanceCard(wallet: wallet),
-            if (frozen)
-              DemoLabel(text: L.message785, danger: true),
-            Wrap(
-              spacing: Brand.spaceSm,
-              runSpacing: Brand.spaceSm,
-              children: [
-                FilledButton.icon(
-                  key: const Key('wallet-top-up'),
-                  onPressed: frozen
-                      ? null
-                      : () => context.push('/wallet/top-up'),
-                  icon: const Icon(Symbols.add_rounded),
-                  label: const Text(L.message790),
-                ),
-                OutlinedButton.icon(
-                  key: const Key('wallet-unpaid'),
-                  onPressed: () {
-                    final ctx = unpaidKey.currentContext;
-                    if (ctx != null) {
-                      Scrollable.ensureVisible(
-                        ctx,
-                        duration: const Duration(milliseconds: 280),
-                        curve: Curves.easeOutCubic,
-                      );
-                    }
-                  },
-                  icon: const Icon(Symbols.priority_high_rounded),
-                  label: const Text(L.message791),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () => context.push('/help'),
-                  icon: const Icon(Symbols.help_rounded),
-                  label: const Text(L.message807),
-                ),
-              ],
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text(L.message812),
-              value: frozen,
-              onChanged: (v) => runAction(
-                context,
-                () => repo.setWalletFrozen(v),
-              ),
+            if (frozen) DemoLabel(text: L.message785, danger: true),
+            FilledButton.icon(
+              key: const Key('wallet-top-up'),
+              onPressed: frozen ? null : () => context.push('/wallet/top-up'),
+              icon: const Icon(Symbols.add_rounded),
+              label: const Text(L.message790),
             ),
           ],
-          SectionTitle(L.message792, key: unpaidKey),
-          if (unpaid.isEmpty)
-            const Text(L.message814)
-          else
+          if (unpaid.isNotEmpty) ...[
+            const SectionTitle(L.message792),
             for (final d in unpaid)
               InfoCard(
                 title: d.title,
@@ -121,22 +79,24 @@ class _WalletScreenState extends State<WalletScreen> {
                 color: Brand.warning,
                 onTap: () => context.push('/payments/${d.id}'),
               ),
+          ],
           const SectionTitle(L.message793),
           ChoiceStrip(
             values: const {
               'all': L.message794,
               'success': L.message030,
               'failed': L.message031,
-              'topUp': L.message790,
-              'refund': L.message795,
             },
             selected: filter,
-            onSelect: (v) => setState(() => filter = v),
+            onSelect: (v) => setState(() {
+              filter = v;
+              showAllHistory = false;
+            }),
           ),
           if (filtered.isEmpty)
             const EmptyState(message: L.message796)
-          else
-            for (final p in filtered)
+          else ...[
+            for (final p in visible)
               InfoCard(
                 title: p.text('title').isEmpty
                     ? walletTypeLabel(p.text('type'))
@@ -156,27 +116,13 @@ class _WalletScreenState extends State<WalletScreen> {
                   }
                 },
               ),
-          const SectionTitle(L.message807),
-          ExpansionTile(
-            key: const PageStorageKey('wallet-faq-topup'),
-            title: const Text(L.message808),
-            children: const [
-              Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(L.message809),
+            if (!showAllHistory && filtered.length > 5)
+              OutlinedButton(
+                key: const Key('wallet-history-more'),
+                onPressed: () => setState(() => showAllHistory = true),
+                child: const Text(L.message179),
               ),
-            ],
-          ),
-          ExpansionTile(
-            key: const PageStorageKey('wallet-faq-freeze'),
-            title: const Text(L.message810),
-            children: const [
-              Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(L.message811),
-              ),
-            ],
-          ),
+          ],
         ],
       );
     },
