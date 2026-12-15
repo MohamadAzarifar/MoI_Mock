@@ -8,7 +8,7 @@ import '../localization/catalog.dart';
 
 enum AssistantPresenceState { idle, thinking }
 
-/// Clay cloud character (Grok-studio style) used as the assistant's face.
+/// Orange clay squircle character (Grok-studio style) used as the assistant's face.
 class AssistantPresence extends StatefulWidget {
   const AssistantPresence({
     super.key,
@@ -29,28 +29,35 @@ class AssistantPresence extends StatefulWidget {
 
 class _AssistantPresenceState extends State<AssistantPresence>
     with TickerProviderStateMixin {
-  late final AnimationController _breathe;
+  static const _fidgetPx = 4.0;
+
+  late final AnimationController _move;
   late final AnimationController _blink;
   late final Listenable _tick;
   final _rng = math.Random();
-  Timer? _blinkWait;
-  var _doublePending = false;
 
-  Duration get _breathePeriod =>
-      widget.state == AssistantPresenceState.thinking
-      ? const Duration(milliseconds: 900)
-      : const Duration(milliseconds: 2400);
+  Timer? _blinkWait;
+  Timer? _fidgetWait;
+  /// Extra blinks queued after the current one (1 = double, 2 = triple).
+  var _blinksRemaining = 0;
+
+  Offset _fromOffset = Offset.zero;
+  Offset _toOffset = Offset.zero;
+  double _fromAngle = 0;
+  double _toAngle = 0;
 
   @override
   void initState() {
     super.initState();
-    _breathe = AnimationController(vsync: this, duration: _breathePeriod);
-    // Full lid close + open in one shot (Grok-style).
+    _move = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    )..addStatusListener(_onMoveStatus);
     _blink = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 280),
     )..addStatusListener(_onBlinkStatus);
-    _tick = Listenable.merge([_breathe, _blink]);
+    _tick = Listenable.merge([_move, _blink]);
   }
 
   @override
@@ -63,18 +70,25 @@ class _AssistantPresenceState extends State<AssistantPresence>
   void didUpdateWidget(covariant AssistantPresence oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.state != widget.state) {
-      _breathe.duration = _breathePeriod;
       _syncMotion();
     }
+  }
+
+  void _onMoveStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed || !mounted) return;
+    _fromOffset = _toOffset;
+    _fromAngle = _toAngle;
+    _move.value = 0;
+    _scheduleNextFidget();
   }
 
   void _onBlinkStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed || !mounted) return;
     _blink.value = 0;
-    if (_doublePending) {
-      _doublePending = false;
+    if (_blinksRemaining > 0) {
+      _blinksRemaining--;
       _blinkWait?.cancel();
-      _blinkWait = Timer(const Duration(milliseconds: 110), () {
+      _blinkWait = Timer(const Duration(milliseconds: 90), () {
         if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
         _blink.forward(from: 0);
       });
@@ -87,63 +101,111 @@ class _AssistantPresenceState extends State<AssistantPresence>
     final disable = MediaQuery.disableAnimationsOf(context);
     _blinkWait?.cancel();
     _blinkWait = null;
+    _fidgetWait?.cancel();
+    _fidgetWait = null;
     if (disable) {
-      _breathe.stop();
-      _breathe.value = 0;
+      _move.stop();
+      _move.value = 0;
       _blink.stop();
       _blink.value = 0;
-      _doublePending = false;
+      _blinksRemaining = 0;
+      _fromOffset = Offset.zero;
+      _toOffset = Offset.zero;
+      _fromAngle = 0;
+      _toAngle = 0;
       return;
     }
-    if (!_breathe.isAnimating) {
-      _breathe.repeat();
+    if (!_move.isAnimating && _fidgetWait == null) {
+      _scheduleNextFidget(initial: true);
     }
     if (!_blink.isAnimating) {
       _scheduleNextBlink();
     }
   }
 
+  void _scheduleNextFidget({bool initial = false}) {
+    _fidgetWait?.cancel();
+    if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+    // First move soon so the character isn't frozen on open; then 3–6s gaps.
+    final gapMs = initial
+        ? 400 + _rng.nextInt(700)
+        : 3000 + _rng.nextInt(3001);
+    _fidgetWait = Timer(Duration(milliseconds: gapMs), _startFidget);
+  }
+
+  void _startFidget() {
+    if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+    _fromOffset = _currentOffset;
+    _fromAngle = _currentAngle;
+
+    final dir = _rng.nextDouble() * math.pi * 2;
+    _toOffset = Offset(math.cos(dir) * _fidgetPx, math.sin(dir) * _fidgetPx);
+
+    if (_rng.nextDouble() < 1 / 3) {
+      final deg = 4.0 + _rng.nextDouble() * 4.0; // 4°–8°
+      _toAngle = (_rng.nextBool() ? 1 : -1) * deg * math.pi / 180;
+    } else {
+      _toAngle = 0;
+    }
+
+    _move
+      ..duration = Duration(milliseconds: 420 + _rng.nextInt(181))
+      ..forward(from: 0);
+  }
+
+  double get _moveT => Curves.easeInOut.transform(_move.value);
+
+  Offset get _currentOffset => Offset.lerp(_fromOffset, _toOffset, _moveT)!;
+
+  double get _currentAngle =>
+      ui.lerpDouble(_fromAngle, _toAngle, _moveT) ?? 0;
+
   void _scheduleNextBlink() {
     _blinkWait?.cancel();
     if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
-    // Idle ~3–4.6s; thinking a bit more often. Rare double-blink.
     final thinking = widget.state == AssistantPresenceState.thinking;
+    // Idle 1.2–2.8s; thinking 0.9–2.0s — blinks carry the aliveness.
     final gapMs = thinking
-        ? 1800 + _rng.nextInt(1400)
-        : 2800 + _rng.nextInt(1800);
+        ? 900 + _rng.nextInt(1101)
+        : 1200 + _rng.nextInt(1601);
     _blinkWait = Timer(Duration(milliseconds: gapMs), () {
       if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
-      _doublePending = _rng.nextDouble() < 0.22;
+      final roll = _rng.nextDouble();
+      // ~12% triple, ~40% double, else single.
+      _blinksRemaining = roll < 0.12 ? 2 : (roll < 0.52 ? 1 : 0);
       _blink.forward(from: 0);
     });
   }
 
-  /// 1 = fully open, ~0.06 = nearly closed lid line.
+  /// 1 = fully open, ~0.02 = deep closed lid line.
   double get _eyeOpen {
     final v = _blink.value;
     if (v <= 0) return 1;
-    // Fast ease-in close, softer ease-out open (studio feel).
-    if (v <= 0.4) {
-      final t = Curves.easeInCubic.transform(v / 0.4);
-      return 1 - t * 0.94;
+    // Longer closed dwell in the middle of the curve.
+    if (v <= 0.35) {
+      final t = Curves.easeInCubic.transform(v / 0.35);
+      return 1 - t * 0.98;
     }
-    final t = Curves.easeOutCubic.transform((v - 0.4) / 0.6);
-    return 0.06 + t * 0.94;
+    if (v <= 0.55) {
+      return 0.02;
+    }
+    final t = Curves.easeOutCubic.transform((v - 0.55) / 0.45);
+    return 0.02 + t * 0.98;
   }
 
   @override
   void dispose() {
     _blinkWait?.cancel();
+    _fidgetWait?.cancel();
+    _move.removeStatusListener(_onMoveStatus);
     _blink.removeStatusListener(_onBlinkStatus);
-    _breathe.dispose();
+    _move.dispose();
     _blink.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final body = SizedBox(
       width: widget.size,
       height: widget.size,
@@ -152,12 +214,9 @@ class _AssistantPresenceState extends State<AssistantPresence>
         builder: (context, _) {
           return CustomPaint(
             painter: _PresencePainter(
-              t: _breathe.value,
+              drift: _currentOffset,
+              angle: _currentAngle,
               eyeOpen: _eyeOpen,
-              thinking: widget.state == AssistantPresenceState.thinking,
-              dark: dark,
-              primary: scheme.primary,
-              secondary: scheme.secondary,
             ),
           );
         },
@@ -172,61 +231,47 @@ class _AssistantPresenceState extends State<AssistantPresence>
 
 class _PresencePainter extends CustomPainter {
   _PresencePainter({
-    required this.t,
+    required this.drift,
+    required this.angle,
     required this.eyeOpen,
-    required this.thinking,
-    required this.dark,
-    required this.primary,
-    required this.secondary,
   });
 
-  final double t;
+  final Offset drift;
+  final double angle;
   final double eyeOpen;
-  final bool thinking;
-  final bool dark;
-  final Color primary;
-  final Color secondary;
+
+  // Matte orange clay — matched to the studio squircle sample.
+  static const _clayLight = Color(0xFFF6C98A);
+  static const _clayMid = Color(0xFFE89A4A);
+  static const _clayDeep = Color(0xFFC56E2E);
+  static const _eye = Color(0xFF141414);
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.shortestSide / 2;
 
-    final breathe = math.sin(t * math.pi * 2);
-    final scale = 1 + (thinking ? 0.04 : 0.025) * breathe;
-    final bob = thinking ? breathe * radius * 0.05 : 0.0;
-
     canvas.save();
-    canvas.translate(center.dx, center.dy + bob);
-    canvas.scale(scale);
+    canvas.translate(center.dx + drift.dx, center.dy + drift.dy);
+    canvas.rotate(angle);
 
-    final bodyPath = _cloudPath(radius, t, thinking);
+    final bodyPath = _squirclePath(radius);
 
     canvas.drawPath(
-      bodyPath.shift(Offset(0, radius * 0.08)),
+      bodyPath.shift(Offset(0, radius * 0.07)),
       Paint()
-        ..color = (dark ? Colors.black : primary).withValues(alpha: 0.16)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.14),
+        ..color = const Color(0xFF8B4510).withValues(alpha: 0.22)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.16),
     );
-
-    final clayLight = dark
-        ? Color.lerp(const Color(0xFF3A3F48), secondary, 0.12)!
-        : const Color(0xFFF7F5F1);
-    final clayMid = dark
-        ? Color.lerp(const Color(0xFF2A3038), primary, 0.18)!
-        : Color.lerp(const Color(0xFFE4E1DB), secondary, 0.08)!;
-    final clayDeep = dark
-        ? Color.lerp(const Color(0xFF171C24), primary, 0.22)!
-        : Color.lerp(const Color(0xFFB8B4AD), primary, 0.12)!;
 
     canvas.drawPath(
       bodyPath,
       Paint()
         ..shader = ui.Gradient.radial(
-          Offset(-radius * 0.28, -radius * 0.35),
-          radius * 1.35,
-          [clayLight, clayMid, clayDeep],
-          const [0.0, 0.55, 1.0],
+          Offset(-radius * 0.32, -radius * 0.38),
+          radius * 1.45,
+          const [_clayLight, _clayMid, _clayDeep],
+          const [0.0, 0.48, 1.0],
         ),
     );
 
@@ -234,11 +279,11 @@ class _PresencePainter extends CustomPainter {
     canvas.clipPath(bodyPath);
     canvas.drawOval(
       Rect.fromCenter(
-        center: Offset(-radius * 0.2, -radius * 0.28),
-        width: radius * 0.7,
-        height: radius * 0.38,
+        center: Offset(-radius * 0.22, -radius * 0.3),
+        width: radius * 0.75,
+        height: radius * 0.42,
       ),
-      Paint()..color = Colors.white.withValues(alpha: dark ? 0.1 : 0.22),
+      Paint()..color = Colors.white.withValues(alpha: 0.28),
     );
     canvas.restore();
 
@@ -246,47 +291,32 @@ class _PresencePainter extends CustomPainter {
     canvas.restore();
   }
 
-  Path _cloudPath(double radius, double t, bool thinking) {
-    final wobble = (thinking ? 0.035 : 0.02) * math.sin(t * math.pi * 2);
-    final r = radius * (0.92 + wobble);
-
-    Path oval(Offset c, double w, double h) => Path()
-      ..addOval(Rect.fromCenter(center: c, width: w, height: h));
-
-    var path = oval(Offset(0, r * 0.18), r * 1.72, r * 1.05);
-    path = Path.combine(
-      PathOperation.union,
-      path,
-      oval(Offset(-r * 0.48, -r * 0.08), r * 0.98, r * 0.95),
+  Path _squirclePath(double radius) {
+    final side = radius * 2 * 0.9;
+    final corner = side * 0.38;
+    return Path()..addRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset.zero, width: side, height: side),
+        Radius.circular(corner),
+      ),
     );
-    path = Path.combine(
-      PathOperation.union,
-      path,
-      oval(Offset(r * 0.42, -r * 0.12), r * 1.08, r * 1.02),
-    );
-    path = Path.combine(
-      PathOperation.union,
-      path,
-      oval(Offset(0.02 * r, -r * 0.42), r * 0.92, r * 0.88),
-    );
-    return path;
   }
 
   void _paintEyes(Canvas canvas, double radius) {
-    final eyePaint = Paint()
-      ..color = dark ? const Color(0xFF0B0C0E) : const Color(0xFF1A1B1F);
-
-    // Capsule eyes; lid blink = vertical scale (studio-style), not fade.
-    final eyeW = radius * 0.2;
-    final eyeH = radius * 0.26;
-    final eyeY = -radius * 0.12;
-    final eyeSpread = radius * 0.22;
-    final open = eyeOpen.clamp(0.06, 1.0);
+    final eyePaint = Paint()..color = _eye;
+    // Focused almond: mid spacing, open height, light tilt — alert, not vacant.
+    final eyeW = radius * 0.155;
+    final eyeH = radius * 0.36;
+    final eyeY = -radius * 0.06;
+    final eyeSpread = radius * 0.26;
+    final open = eyeOpen.clamp(0.02, 1.0);
+    const tilt = 0.16;
 
     for (final side in [-1.0, 1.0]) {
       final c = Offset(side * eyeSpread, eyeY);
       canvas.save();
       canvas.translate(c.dx, c.dy);
+      canvas.rotate(side * tilt);
       canvas.scale(1.0, open);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
@@ -301,10 +331,7 @@ class _PresencePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PresencePainter oldDelegate) =>
-      oldDelegate.t != t ||
-      oldDelegate.eyeOpen != eyeOpen ||
-      oldDelegate.thinking != thinking ||
-      oldDelegate.dark != dark ||
-      oldDelegate.primary != primary ||
-      oldDelegate.secondary != secondary;
+      oldDelegate.drift != drift ||
+      oldDelegate.angle != angle ||
+      oldDelegate.eyeOpen != eyeOpen;
 }

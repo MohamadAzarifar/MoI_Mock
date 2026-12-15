@@ -223,18 +223,22 @@ class FloatingGlassPill extends StatelessWidget {
 class FloatingCircleButton extends StatelessWidget {
   const FloatingCircleButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.child,
     required this.tooltip,
     required this.onTap,
-  });
+  }) : assert(icon != null || child != null);
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? child;
   final String tooltip;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
+    final content =
+        child ?? Icon(icon!, size: 24, color: color, weight: 400);
     return Tooltip(
       message: tooltip,
       child: FloatingGlassSurface(
@@ -246,7 +250,7 @@ class FloatingCircleButton extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Center(child: Icon(icon, size: 24, color: color, weight: 400)),
+          child: Center(child: content),
         ),
       ),
     );
@@ -329,20 +333,15 @@ class FloatingShellAppBar extends StatelessWidget {
         height: FloatingChromeMetrics.circleSize,
         child: Row(
           children: [
-            FloatingCircleButton(
-              icon: Symbols.person_rounded,
-              tooltip: L.message042,
-              onTap: onProfile,
-            ),
-            const Spacer(),
+            // RTL: first = visual right (tools), last = visual left (presence).
             FloatingGlassPill(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   FloatingChromeIconButton(
-                    icon: Symbols.search_rounded,
-                    tooltip: L.message171,
-                    onTap: onSearch,
+                    icon: Symbols.person_rounded,
+                    tooltip: L.message042,
+                    onTap: onProfile,
                   ),
                   FloatingChromeIconButton(
                     icon: Symbols.notifications_rounded,
@@ -351,15 +350,30 @@ class FloatingShellAppBar extends StatelessWidget {
                     badgeCount: notificationCount,
                   ),
                   FloatingChromeIconButton(
-                    tooltip: L.message041,
-                    onTap: onAssistant,
-                    child: const AssistantPresence(
-                      size: 24,
+                    icon: Symbols.search_rounded,
+                    tooltip: L.message171,
+                    onTap: onSearch,
+                  ),
+                ],
+              ),
+            ),
+            const Spacer(),
+            Tooltip(
+              message: L.message041,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onAssistant,
+                child: const SizedBox(
+                  width: FloatingChromeMetrics.circleSize,
+                  height: FloatingChromeMetrics.circleSize,
+                  child: Center(
+                    child: AssistantPresence(
+                      size: 40,
                       state: AssistantPresenceState.idle,
                       excludeSemantics: true,
                     ),
                   ),
-                ],
+                ),
               ),
             ),
           ],
