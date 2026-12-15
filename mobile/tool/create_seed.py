@@ -8,7 +8,7 @@ files={}
 def add(file, kind, id, **data):
     files.setdefault(file,[]).append(dict(kind=kind,id=id,isDemo=True,createdAt=date(),updatedAt=date(),**data))
 u='USR-DEMO-001'; v='USR-DEMO-002'; r='TEH-CITY-D06'; r2='TEH-CITY-D02'; r3='ISF-CITY-D01'; a='AUTH-TEH-MUN-D06'
-add('citizens','settings','app',seedVersion=5,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
+add('citizens','settings','app',seedVersion=7,userId='',onboarded=False,clockOffset=0,theme='system',textScale=1.0,highContrast=False,reduceMotion=False,latency=0,forcedError='',paymentFails=False,scenario='J-03',scenarioStep=0,sequence=300,searchHistory=[])
 for id,name,region in [(u,'محمد رضایی',r),(v,'سارا احمدی',r2)]: add('citizens','profile',id,title=name,firstName=name.split()[0],residenceRegionId=region,regionId=region,interests=['خدمات محلی'],notifications=True)
 for id,title,level,parent in [('IR','ایران','country',''),('TEH','استان تهران','province','IR'),('TEH-COUNTY','شهرستان تهران','county','TEH'),('TEH-CITY','شهر تهران','city','TEH-COUNTY'),(r,'تهران، منطقه ۶','urbanDistrict','TEH-CITY'),(r2,'تهران، منطقه ۲','urbanDistrict','TEH-CITY'),('ISF','استان اصفهان','province','IR'),('ISF-COUNTY','شهرستان اصفهان','county','ISF'),('ISF-CITY','شهر اصفهان','city','ISF-COUNTY'),(r3,'اصفهان، منطقه ۱','urbanDistrict','ISF-CITY')]: add('regions','region',id,title=title,level=level,parentId=parent)
 for id,title,region in [(a,'شهرداری منطقه ۶',r),('AUTH-TEH-MUN-D02','شهرداری منطقه ۲',r2),('AUTH-ISF-MUN-D01','مدیریت محلی اصفهان',r3),('AUTH-COUNTY','فرمانداری',''),('AUTH-CENTER','مرکز خدمات شهروندی',''),('AUTH-UNKNOWN','مرجع نیازمند بررسی انسانی','')]: add('authorities','authority',id,title=title,regionId=region,isVerified=False,description='مثال مفهومی مسئولیت؛ بدون اتصال یا تأیید رسمی')
@@ -92,7 +92,7 @@ moi_ids=['SRV-002','SRV-015']+[f'SRV-{i:03}' for i in range(16,66)]
 assert len(moi_ids)==52
 for n,(sid,(domain,title)) in enumerate(zip(moi_ids,moi)):
  if sid=='SRV-002':
-  add_service(sid,title,domain,'native','apply',fee=250000,schema='ngoRegister',popularity=98-n,duration='زمان تقریبی: ۱۲ دقیقه',requirements=['اطلاعات هویت و نام‌های پیشنهادی سمن','موضوع، حوزه و محور فعالیت','محل دفتر و راه‌های ارتباطی','مفاد اساسنامه و ساختار هیئت مدیره','پرداخت هزینه نمایشی و بازبینی نهایی'],documents=['بدون پیوست در نسخه نمایشی'])
+  add_service(sid,title,domain,'native','apply',fee=250000,schema='ngoRegister',popularity=98-n,duration='زمان تقریبی: ۱۲ دقیقه',requirements=['اطلاعات هویت و نام‌های پیشنهادی سمن','موضوع، حوزه و محور فعالیت','محل دفتر و راه‌های ارتباطی','مفاد اساسنامه و ساختار هیئت مدیره','پرداخت هزینه نمایشی و بازبینی نهایی'],documents=['بدون پیوست در نسخه'])
  elif sid=='SRV-015':
   add_service(sid,title,domain,'native','apply',fee=150000,popularity=98-n)
  else:
@@ -103,11 +103,41 @@ for id,fields in [('application',[('title','عنوان درخواست',True,3),(
 for region,auth in [(r,a),(r2,'AUTH-TEH-MUN-D02'),(r3,'AUTH-ISF-MUN-D01')]:
  for cat in ['waste_collection','lighting','road','obstruction','green_space']:
   add('authorities','rule',f'DEMO-RULE-{cat}-{region}',category=cat,regionId=region,authorityId=auth,priority=100,version=1,explanation='موضوع در گروه خدمات شهری و منطقه انتخابی قرار می‌گیرد؛ این پیشنهاد تعیین صلاحیت قانونی نیست.')
-case_data=[('CASE-DEMO-000218','گزارش مشکل جمع‌آوری پسماند','submitted','localIssue',u,r),('CASE-DEMO-000112','درخواست اطلاعات خدمات محلی','actionRequired','serviceApplication',u,r),('CASE-DEMO-000097','پرسش درباره فضای سبز محله','resolved','serviceApplication',u,r),('CASE-DEMO-000083','پیشنهاد مسیر پیاده‌روی','underReview','suggestion',u,r),('CASE-DEMO-000084','پیشنهاد کتابخانه محله','underReview','suggestion',v,r2)]
+ref=lambda group,code: {'group':group,'code':code}
+ngo_case_values={
+ 'organization':ref('NGOTYPE','NGOTYPE01'),
+ 'activityAxis':ref('NGOAXIS','NGOAXIS02'),
+ 'activityField':ref('NGOAREA','NGOAREA07'),
+ 'activitySubject':ref('NGOSUBJECT','NGOSUBJECT037'),
+ 'scope':ref('SCOPE','SCOPE01'),
+ 'boardType':ref('MANAGETYPE','MANAGETYPE01'),
+ 'ngoName1':'انجمن یاران محله فاطمی',
+ 'ngoName2':'کانون مشارکت محلی فاطمی',
+ 'ngoName3':'انجمن فرهنگ شهروندی منطقه ۶',
+ 'ngoObjective':'ارتقای فرهنگ شهروندی و مشارکت محلی در منطقه ۶ تهران از طریق کارگاه‌های آموزشی و نشست‌های محله.',
+ 'ngoExecutive':'اجرای کارگاه‌های فصلی فرهنگ شهروندی، تشکیل کارگروه محله و انتشار راهنمای مشارکت محلی.',
+ 'ngoReason':'کمبود آموزش‌های کاربردی فرهنگ شهروندی و نبود نهاد محلی پایدار برای پیگیری پیشنهادهای اهالی محله فاطمی.',
+ 'permanentAddress':'تهران، منطقه ۶، خیابان فاطمی، کوچه سرو، پلاک ۱۲',
+ 'NGOphnumber':'02188990011',
+ 'ngoFax':'02188990012',
+ 'NGOmail':'fatemi.yaran@example.com',
+ 'poBox':'1415735841',
+ 'membershipList':[ref('NGO_membershipType','official'),ref('NGO_membershipType','honorary')],
+ 'finSourceList':[ref('NGO_finSourceType','peopleDonation'),ref('NGO_finSourceType','membershipPayment')],
+}
+case_data=[('CASE-DEMO-000218','گزارش مشکل جمع‌آوری پسماند','submitted','localIssue',u,r),('CASE-DEMO-000112','انجمن یاران محله فاطمی','actionRequired','ngoRegister',u,r),('CASE-DEMO-000097','پرسش درباره فضای سبز محله','resolved','serviceApplication',u,r),('CASE-DEMO-000083','پیشنهاد مسیر پیاده‌روی','underReview','suggestion',u,r),('CASE-DEMO-000084','پیشنهاد کتابخانه محله','underReview','suggestion',v,r2)]
 for cid,title,status,typ,owner,region in case_data:
- add('cases','case',cid,ownerId=owner,title=title,status=status,caseType=typ,regionId=region,authorityId=a if region==r else 'AUTH-TEH-MUN-D02',serviceId='SRV-001' if typ=='localIssue' else 'SRV-002',description='این شرح برای نمایش مسیر ثبت و پیگیری درخواست شهروند است.',location='خیابان فاطمی، نزدیک تقاطع کارگر',actionDescription='تکمیل توضیحات درخواست' if status=='actionRequired' else '',attachments=[],issueId='ISS-DEMO-000218' if typ=='localIssue' else '')
+ auth='AUTH-CENTER' if typ=='ngoRegister' else (a if region==r else 'AUTH-TEH-MUN-D02')
+ sid='SRV-001' if typ=='localIssue' else 'SRV-002'
+ fields=dict(ownerId=owner,title=title,status=status,caseType=typ,regionId=region,authorityId=auth,serviceId=sid,description='این شرح برای نمایش مسیر ثبت و پیگیری درخواست شهروند است.',location='خیابان فاطمی، نزدیک تقاطع کارگر',actionDescription='تکمیل توضیحات درخواست' if status=='actionRequired' else '',attachments=[],issueId='ISS-DEMO-000218' if typ=='localIssue' else '')
+ if typ=='ngoRegister':
+  fields.update(description=ngo_case_values['ngoReason'],location=ngo_case_values['permanentAddress'],actionDescription='تکمیل تمایز نام‌های پیشنهادی و توضیح دقیق‌تر شیوه اجرای فعالیت‌های فرهنگ شهروندی',fee=250000,trackNumber='0021000112',ngoValues=ngo_case_values)
+ add('cases','case',cid,**fields)
  history=['submitted'] if status=='submitted' else ['submitted','underReview',status] if status!='underReview' else ['submitted','underReview']
- for n,st in enumerate(history): add('cases','event',f'EVT-{cid}-{n}',caseId=cid,ownerId=owner,status=st,type='SeedEvent',message='رویداد رسیدگی',authorityId=a,occurredAt=date(-3+n))
+ ngo_msgs={'submitted':'درخواست صدور پروانه تأسیس سمن ثبت شد.','underReview':'پرونده برای بررسی نام‌های پیشنهادی، حوزه و محور فعالیت ارجاع شد.','actionRequired':'برای ادامه رسیدگی، توضیح تکمیلی درباره تمایز نام‌های پیشنهادی و شیوه اجرا لازم است.'}
+ for n,st in enumerate(history):
+  msg=ngo_msgs.get(st,'رویداد رسیدگی') if typ=='ngoRegister' else 'رویداد رسیدگی'
+  add('cases','event',f'EVT-{cid}-{n}',caseId=cid,ownerId=owner,status=st,type='SeedEvent',message=msg,authorityId=auth,occurredAt=date(-3+n))
 add('cases','issue','ISS-DEMO-000218',ownerId=u,caseId='CASE-DEMO-000218',category='waste_collection',description='چند روز است پسماند محله جمع‌آوری نشده است.',regionId=r,location='تهران، منطقه ۶، خیابان فاطمی، نزدیک تقاطع کارگر',authorityId=a,mapX=0.45,mapY=0.55,attachments=[])
 add('cases','draft','DRF-DEMO-000001',ownerId=u,serviceId='SRV-016',schemaId='application',title='پرسش درباره خدمات محله',description='درباره خدمات محلی اطلاعات بیشتری می‌خواهم.',regionId=r,status='draft',step=1,attachments=[],idempotencyKey='DRF-DEMO-000001',caseType='serviceApplication')
 for i in range(6):
@@ -123,7 +153,7 @@ for i,(question,region,end) in enumerate([('اولویت بهبود محله ش�
 add('civic','vote','VOTE-SEED',ownerId=u,pollId='POLL-003',option=1)
 for i,owner,case in [(1,u,'CASE-DEMO-000083'),(2,v,'CASE-DEMO-000084')]: add('civic','suggestion',f'SUG-{i:03}',ownerId=owner,caseId=case,title='پیشنهاد مسیر پیاده‌روی' if i==1 else 'پیشنهاد کتابخانه محله',description='پیشنهاد برای بهبود دسترسی شهروندان',regionId=r if i==1 else r2)
 for i in [1,2]: add('civic','campaign',f'VOL-{i:03}',title='همراهان سبز محله' if i==1 else 'کتاب‌یاران محله',regionId=r,capacity=10,registered=2 if i==1 else 10,status='active' if i==1 else 'full',startsAt=date(4),publisher='خانه محله',conditions='ثبت علاقه‌مندی بدون تعهد واقعی؛ اطلاعات تماس واقعی لازم نیست.',description='هیچ فردی به فعالیت واقعی متصل نمی‌شود.')
-for i,(title,target) in enumerate([('اطلاعات تکمیلی لازم است','/inbox/CASE-DEMO-000112'),('گزارش ثبت شد','/inbox/CASE-DEMO-000218'),('نوبت تأیید شد','/appointments'),('نشست محله','/area/notices/NOTICE-001'),('تمرین اطلاع‌رسانی محله','/safety/alerts/ALERT-001')],1): add('notices','notification',f'NTF-{i:03}',ownerId=u,title=title,body='برای مشاهده اطلاعات وارد جزئیات شوید.',target=target,isRead=i>3,type='sample',publisher='مرکز اعلان محلی')
+for i,(title,body,target) in enumerate([('تکمیل اطلاعات پرونده سمن','مرکز خدمات شهروندی برای ادامه صدور پروانه تأسیس، توضیحات تکمیلی درخواست کرده است.','/inbox/CASE-DEMO-000112'),('گزارش ثبت شد','برای مشاهده اطلاعات وارد جزئیات شوید.','/inbox/CASE-DEMO-000218'),('نوبت تأیید شد','برای مشاهده اطلاعات وارد جزئیات شوید.','/appointments'),('نشست محله','برای مشاهده اطلاعات وارد جزئیات شوید.','/area/notices/NOTICE-001'),('تمرین اطلاع‌رسانی محله','برای مشاهده اطلاعات وارد جزئیات شوید.','/safety/alerts/ALERT-001')],1): add('notices','notification',f'NTF-{i:03}',ownerId=u,title=title,body=body,target=target,isRead=i>3,type='sample',publisher='مرکز اعلان محلی')
 for i,(topic,title,body) in enumerate([
  ('elections','اطلاعات انتخابات','این محتوا تقویم، حوزه، مرکز اخذ رأی یا مقررات معتبر انتخابات نیست. برای اطلاعات واقعی، اطلاعیه مرجع رسمی را بررسی کنید. این بخش فقط مراحل یافتن عنوان، ناشر و تاریخ اعتبار اطلاعیه را آموزش می‌دهد.'),
  ('organizations','تشکل‌ها و احزاب','در فرایند، ابتدا عنوان درخواست و مرجع بررسی مشخص می‌شود؛ سپس مدارک فرضی بازبینی می‌شوند. این متن بیان مقررات معتبر یا تأیید صلاحیت نیست.'),
@@ -140,4 +170,4 @@ for i,(title,subtitle,destination,color,details) in enumerate([
  ('انجمن‌های اقلیت‌های دینی','پروانه فعالیت و مجوز دفاتر و شعب','/services/category/religiousMinorities','ink',['پروانه فعالیت','مجوز دفتر و شعبه','پیگیری درخواست']),
 ],1): add('banners','banner',f'BANNER-{i:03}',title=title,subtitle=subtitle,destination=destination,color=color,details=details,sortOrder=i)
 for name,data in files.items(): (root/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-(root/'seed_manifest.json').write_text(json.dumps(dict(version=5,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')
+(root/'seed_manifest.json').write_text(json.dumps(dict(version=7,baseTime=date(),files=[f'{f}.json' for f in files]),ensure_ascii=False,indent=2)+'\n')

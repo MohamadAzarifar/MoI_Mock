@@ -39,17 +39,76 @@
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
     "ownerId": "USR-DEMO-001",
-    "title": "درخواست اطلاعات خدمات محلی",
+    "title": "انجمن یاران محله فاطمی",
     "status": "actionRequired",
-    "caseType": "serviceApplication",
+    "caseType": "ngoRegister",
     "regionId": "TEH-CITY-D06",
-    "authorityId": "AUTH-TEH-MUN-D06",
+    "authorityId": "AUTH-CENTER",
     "serviceId": "SRV-002",
-    "description": "این شرح برای نمایش مسیر ثبت و پیگیری درخواست شهروند است.",
-    "location": "خیابان فاطمی، نزدیک تقاطع کارگر",
-    "actionDescription": "تکمیل توضیحات درخواست",
+    "description": "کمبود آموزش‌های کاربردی فرهنگ شهروندی و نبود نهاد محلی پایدار برای پیگیری پیشنهادهای اهالی محله فاطمی.",
+    "location": "تهران، منطقه ۶، خیابان فاطمی، کوچه سرو، پلاک ۱۲",
+    "actionDescription": "تکمیل تمایز نام‌های پیشنهادی و توضیح دقیق‌تر شیوه اجرای فعالیت‌های فرهنگ شهروندی",
     "attachments": [],
-    "issueId": ""
+    "issueId": "",
+    "fee": 250000,
+    "trackNumber": "0021000112",
+    "ngoValues": {
+      "organization": {
+        "group": "NGOTYPE",
+        "code": "NGOTYPE01"
+      },
+      "activityAxis": {
+        "group": "NGOAXIS",
+        "code": "NGOAXIS02"
+      },
+      "activityField": {
+        "group": "NGOAREA",
+        "code": "NGOAREA07"
+      },
+      "activitySubject": {
+        "group": "NGOSUBJECT",
+        "code": "NGOSUBJECT037"
+      },
+      "scope": {
+        "group": "SCOPE",
+        "code": "SCOPE01"
+      },
+      "boardType": {
+        "group": "MANAGETYPE",
+        "code": "MANAGETYPE01"
+      },
+      "ngoName1": "انجمن یاران محله فاطمی",
+      "ngoName2": "کانون مشارکت محلی فاطمی",
+      "ngoName3": "انجمن فرهنگ شهروندی منطقه ۶",
+      "ngoObjective": "ارتقای فرهنگ شهروندی و مشارکت محلی در منطقه ۶ تهران از طریق کارگاه‌های آموزشی و نشست‌های محله.",
+      "ngoExecutive": "اجرای کارگاه‌های فصلی فرهنگ شهروندی، تشکیل کارگروه محله و انتشار راهنمای مشارکت محلی.",
+      "ngoReason": "کمبود آموزش‌های کاربردی فرهنگ شهروندی و نبود نهاد محلی پایدار برای پیگیری پیشنهادهای اهالی محله فاطمی.",
+      "permanentAddress": "تهران، منطقه ۶، خیابان فاطمی، کوچه سرو، پلاک ۱۲",
+      "NGOphnumber": "02188990011",
+      "ngoFax": "02188990012",
+      "NGOmail": "fatemi.yaran@example.com",
+      "poBox": "1415735841",
+      "membershipList": [
+        {
+          "group": "NGO_membershipType",
+          "code": "official"
+        },
+        {
+          "group": "NGO_membershipType",
+          "code": "honorary"
+        }
+      ],
+      "finSourceList": [
+        {
+          "group": "NGO_finSourceType",
+          "code": "peopleDonation"
+        },
+        {
+          "group": "NGO_finSourceType",
+          "code": "membershipPayment"
+        }
+      ]
+    }
   },
   {
     "kind": "event",
@@ -61,8 +120,8 @@
     "ownerId": "USR-DEMO-001",
     "status": "submitted",
     "type": "SeedEvent",
-    "message": "رویداد رسیدگی",
-    "authorityId": "AUTH-TEH-MUN-D06",
+    "message": "درخواست صدور پروانه تأسیس سمن ثبت شد.",
+    "authorityId": "AUTH-CENTER",
     "occurredAt": "2026-11-14T05:30:00Z"
   },
   {
@@ -75,8 +134,8 @@
     "ownerId": "USR-DEMO-001",
     "status": "underReview",
     "type": "SeedEvent",
-    "message": "رویداد رسیدگی",
-    "authorityId": "AUTH-TEH-MUN-D06",
+    "message": "پرونده برای بررسی نام‌های پیشنهادی، حوزه و محور فعالیت ارجاع شد.",
+    "authorityId": "AUTH-CENTER",
     "occurredAt": "2026-11-15T05:30:00Z"
   },
   {
@@ -89,8 +148,8 @@
     "ownerId": "USR-DEMO-001",
     "status": "actionRequired",
     "type": "SeedEvent",
-    "message": "رویداد رسیدگی",
-    "authorityId": "AUTH-TEH-MUN-D06",
+    "message": "برای ادامه رسیدگی، توضیح تکمیلی درباره تمایز نام‌های پیشنهادی و شیوه اجرا لازم است.",
+    "authorityId": "AUTH-CENTER",
     "occurredAt": "2026-11-16T05:30:00Z"
   },
   {
@@ -231,7 +290,7 @@
     "status": "submitted",
     "type": "SeedEvent",
     "message": "رویداد رسیدگی",
-    "authorityId": "AUTH-TEH-MUN-D06",
+    "authorityId": "AUTH-TEH-MUN-D02",
     "occurredAt": "2026-11-14T05:30:00Z"
   },
   {
@@ -245,7 +304,7 @@
     "status": "underReview",
     "type": "SeedEvent",
     "message": "رویداد رسیدگی",
-    "authorityId": "AUTH-TEH-MUN-D06",
+    "authorityId": "AUTH-TEH-MUN-D02",
     "occurredAt": "2026-11-15T05:30:00Z"
   },
   {
