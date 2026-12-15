@@ -8,9 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 const _sizePx = 1024;
-const _bg = Color(0xFF05080F);
-const _accent = Color(0xFF00E5FF);
-const _highlight = Color(0xFFE6FFFF);
+const _bg = Color(0xFF023047);
+const _accent = Color(0xFF8ECAE6);
+const _highlight = Color(0xFF8ECAE6);
 // Adaptive / iOS safe-zone inset (splash painter uses 0.06).
 const _pad = 0.20;
 

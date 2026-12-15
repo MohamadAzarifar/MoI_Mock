@@ -108,7 +108,7 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       const Icon(
                         Symbols.auto_awesome_rounded,
-                        color: Color(0xFF8EE5DA),
+                        color: Brand.sky,
                       ),
                       const SizedBox(width: Brand.spaceMd),
                       Expanded(

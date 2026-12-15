@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 abstract final class Brand {
-  static const primary = Color(0xFF173B68);
-  static const teal = Color(0xFF0D9488);
-  static const page = Color(0xFFF6F8FB);
-  static const pageDark = Color(0xFF101D2B);
-  static const ink = Color(0xFF18283D);
+  static const primary = Color(0xFF023047);
+  static const teal = Color(0xFF219EBC);
+  static const sky = Color(0xFF8ECAE6);
+  static const accent = Color(0xFFFB8500);
+  static const page = Color(0xFFF0F7FA);
+  static const pageDark = Color(0xFF011F2C);
+  static const ink = Color(0xFF023047);
   static const success = Color(0xFF15803D);
-  static const warning = Color(0xFFB45309);
+  static const warning = Color(0xFFFFB703);
   static const danger = Color(0xFFB91C1C);
 
   /// Status / nav bar chrome matched to scaffold background.
@@ -56,7 +58,7 @@ class BrandTokens extends ThemeExtension<BrandTokens> {
 
   static const dark = BrandTokens(
     success: Color(0xFF4ADE80),
-    warning: Color(0xFFFBBF24),
+    warning: Color(0xFFFFB703),
     danger: Color(0xFFF87171),
     ink: Color(0xFFE8EEF7),
   );
@@ -93,8 +95,8 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
         brightness: dark ? Brightness.dark : Brightness.light,
         contrastLevel: highContrast ? 1 : 0,
       ).copyWith(
-        primary: dark ? const Color(0xFFA8CAFF) : Brand.primary,
-        secondary: dark ? const Color(0xFF70DBCE) : Brand.teal,
+        primary: dark ? Brand.sky : Brand.primary,
+        secondary: Brand.teal,
       );
   final scaffoldBackground = dark ? Brand.pageDark : Brand.page;
   final overlay = Brand.systemOverlay(dark: dark);

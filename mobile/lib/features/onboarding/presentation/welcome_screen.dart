@@ -283,7 +283,7 @@ class _WelcomeHero extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const ColoredBox(color: Color(0xFF05080F)),
+            const ColoredBox(color: Brand.primary),
             const Padding(
               padding: EdgeInsets.fromLTRB(
                 Brand.spaceLg,
@@ -299,9 +299,9 @@ class _WelcomeHero extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0x0005080F),
-                    Color(0x2205080F),
-                    Color(0xB3173B68),
+                    Color(0x00023047),
+                    Color(0x22023047),
+                    Color(0xB3023047),
                     Brand.primary,
                   ],
                   stops: [0, .5, .78, 1],
@@ -335,7 +335,7 @@ class _WelcomeHero extends StatelessWidget {
                     tagline,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: const Color(0xFF8EE5DA).withValues(alpha: .95),
+                      color: Brand.warning.withValues(alpha: .95),
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       height: 1.4,

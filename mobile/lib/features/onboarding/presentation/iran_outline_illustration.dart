@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/design_system/theme.dart';
 import '../../../core/localization/catalog.dart';
 
 /// Neon outline of Iran for the welcome hero — drawn, not a bitmap asset.
 class IranOutlineIllustration extends StatelessWidget {
   const IranOutlineIllustration({
     super.key,
-    this.color = const Color(0xFF00E5FF),
+    this.color = Brand.sky,
   });
 
   final Color color;
@@ -169,7 +170,7 @@ class _IranOutlinePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = const Color(0xFFE6FFFF)
+        ..color = Brand.sky
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round
         ..blendMode = BlendMode.plus,

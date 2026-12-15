@@ -9,7 +9,7 @@ import '../../../core/design_system/theme.dart';
 import '../../../core/localization/catalog.dart';
 import '../../../domain/entities/entity.dart';
 
-const _sparkle = Color(0xFF8EE5DA);
+const _sparkle = Brand.sky;
 
 Color _bannerColor(String key) => switch (key) {
   'teal' => Brand.teal,
@@ -18,9 +18,9 @@ Color _bannerColor(String key) => switch (key) {
 };
 
 Color _bannerEnd(String key) => switch (key) {
-  'teal' => const Color(0xFF0F5C6B),
-  'ink' => const Color(0xFF0F3A52),
-  _ => const Color(0xFF0F5C6B),
+  'teal' => Brand.primary,
+  'ink' => Brand.pageDark,
+  _ => Brand.pageDark,
 };
 
 IconData _bannerIcon(String destination) {

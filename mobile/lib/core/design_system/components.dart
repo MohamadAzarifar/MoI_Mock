@@ -77,8 +77,7 @@ class AssistantAskCta extends StatelessWidget {
   const AssistantAskCta({super.key, this.onPressed});
   final VoidCallback? onPressed;
 
-  static const _sparkle = Color(0xFF8EE5DA);
-  static const _end = Color(0xFF0F5C6B);
+  static const _sparkle = Brand.sky;
 
   @override
   Widget build(BuildContext context) {
@@ -101,8 +100,8 @@ class AssistantAskCta extends StatelessWidget {
               begin: AlignmentDirectional.centerStart,
               end: AlignmentDirectional.centerEnd,
               colors: dark
-                  ? const [Color(0xFF1A3F52), Color(0xFF0D6B62)]
-                  : const [Brand.primary, _end],
+                  ? const [Brand.primary, Brand.teal]
+                  : const [Brand.teal, Brand.primary],
             ),
             boxShadow: [
               BoxShadow(
@@ -616,11 +615,11 @@ class DomainTile extends StatelessWidget {
   /// Transparent fill with a gradient stroke (page texture shows through).
   final bool outlined;
 
-  static const _endTeal = Color(0xFF0F5C6B);
-  static const _endInk = Color(0xFF0F3A52);
+  static const _endTeal = Brand.primary;
+  static const _endInk = Brand.pageDark;
   static const _endDanger = Color(0xFF7F1D1D);
-  static const _darkStart = Color(0xFF1A3F52);
-  static const _darkEnd = Color(0xFF0D6B62);
+  static const _darkStart = Brand.primary;
+  static const _darkEnd = Brand.teal;
   static const _darkDangerStart = Color(0xFF7F1D1D);
   static const _darkDangerEnd = Color(0xFF991B1B);
   static const _borderWidth = 1.5;
@@ -631,7 +630,7 @@ class DomainTile extends StatelessWidget {
       if (accent == Brand.danger) return (_darkDangerStart, _darkDangerEnd);
       return (_darkStart, _darkEnd);
     }
-    if (accent == null) return (Brand.primary, _endTeal);
+    if (accent == null) return (Brand.teal, _endTeal);
     if (accent == Brand.teal) return (Brand.teal, _endTeal);
     if (accent == Brand.ink) return (Brand.ink, _endInk);
     if (accent == Brand.danger) return (Brand.danger, _endDanger);

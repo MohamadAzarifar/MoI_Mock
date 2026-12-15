@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
+import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 
 class ReceiptScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class ReceiptScreen extends StatelessWidget {
             const Icon(
               Symbols.check_circle_rounded,
               size: 72,
-              color: Color(0xFF15803D),
+              color: Brand.success,
             ),
             const Text(
               L.message510,
