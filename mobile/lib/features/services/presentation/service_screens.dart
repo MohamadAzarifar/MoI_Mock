@@ -226,9 +226,6 @@ class ServiceDetailScreen extends StatelessWidget {
             subtitle: e.text('description'),
             icon: Symbols.assignment_rounded,
           ),
-          if (e.text('deliveryMode') != 'native')
-            const DemoLabel(text: L.message529),
-          if (e.number('fee') > 0) const DemoLabel(text: L.message530),
           KeyValue(L.message531, e.text('audience')),
           KeyValue(L.message532, e.text('duration')),
           KeyValue(

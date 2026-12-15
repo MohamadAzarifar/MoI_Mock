@@ -9,10 +9,6 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get message001 =>
-      'نسخه نمایشی — اطلاعات، پرونده‌ها، هشدارها و تراکنش‌ها ساختگی هستند و هیچ اقدامی در سامانه‌های واقعی ثبت نمی‌شود.';
-
-  @override
   String get message002 => 'از دستیار بپرس';
 
   @override
@@ -46,10 +42,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message012 => 'تلاش دوباره';
 
   @override
-  String get message013 => 'رفع خطای تمرینی';
+  String get message013 => 'رفع خطا';
 
   @override
-  String get message014 => 'کنترل دمو';
+  String get message014 => 'کنترل سناریو';
 
   @override
   String get message015 => 'لغو';
@@ -116,7 +112,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'ذخیره یا خواندن اطلاعات انجام نشد. دوباره تلاش کنید.';
 
   @override
-  String get message036 => 'این مسیر در نسخه نمایشی پیدا نشد';
+  String get message036 => 'این مسیر پیدا نشد';
 
   @override
   String get message037 => 'بازگشت به خانه';
@@ -222,7 +218,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message071 =>
-      'اجازه می‌دهید فقط منطقه انتخابی از پروفایل نمونه پیشنهاد شود؟ نام یا اطلاعات شخصی به فرم اضافه نمی‌شود.';
+      'اجازه می‌دهید فقط منطقه انتخابی از پروفایل پیشنهاد شود؟ نام یا اطلاعات شخصی به فرم اضافه نمی‌شود.';
 
   @override
   String get message072 => 'اجازه می‌دهم';
@@ -232,14 +228,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message074 =>
-      'اطلاعات کافی در داده‌های نمایشی وجود ندارد یا پرونده متعلق به نشست شما نیست.';
+      'اطلاعات کافی وجود ندارد یا پرونده متعلق به نشست شما نیست.';
 
   @override
   String get message075 =>
       'آخرین وضعیت پرونده شما از مخزن مشترک خوانده شد. با بازکردن جزئیات، تاریخچه و اقدام بعدی را ببینید.';
 
   @override
-  String get message076 => 'برای پیگیری پرونده وارد نسخه نمایشی شوید.';
+  String get message076 => 'برای پیگیری پرونده وارد شوید.';
 
   @override
   String get message077 => 'این گفت‌وگو متعلق به نشست شما نیست.';
@@ -249,7 +245,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'تأیید انجام نشد و هیچ پرونده‌ای ساخته نشد. پیش‌نویس برای اصلاح در کارتابل محفوظ است.';
 
   @override
-  String get message079 => 'اجازه استفاده از منطقه نمونه را مشخص کنید.';
+  String get message079 => 'اجازه استفاده از منطقه را مشخص کنید.';
 
   @override
   String get message080 => 'ورود دستی';
@@ -264,7 +260,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message083 => 'صدور مجوز پروانه تأسیس سمن ملی و استانی';
 
   @override
-  String get message084 => 'منطقه نمونه معتبر نیست.';
+  String get message084 => 'منطقه معتبر نیست.';
 
   @override
   String message085(String p0) {
@@ -280,7 +276,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message087 => 'رد تأیید؛ فعلاً ثبت نشود';
 
   @override
-  String get message088 => 'این خدمات در منطقه نمونه انتخاب‌شده در دسترس‌اند.';
+  String get message088 => 'این خدمات در منطقه انتخاب‌شده در دسترس‌اند.';
 
   @override
   String get message089 => 'عنوان را با حداقل ۳ نویسه بنویسید.';
@@ -297,26 +293,26 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message092 => 'فعلاً ثبت نشود';
 
   @override
-  String get message093 => 'نشانی نمونه را کامل‌تر بنویسید.';
+  String get message093 => 'نشانی را کامل‌تر بنویسید.';
 
   @override
   String get message094 =>
       'منطقه این گزارش را انتخاب و تأیید کنید. این مکان، انتخاب دستی شماست.';
 
   @override
-  String get message095 => 'یکی از مناطق نمونه را انتخاب کنید.';
+  String get message095 => 'یکی از مناطق را انتخاب کنید.';
 
   @override
   String message096(String p0) {
-    return 'گزارش نمونه درباره $p0 محله ثبت می‌کنم.';
+    return 'گزارش درباره $p0 محله ثبت می‌کنم.';
   }
 
   @override
   String get message097 =>
-      'مکان مشکل را به‌صورت دستی بنویسید یا نشانی نمونه را انتخاب کنید. هیچ موقعیت واقعی دریافت نمی‌شود.';
+      'مکان مشکل را به‌صورت دستی بنویسید یا نشانی را انتخاب کنید.';
 
   @override
-  String get message098 => 'نشانی نمونه فاطمی';
+  String get message098 => 'نشانی فاطمی';
 
   @override
   String get message099 => 'تهران، منطقه ۶، خیابان فاطمی، نزدیک تقاطع کارگر';
@@ -333,7 +329,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message103 =>
-      'این پیشنهاد از کاتالوگ محلی دمو آمده است؛ شرایط، مدارک و مرجع نمونه در جزئیات خدمت درج شده‌اند.';
+      'این پیشنهاد از کاتالوگ محلی آمده است؛ شرایط، مدارک و مرجع در جزئیات خدمت درج شده‌اند.';
 
   @override
   String get message104 => 'موضوع و منطقه موردنظر را مشخص کنید.';
@@ -346,29 +342,28 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message107 =>
-      'مرکز و زمان ساختگی را در فرم نوبت انتخاب کنید. رزرو پس از بازبینی و تأیید شما انجام می‌شود.';
+      'مرکز و زمان را در فرم نوبت انتخاب کنید. رزرو پس از بازبینی و تأیید شما انجام می‌شود.';
 
   @override
-  String get message108 => 'رزرو نوبت نمایشی';
+  String get message108 => 'رزرو نوبت';
 
   @override
-  String get message109 =>
-      'این مراکز به منطقه انتخابی شما مربوط‌اند. نقشه شماتیک فاقد اعتبار مکانی است.';
+  String get message109 => 'این مراکز به منطقه انتخابی شما مربوط‌اند.';
 
   @override
   String message110(String p0) {
-    return 'هشدارهای این بخش تمرینی‌اند. منبع: راهنمای نمونه بحران؛ ناشر: گروه محتوای دمو؛ تاریخ نمونه: $p0. برای تصمیم واقعی به مرجع رسمی مراجعه کنید.';
+    return 'منبع: راهنمای بحران؛ ناشر: گروه محتوا؛ تاریخ: $p0.';
   }
 
   @override
-  String get message111 => 'هشدارهای تمرینی';
+  String get message111 => 'هشدارها';
 
   @override
-  String get message112 => 'منبع راهنمای نمونه';
+  String get message112 => 'منبع راهنما';
 
   @override
   String get message113 =>
-      'اطلاعات کافی در داده‌های نمایشی وجود ندارد. من فقط خدمات نمونه، فرم، پرونده‌های خودتان، نوبت و اطلاعات محلی را پوشش می‌دهم و تصمیم حقوقی، انتخاباتی یا امدادی نمی‌گیرم.';
+      'اطلاعات کافی وجود ندارد. من فقط خدمات، فرم، پرونده‌های خودتان، نوبت و اطلاعات محلی را پوشش می‌دهم و تصمیم حقوقی، انتخاباتی یا امدادی نمی‌گیرم.';
 
   @override
   String get message114 => 'کشف خدمت';
@@ -404,7 +399,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message123 => 'اجازه استفاده از منطقه نمونه را می‌دهم.';
+  String get message123 => 'اجازه استفاده از منطقه را می‌دهم.';
 
   @override
   String get message124 => 'اطلاعات را خودم وارد می‌کنم.';
@@ -440,8 +435,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message134 => 'شروع گفت‌وگوی جدید';
 
   @override
-  String get message135 =>
-      'نسخه نمایشی — پاسخ‌های شبیه‌سازی‌شده و بدون ارسال متن به بیرون برنامه';
+  String get message135 => 'پاسخ‌ها بدون ارسال متن به بیرون برنامه';
 
   @override
   String get message136 => 'بازگشت به صفحه مبدأ';
@@ -459,7 +453,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message140 => 'شما';
 
   @override
-  String get message141 => 'دستیار نمایشی';
+  String get message141 => 'دستیار';
 
   @override
   String message142(String p0) {
@@ -470,13 +464,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message143 => 'در حال آماده‌سازی پاسخ';
 
   @override
-  String get message144 => 'کنترل خطای نمایشی';
+  String get message144 => 'کنترل خطا';
 
   @override
-  String get message145 => 'انتخاب عبارت صوتی نمونه';
+  String get message145 => 'انتخاب عبارت صوتی';
 
   @override
-  String get message146 => 'بدون ضبط صدا؛ یک عبارت نمونه انتخاب کنید.';
+  String get message146 => 'بدون ضبط صدا؛ یک عبارت انتخاب کنید.';
 
   @override
   String get message147 =>
@@ -519,13 +513,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message159 => 'امنیت و بحران';
 
   @override
-  String get message160 => 'آگاهی و آمادگی تمرینی';
+  String get message160 => 'آگاهی و آمادگی';
 
   @override
   String get message161 => 'امور عمومی کشور';
 
   @override
-  String get message162 => 'راهنمای عمومی و نمونه';
+  String get message162 => 'راهنمای عمومی';
 
   @override
   String get message163 => 'دستیار هوشمند';
@@ -590,7 +584,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message182(String p0) {
-    return '$p0٪ · شاخص تمرینی';
+    return '$p0٪ · شاخص';
   }
 
   @override
@@ -598,27 +592,27 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message184(String p0) {
-    return 'هشدار تمرینی · $p0';
+    return 'هشدار · $p0';
   }
 
   @override
   String get message185 => 'پایان اعتبار';
 
   @override
-  String get message186 => 'اطلاع‌رسانی تمرینی؛ غیررسمی';
+  String get message186 => 'اطلاع‌رسانی';
 
   @override
-  String get message187 => 'پرداخت‌های آزمایشی من';
+  String get message187 => 'پرداخت‌های من';
 
   @override
-  String get message188 => 'هنوز پرداخت آزمایشی ندارید.';
+  String get message188 => 'هنوز پرداختی ندارید.';
 
   @override
-  String get message189 => 'خدمت تمرینی دارای هزینه';
+  String get message189 => 'خدمت دارای هزینه';
 
   @override
   String message190(String p0) {
-    return '$p0 ریال آزمایشی';
+    return '$p0 ریال';
   }
 
   @override
@@ -628,26 +622,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message192 => 'پیش‌نویس مجاز در دسترس نیست.';
 
   @override
-  String get message193 => 'پرداخت نمایشی';
+  String get message193 => 'پرداخت';
 
   @override
-  String get message194 =>
-      'خدمت تمرینی — هیچ پولی جابه‌جا نمی‌شود؛ هیچ اطلاعات کارت بانکی لازم نیست.';
-
-  @override
-  String get message195 => 'عنوان هزینه نمونه';
+  String get message195 => 'عنوان هزینه';
 
   @override
   String get message196 => 'مبلغ فرضی';
 
   @override
-  String get message197 => 'شبیه‌سازی نتیجه ناموفق';
+  String get message197 => 'نتیجه ناموفق';
 
   @override
-  String get message198 => 'پرداخت آزمایشی موفق بود.';
+  String get message198 => 'پرداخت موفق بود.';
 
   @override
-  String get message199 => 'شماره رسید ساختگی';
+  String get message199 => 'شماره رسید';
 
   @override
   String get message200 => 'تاریخ';
@@ -656,14 +646,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message201 => 'کپی شماره رسید';
 
   @override
-  String get message202 =>
-      'پرداخت آزمایشی ناموفق بود. می‌توانید دوباره تلاش کنید.';
+  String get message202 => 'پرداخت ناموفق بود. می‌توانید دوباره تلاش کنید.';
 
   @override
-  String get message203 => 'در حال شبیه‌سازی…';
+  String get message203 => 'در حال پردازش…';
 
   @override
-  String get message204 => 'پرداخت آزمایشی';
+  String get message204 => 'پرداخت';
 
   @override
   String get message205 => 'تلاش ناموفق';
@@ -704,10 +693,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message216 => 'پایان‌یافته';
 
   @override
-  String get message217 => 'پایان‌یافته — دمو';
+  String get message217 => 'پایان‌یافته';
 
   @override
-  String get message218 => 'فعال — دمو';
+  String get message218 => 'فعال';
 
   @override
   String message219(String p0) {
@@ -716,7 +705,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message220(String p0) {
-    return '$p0 ظرفیت ساختگی آزاد';
+    return '$p0 ظرفیت آزاد';
   }
 
   @override
@@ -746,14 +735,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message228 => 'نظرسنجی پیدا نشد';
 
   @override
-  String get message229 =>
-      'نظرسنجی غیررسمی — دمو؛ این پاسخ هیچ ارتباطی با رأی‌گیری رسمی یا انتخابات ندارد.';
+  String get message230 => 'برگزارکننده';
 
   @override
-  String get message230 => 'برگزارکننده نمونه';
-
-  @override
-  String get message231 => 'بازه نمونه';
+  String get message231 => 'بازه';
 
   @override
   String message232(String p0, String p1) {
@@ -764,7 +749,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message233 => 'پاسخ شما ثبت شده است';
 
   @override
-  String get message234 => 'ثبت پاسخ نمونه';
+  String get message234 => 'ثبت پاسخ';
 
   @override
   String get message235 => 'پاسخ فقط یک‌بار ذخیره می‌شود.';
@@ -779,7 +764,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message238 => 'ثبت پاسخ دوباره مجاز نیست.';
 
   @override
-  String get message239 => 'نتیجه محلی ساختگی';
+  String get message239 => 'نتیجه محلی';
 
   @override
   String message240(String p0, String p1) {
@@ -793,13 +778,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message242 => 'برگزارکننده';
 
   @override
-  String get message243 => 'شرایط نمونه';
+  String get message243 => 'شرایط';
 
   @override
-  String get message244 => 'زمان نمونه';
+  String get message244 => 'زمان';
 
   @override
-  String get message245 => 'ظرفیت آزاد ساختگی';
+  String get message245 => 'ظرفیت آزاد';
 
   @override
   String get message246 => 'علاقه‌مندی ثبت شد';
@@ -814,11 +799,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message249 => 'لغو علاقه‌مندی';
 
   @override
-  String get message250 =>
-      'این اقدام فقط داده محلی و ظرفیت ساختگی را تغییر می‌دهد.';
+  String get message250 => 'این اقدام فقط داده محلی و ظرفیت را تغییر می‌دهد.';
 
   @override
-  String get message251 => 'ثبت علاقه‌مندی نمایشی';
+  String get message251 => 'ثبت علاقه‌مندی';
 
   @override
   String get message252 => 'گزارش پیدا نشد';
@@ -833,7 +817,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message255 => 'شرح';
 
   @override
-  String get message256 => 'مکان نمونه';
+  String get message256 => 'مکان';
 
   @override
   String get message257 => 'مرجع پیشنهادی';
@@ -846,7 +830,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message260 =>
-      'فقط گزارش‌های نمونه متعلق به خودتان نمایش داده می‌شوند؛ هیچ ادغام خودکاری انجام نمی‌شود.';
+      'فقط گزارش‌های متعلق به خودتان نمایش داده می‌شوند؛ هیچ ادغام خودکاری انجام نمی‌شود.';
 
   @override
   String get message261 => 'مشاهده گزارش مشابه با اجازه من';
@@ -879,7 +863,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message270 => 'پیشنهادها';
 
   @override
-  String get message271 => 'حادثه تمرینی';
+  String get message271 => 'حادثه';
 
   @override
   String get message272 => 'کمک دستیار';
@@ -903,13 +887,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message278 => 'پرونده پیدا نشد یا متعلق به این شهروند نیست.';
 
   @override
-  String get message279 => 'مرجع نمونه';
+  String get message279 => 'مرجع';
 
   @override
   String get message280 => 'منطقه';
 
   @override
-  String get message281 => 'نشانی نمونه';
+  String get message281 => 'نشانی';
 
   @override
   String get message282 => 'آخرین به‌روزرسانی';
@@ -942,18 +926,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message291 => 'پیوستی برای این پرونده ثبت نشده است.';
 
   @override
-  String get message292 => 'پیوست نمونه';
+  String get message292 => 'پیوست';
 
   @override
-  String get message293 => 'تصویر گرافیکی نمونه محله';
+  String get message293 => 'تصویر گرافیکی محله';
 
   @override
   String message294(String p0) {
-    return 'پرداخت آزمایشی · $p0';
+    return 'پرداخت · $p0';
   }
 
   @override
-  String get message295 => 'مشاهده پرداخت آزمایشی';
+  String get message295 => 'مشاهده پرداخت';
 
   @override
   String get message296 => 'ارزیابی نتیجه';
@@ -985,16 +969,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message304 => 'انتخاب شما، محتوای محلی را تغییر می‌دهد.';
 
   @override
-  String get message305 =>
-      'این انتخاب، محل سکونت یا موقعیت فعلی شما نیست. نقشه و تقسیمات این نسخه نمونه‌اند.';
+  String get message305 => 'این انتخاب، محل سکونت یا موقعیت فعلی شما نیست.';
 
   @override
   String message306(String p0, String p1) {
-    return '$p0 ← $p1\nسطح‌بندی نمایشی؛ منطقه شهری با شهرستان متفاوت است.';
+    return '$p0 ← $p1\nمنطقه شهری با شهرستان متفاوت است.';
   }
 
   @override
-  String get message307 => 'نقشه و فهرست مراکز نمونه';
+  String get message307 => 'نقشه و فهرست مراکز';
 
   @override
   String get message308 => 'مراکز خدمات محله';
@@ -1018,19 +1001,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message314 => 'اطلاعیه‌های محلی';
 
   @override
-  String get message315 => 'نقشه نمایشی';
+  String get message315 => 'نقشه';
 
   @override
   String message316(String p0) {
-    return 'مرکز نمونه $p0';
+    return 'مرکز $p0';
   }
 
   @override
   String get message317 => 'نقشه محلی';
-
-  @override
-  String get message318 =>
-      'نقشه نمایشی، فاقد اعتبار مکانی؛ نزدیک‌ترین مرکز صرفاً برچسبی در داده نمونه است.';
 
   @override
   String get message319 => 'همه مراکز';
@@ -1045,10 +1024,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message322 => 'مرتبط با بحران';
 
   @override
-  String get message323 => 'اسکان تمرینی';
+  String get message323 => 'اسکان';
 
   @override
-  String get message324 => 'نقطه انتخاب‌شده در نقشه نمونه';
+  String get message324 => 'نقطه انتخاب‌شده در نقشه';
 
   @override
   String get message325 => 'مشاهده جزئیات';
@@ -1063,22 +1042,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message328 => 'مرکز پیدا نشد';
 
   @override
-  String get message329 => 'ساعات فعالیت نمونه';
+  String get message329 => 'ساعات فعالیت';
 
   @override
   String get message330 => 'مرجع';
 
   @override
-  String get message331 => 'آخرین به‌روزرسانی نمونه';
+  String get message331 => 'آخرین به‌روزرسانی';
 
   @override
-  String get message332 => 'اطلاعات تماس نمونه';
+  String get message332 => 'اطلاعات تماس';
 
   @override
   String get message333 => 'بستن';
 
   @override
-  String get message334 => 'نمایش اطلاعات تماس نمونه';
+  String get message334 => 'نمایش اطلاعات تماس';
 
   @override
   String get message335 => 'خدمات قابل ارائه';
@@ -1090,13 +1069,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message337 => 'پروژه پیدا نشد';
 
   @override
-  String get message338 => 'تصویر نمادین پروژه نمونه';
+  String get message338 => 'تصویر نمادین پروژه';
 
   @override
-  String get message339 => 'مجری نمونه';
+  String get message339 => 'مجری';
 
   @override
-  String get message340 => 'خط زمانی نمونه';
+  String get message340 => 'خط زمانی';
 
   @override
   String message341(String p0) {
@@ -1110,7 +1089,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message343 => 'اطلاعیه پیدا نشد';
 
   @override
-  String get message344 => 'ناشر نمونه';
+  String get message344 => 'ناشر';
 
   @override
   String get message345 => 'تاریخ انتشار';
@@ -1119,7 +1098,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message346 => 'محدوده';
 
   @override
-  String get message347 => 'سراسری — نمونه';
+  String get message347 => 'سراسری';
 
   @override
   String get message348 => 'منبع';
@@ -1134,7 +1113,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message351 => 'لغو نوبت';
 
   @override
-  String get message352 => 'ظرفیت ساختگی این زمان آزاد می‌شود.';
+  String get message352 => 'ظرفیت این زمان آزاد می‌شود.';
 
   @override
   String get message353 => 'رزرو نوبت مراجعه';
@@ -1143,10 +1122,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message354 => 'تغییر نوبت';
 
   @override
-  String get message355 => 'مرکز نمونه';
+  String get message355 => 'مرکز';
 
   @override
-  String get message356 => 'روز و ساعت نمونه';
+  String get message356 => 'روز و ساعت';
 
   @override
   String get message357 => 'ابتدا یک مرکز انتخاب کنید.';
@@ -1163,13 +1142,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message360 => 'خلاصه نوبت';
 
   @override
-  String get message361 => 'نوبت و ساختگی بودن آن را تأیید می‌کنم.';
+  String get message361 => 'نوبت را تأیید می‌کنم.';
 
   @override
   String get message362 => 'در حال رزرو…';
 
   @override
-  String get message363 => 'تأیید نوبت نمایشی';
+  String get message363 => 'تأیید نوبت';
 
   @override
   String get message364 => 'مراکز';
@@ -1205,7 +1184,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message374 => 'نتیجه‌ای پیدا نشد.';
 
   @override
-  String get message375 => 'راهنمای آگاهی شهروندی — محتوای نمونه';
+  String get message375 => 'راهنمای آگاهی شهروندی';
 
   @override
   String get message376 =>
@@ -1227,19 +1206,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message381 => 'راهنما پیدا نشد';
 
   @override
-  String get message382 =>
-      'این محتوای نمونه تقویم، حوزه، مرکز اخذ رأی یا مقررات معتبر انتخابات نیست.';
-
-  @override
-  String get message383 =>
-      'محتوای آموزشی نمونه و غیررسمی؛ برای تصمیم واقعی به مرجع رسمی مراجعه کنید.';
-
-  @override
   String get message384 => 'منبع و اعتبار محتوا';
 
   @override
   String message385(String p0, String p1, String p2) {
-    return '$p0\nبه‌روزرسانی نمونه: $p1\nاعتبار نمونه تا $p2';
+    return '$p0\nبه‌روزرسانی: $p1\nاعتبار تا $p2';
   }
 
   @override
@@ -1247,19 +1218,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message387 =>
-      'شرح هدف درخواست، معرفی موضوع و پیوست نمونه اختیاری؛ این فهرست الزام قانونی نیست.';
+      'شرح هدف درخواست، معرفی موضوع و پیوست اختیاری؛ این فهرست الزام قانونی نیست.';
 
   @override
-  String get message388 => 'پرسش نمونه درباره تشکل‌ها';
+  String get message388 => 'پرسش درباره تشکل‌ها';
 
   @override
-  String get message389 => 'ثبت پرسش نمونه';
+  String get message389 => 'ثبت پرسش';
 
   @override
-  String get message390 => 'مراکز اسکان تمرینی';
+  String get message390 => 'مراکز اسکان';
 
   @override
-  String get message391 => 'راهنمای استفاده از دمو';
+  String get message391 => 'راهنمای استفاده';
 
   @override
   String get message392 => 'کشور';
@@ -1277,11 +1248,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message396 => 'منطقه شهری';
 
   @override
-  String get message397 => 'اطلس تقسیمات نمایشی';
-
-  @override
-  String get message398 =>
-      'داده جغرافیایی نمونه، مرجع رسمی نیست. منطقه شهری با شهرستان متفاوت است.';
+  String get message397 => 'اطلس تقسیمات';
 
   @override
   String get message399 => 'جست‌وجوی استان، شهر یا منطقه';
@@ -1296,17 +1263,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message402 => 'انتخاب این منطقه برای نمایش محتوا';
 
   @override
-  String get message403 =>
-      'هشدارهای این بخش تمرینی‌اند؛ این اپ مرجع اعلام وضعیت اضطراری نیست.';
+  String get message404 => 'هشدارهای منطقه';
 
   @override
-  String get message404 => 'هشدارهای تمرینی منطقه';
+  String get message405 => 'معتبر';
 
   @override
-  String get message405 => 'معتبر در زمان دمو';
-
-  @override
-  String get message406 => 'راهنمای عمومی نمونه';
+  String get message406 => 'راهنمای عمومی';
 
   @override
   String get message407 => 'شناخت منشأ و اعتبار هشدار';
@@ -1317,35 +1280,31 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message409 => 'نقشه شماتیک اسکان';
+  String get message409 => 'نقشه اسکان';
 
   @override
-  String get message410 => 'ثبت گزارش حادثه تمرینی';
+  String get message410 => 'ثبت گزارش حادثه';
 
   @override
-  String get message411 => 'هشدار تمرینی';
+  String get message411 => 'هشدار';
 
   @override
-  String get message412 => 'هشدار نمونه پیدا نشد.';
+  String get message412 => 'هشدار پیدا نشد.';
 
   @override
-  String get message413 => 'شدت ساختگی';
+  String get message413 => 'شدت';
 
   @override
   String get message414 => 'زمان صدور';
 
   @override
-  String get message415 => 'پایان اعتبار نمونه';
+  String get message415 => 'پایان اعتبار';
 
   @override
   String get message416 => 'پایان اعتبار — هیچ اقدام فوری پیشنهاد نمی‌شود.';
 
   @override
-  String get message417 =>
-      'اعتبار صرفاً در زمان شبیه‌سازی‌شده دمو؛ قابل استفاده واقعی نیست.';
-
-  @override
-  String get message418 => 'مشاهده راهنمای عمومی نمونه';
+  String get message418 => 'مشاهده راهنمای عمومی';
 
   @override
   String get message419 => 'راه‌های ارتباطی رسمی';
@@ -1361,27 +1320,27 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message422 => 'مرکز اسکان پیدا نشد';
 
   @override
-  String get message423 => 'محدوده نمونه';
+  String get message423 => 'محدوده';
 
   @override
   String get message424 => 'ظرفیت کاملاً فرضی';
 
   @override
-  String get message425 => 'زمان به‌روزرسانی نمونه';
+  String get message425 => 'زمان به‌روزرسانی';
 
   @override
-  String get message426 => 'مشاهده نقشه نمایشی';
+  String get message426 => 'مشاهده نقشه';
 
   @override
   String get message427 => 'حساب من';
 
   @override
   String message428(String p0) {
-    return 'شهروند ساختگی · $p0';
+    return 'شهروند · $p0';
   }
 
   @override
-  String get message429 => 'منطقه سکونت نمونه';
+  String get message429 => 'منطقه سکونت';
 
   @override
   String get message430 => 'منطقه فعال';
@@ -1411,10 +1370,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message438 => 'سناریوها، زمان و بازنشانی';
 
   @override
-  String get message439 => 'درباره نسخه نمایشی و راهنما';
+  String get message439 => 'درباره برنامه و راهنما';
 
   @override
-  String get message440 => 'خروج از نشست نمایشی';
+  String get message440 => 'خروج از نشست';
 
   @override
   String get message441 => 'پرونده‌ها و تنظیمات این شهروند حفظ می‌شوند.';
@@ -1449,7 +1408,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message451 => 'نمونه متن: درخواست شما به‌صورت نمایشی ثبت شد.';
+  String get message451 => 'متن: درخواست شما ثبت شد.';
 
   @override
   String get message452 => 'کنتراست بیشتر';
@@ -1461,7 +1420,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message454 => 'حریم خصوصی داده‌های محلی';
 
   @override
-  String get message455 => 'بازنشانی داده‌های دمو';
+  String get message455 => 'بازنشانی داده‌ها';
 
   @override
   String get message456 => 'خانه و منطقه انتخابی را بررسی کنید.';
@@ -1478,7 +1437,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message460 =>
-      'در کنترل دمو، وضعیت پرونده منتخب را به در حال بررسی تغییر دهید.';
+      'در کنترل سناریو، وضعیت پرونده منتخب را به در حال بررسی تغییر دهید.';
 
   @override
   String get message461 => 'اعلان تغییر وضعیت را باز کنید.';
@@ -1487,8 +1446,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message462 => 'در دستیار آخرین وضعیت پرونده را بخوانید.';
 
   @override
-  String get message463 =>
-      'مشارکت، بحران تمرینی و راهنماهای عمومی را مرور کنید.';
+  String get message463 => 'مشارکت، بحران و راهنماهای عمومی را مرور کنید.';
 
   @override
   String get message464 => 'همه تغییرات فقط در همین دستگاه';
@@ -1537,13 +1495,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message477 => 'وضعیت، تاریخچه و اعلان به‌روز شد.';
 
   @override
-  String get message478 => 'اعمال تغییر وضعیت نمایشی';
+  String get message478 => 'اعمال تغییر وضعیت';
 
   @override
   String get message479 => 'خطا و بازیابی';
 
   @override
-  String get message480 => 'مخزن دارای خطای تمرینی';
+  String get message480 => 'مخزن دارای خطا';
 
   @override
   String get message481 => 'بدون خطا';
@@ -1558,7 +1516,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message484 => 'پرداخت';
 
   @override
-  String get message485 => 'تأخیر نمایشی کوتاه';
+  String get message485 => 'تأخیر کوتاه';
 
   @override
   String get message486 => '۷۰۰ میلی‌ثانیه؛ قابل خاموش‌شدن';
@@ -1570,16 +1528,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message488 => 'ساعت و اعلان';
 
   @override
-  String get message489 => 'زمان دمو یک روز جلو رفت.';
+  String get message489 => 'زمان برنامه یک روز جلو رفت.';
 
   @override
-  String get message490 => 'پیشروی زمان دمو: یک روز';
+  String get message490 => 'پیشروی زمان برنامه: یک روز';
 
   @override
-  String get message491 => 'اعلان نمونه ایجاد شد.';
+  String get message491 => 'اعلان ایجاد شد.';
 
   @override
-  String get message492 => 'تولید اعلان نمونه';
+  String get message492 => 'تولید اعلان';
 
   @override
   String get message493 => 'آخرین رویدادهای محلی';
@@ -1588,17 +1546,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message494 => 'گزارش رویدادهای مصنوعی به‌صورت JSON کپی شد.';
 
   @override
-  String get message495 => 'کپی گزارش رویدادهای دمو';
+  String get message495 => 'کپی گزارش رویدادها';
 
   @override
   String get message496 => 'بازنشانی';
 
   @override
   String get message497 =>
-      'تمام تغییرات این جلسه حذف و اطلاعات نمونه اولیه بازسازی می‌شوند.';
+      'تمام تغییرات این جلسه حذف و اطلاعات اولیه بازسازی می‌شوند.';
 
   @override
-  String get message498 => 'بازنشانی کامل دمو';
+  String get message498 => 'بازنشانی کامل';
 
   @override
   String get message499 =>
@@ -1619,7 +1577,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message503 => 'رویدادهای من';
 
   @override
-  String get message504 => 'اعلان نمونه';
+  String get message504 => 'اعلان';
 
   @override
   String get message505 => 'علامت‌گذاری همه به‌عنوان خوانده‌شده';
@@ -1637,7 +1595,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message509 => 'رسید مجاز پیدا نشد.';
 
   @override
-  String get message510 => 'درخواست به‌صورت نمایشی ثبت شد';
+  String get message510 => 'درخواست ثبت شد';
 
   @override
   String get message511 => 'عنوان';
@@ -1658,7 +1616,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message516 => 'درون‌برنامه‌ای';
 
   @override
-  String get message517 => 'یکپارچه نمایشی';
+  String get message517 => 'یکپارچه';
 
   @override
   String get message518 => 'راهنمای مرجع';
@@ -1673,14 +1631,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message521 => 'الفبایی';
 
   @override
-  String get message522 => 'جدیدترین نمونه';
+  String get message522 => 'جدیدترین';
 
   @override
   String get message523 => 'خدمات منطقه انتخابی';
 
   @override
   String message524(String p0) {
-    return '$p0 خدمت نمونه';
+    return '$p0 خدمت';
   }
 
   @override
@@ -1691,19 +1649,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message527(String p0, String p1) {
-    return '$p0\n$p1 · نمایشی';
+    return '$p0\n$p1';
   }
 
   @override
   String get message528 => 'خدمت پیدا نشد';
-
-  @override
-  String get message529 =>
-      'در نسخه واقعی، این مرحله به سامانه مرجع متصل می‌شود؛ اینجا به‌صورت محلی شبیه‌سازی شده است.';
-
-  @override
-  String get message530 =>
-      'خدمت تمرینی؛ این گواهی و هزینه هیچ اعتبار واقعی ندارد.';
 
   @override
   String get message531 => 'مخاطبان';
@@ -1712,10 +1662,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message532 => 'زمان تقریبی';
 
   @override
-  String get message533 => 'هزینه نمونه';
+  String get message533 => 'هزینه';
 
   @override
-  String get message534 => 'رایگان در دمو';
+  String get message534 => 'رایگان';
 
   @override
   String get message535 => 'شرایط و مدارک';
@@ -1732,10 +1682,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message539 =>
-      'خیر. تمام مراحل در همین دستگاه و با داده ساختگی اجرا می‌شوند.';
+      'خیر. تمام مراحل در همین دستگاه و با داده محلی اجرا می‌شوند.';
 
   @override
-  String get message540 => 'شروع درخواست نمایشی';
+  String get message540 => 'شروع درخواست';
 
   @override
   String get message541 => 'ورود به خدمت';
@@ -1753,7 +1703,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message545 => 'پیش‌نویس متعلق به شما پیدا نشد.';
 
   @override
-  String get message546 => 'منطقه نمونه *';
+  String get message546 => 'منطقه *';
 
   @override
   String get message547 => 'پیش‌نویس در دسترس نیست';
@@ -1795,7 +1745,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message559 => 'بازبینی و تأیید';
 
   @override
-  String get message560 => 'گزارش حادثه تمرینی';
+  String get message560 => 'گزارش حادثه';
 
   @override
   String get message561 => 'ثبت پیشنهاد';
@@ -1809,10 +1759,6 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message564 =>
-      'این گزارش برای امدادرسانی واقعی ارسال نمی‌شود. فقط یک پرونده محلی تمرینی می‌سازد.';
-
-  @override
   String get message565 =>
       'ارسال پیشنهاد به معنی پذیرش یا الزام دستگاه به اجرا نیست.';
 
@@ -1820,20 +1766,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message566 => 'موضوع مشکل';
 
   @override
-  String get message567 => 'شرایط نمونه خدمت را خوانده‌ام.';
+  String get message567 => 'شرایط خدمت را خوانده‌ام.';
 
   @override
-  String get message568 =>
-      'نقشه شماتیک؛ فاقد اعتبار مکانی. برای تعیین نقطه نمونه لمس کنید.';
+  String get message568 => 'برای تعیین نقطه لمس کنید.';
 
   @override
-  String get message569 => 'انتخاب نقطه نمونه؛ نشانی متنی جایگزین در دسترس است';
+  String get message569 => 'انتخاب نقطه؛ نشانی متنی جایگزین در دسترس است';
 
   @override
-  String get message570 => 'افزودن تصویر نمونه';
+  String get message570 => 'افزودن تصویر';
 
   @override
-  String get message571 => 'تصویر گرافیکی محله ساختگی';
+  String get message571 => 'تصویر گرافیکی محله';
 
   @override
   String get message572 => 'حذف پیوست';
@@ -1845,13 +1790,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message574 =>
-      'این پیشنهاد بر اساس موضوع و منطقه نمونه است؛ تعیین صلاحیت رسمی نیست. برای اصلاح موضوع به گام قبل برگردید.';
+      'این پیشنهاد بر اساس موضوع و منطقه است. برای اصلاح موضوع به گام قبل برگردید.';
 
   @override
   String get message575 => 'پیوست‌ها';
 
   @override
-  String get message576 => 'پرداخت آزمایشی و رسید';
+  String get message576 => 'پرداخت و رسید';
 
   @override
   String get message577 => 'اطلاعات را بررسی و تأیید می‌کنم';
@@ -1866,7 +1811,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message580 => 'در حال ثبت…';
 
   @override
-  String get message581 => 'ثبت نهایی نمایشی';
+  String get message581 => 'ثبت نهایی';
 
   @override
   String get message582 => 'گام قبل';
@@ -1912,7 +1857,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message594 => 'درگاه یکپارچه خدمات شهروندی';
 
   @override
-  String get message595 => 'به نسخه نمایشی خوش آمدید';
+  String get message595 => 'خوش آمدید';
 
   @override
   String get message596 => 'تجربه‌ای یکپارچه برای زندگی شهروندی';
@@ -1931,10 +1876,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message601 =>
-      'اطلاعات شخصی واقعی وارد نکنید. این ورود نمایشی است و به سرویس واقعی متصل نیست.';
+      'اطلاعات شخصی واقعی وارد نکنید. این ورود به سرویس بیرونی متصل نیست.';
 
   @override
-  String get message602 => 'شهروند نمونه';
+  String get message602 => 'شهروند';
 
   @override
   String get message603 => 'ورود';
@@ -1943,58 +1888,57 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message604 => 'کشور.دیجیتال · نسخه ۱.۰';
 
   @override
-  String get message605 => 'نمونه اثبات مفهوم تجربه یکپارچه شهروندی';
+  String get message605 => 'اثبات مفهوم تجربه یکپارچه شهروندی';
 
   @override
   String get message606 =>
-      'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند؛ همه شهروندان، خدمات، پرونده‌ها، مبلغ‌ها و محتوا ساختگی‌اند. دستیار یک شبیه‌ساز قطعی است. این برنامه برای استفاده عمومی واقعی آماده نیست و هیچ اتصال دولتی، پرداخت، احراز هویت یا امدادرسانی ندارد.';
+      'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. دستیار یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.';
 
   @override
   String get message607 => 'چطور یک درخواست ثبت کنم؟';
 
   @override
   String get message608 =>
-      'خدمات را باز کنید، شرایط نمونه را بخوانید و فرم را تا بازبینی پیش ببرید. ثبت فقط پس از تأیید شما انجام می‌شود.';
+      'خدمات را باز کنید، شرایط را بخوانید و فرم را تا بازبینی پیش ببرید. ثبت فقط پس از تأیید شما انجام می‌شود.';
 
   @override
   String get message609 => 'اطلاعات من کجا می‌ماند؟';
 
   @override
   String get message610 =>
-      'تمام تغییرات فقط در پایگاه داده همین دستگاه نگهداری می‌شوند. خروج از نشست داده را پاک نمی‌کند؛ بازنشانی دمو آن را به داده اولیه برمی‌گرداند.';
+      'تمام تغییرات فقط در پایگاه داده همین دستگاه نگهداری می‌شوند. خروج از نشست داده را پاک نمی‌کند؛ بازنشانی داده‌ها آن را به داده اولیه برمی‌گرداند.';
 
   @override
   String get message611 => 'چرا نقشه واقعی نیست؟';
 
   @override
-  String get message612 =>
-      'نقشه شماتیک برای نمایش تعامل و انتخاب مرکز است و اعتبار مکانی، مسیریابی یا GPS ندارد.';
+  String get message612 => 'نقشه برای نمایش تعامل و انتخاب مرکز است.';
 
   @override
   String get message613 => 'چگونه خطا را برطرف کنم؟';
 
   @override
   String get message614 =>
-      'در کنترل دمو، مخزن دارای خطای تمرینی را روی بدون خطا بگذارید و دوباره تلاش کنید.';
+      'در کنترل سناریو، مخزن دارای خطا را روی بدون خطا بگذارید و دوباره تلاش کنید.';
 
   @override
   String get message615 => 'برای پیگیری خدمت و مشکل برنامه چه کنم؟';
 
   @override
   String get message616 =>
-      'وضعیت خدمت نمونه در کارتابل و کنار مرجع مسئول آن است. برای مشکل تجربه برنامه، راهنمای دمو و کنترل خطا را بررسی کنید؛ هیچ پیام پشتیبانی واقعی ارسال نمی‌شود.';
+      'وضعیت خدمت در کارتابل و کنار مرجع مسئول آن است. برای مشکل تجربه برنامه، راهنما و کنترل خطا را بررسی کنید.';
 
   @override
   String get message617 => 'اجرای راهنمای سناریوی مدیریتی';
 
   @override
-  String get message618 => 'حریم خصوصی دمو';
+  String get message618 => 'حریم خصوصی';
 
   @override
   String get message619 => 'مجوزهای متن‌باز';
 
   @override
-  String get message620 => 'درگاه یکپارچه خدمات شهروندی — نسخه نمایشی';
+  String get message620 => 'درگاه یکپارچه خدمات شهروندی';
 
   @override
   String get message621 =>
@@ -2004,7 +1948,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message622 => 'رزرو نیازمند تأیید است.';
 
   @override
-  String get message623 => 'خدمت در این مرکز نمونه ارائه نمی‌شود.';
+  String get message623 => 'خدمت در این مرکز ارائه نمی‌شود.';
 
   @override
   String get message624 => 'نوبت لغوشده را دوباره رزرو کنید.';
@@ -2016,7 +1960,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message626 => 'این بازه زمانی ظرفیت آزاد ندارد یا گذشته است.';
 
   @override
-  String get message627 => 'نوبت نمایشی رزرو شد';
+  String get message627 => 'نوبت رزرو شد';
 
   @override
   String get message628 => 'زمان نوبت تغییر کرد';
@@ -2025,22 +1969,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message629 => 'لغو نوبت نیازمند تأیید است.';
 
   @override
-  String get message630 => 'نوبت نمایشی لغو شد';
+  String get message630 => 'نوبت لغو شد';
 
   @override
-  String get message631 => 'ظرفیت نمونه آزاد شد.';
+  String get message631 => 'ظرفیت آزاد شد.';
 
   @override
-  String get message632 => 'پرداخت آزمایشی نیازمند تأیید است.';
+  String get message632 => 'پرداخت نیازمند تأیید است.';
 
   @override
-  String get message633 => 'این پیش‌نویس هزینه نمونه قابل پرداخت ندارد.';
+  String get message633 => 'این پیش‌نویس هزینه قابل پرداخت ندارد.';
 
   @override
-  String get message634 => 'رسید پرداخت آزمایشی ثبت شد.';
+  String get message634 => 'رسید پرداخت ثبت شد.';
 
   @override
-  String get message635 => 'پرداخت آزمایشی موفق';
+  String get message635 => 'پرداخت موفق';
 
   @override
   String get message636 => 'این پیش‌نویس قبلاً ثبت یا لغو شده است.';
@@ -2053,11 +1997,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'درخواست ثبت‌شده را نمی‌توان به عنوان پیش‌نویس حذف کرد.';
 
   @override
-  String get message639 => 'یک منطقه نمونه انتخاب کنید.';
+  String get message639 => 'یک منطقه انتخاب کنید.';
 
   @override
-  String get message640 =>
-      'پیش از ثبت، اطلاعات و محدودیت نمایشی را تأیید کنید.';
+  String get message640 => 'پیش از ثبت، اطلاعات را تأیید کنید.';
 
   @override
   String get message641 => 'این پیش‌نویس قابل ثبت نیست.';
@@ -2066,23 +2009,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message642 => 'فیلدهای ضروری را بررسی و تکمیل کنید.';
 
   @override
-  String get message643 => 'درخواست به‌صورت نمایشی ثبت شد.';
+  String get message643 => 'درخواست ثبت شد.';
 
   @override
-  String get message644 => 'درخواست نمایشی ثبت شد';
+  String get message644 => 'درخواست ثبت شد';
 
   @override
-  String get message645 => 'پرداخت آزمایشی موفق به پرونده پیوست شد.';
+  String get message645 => 'پرداخت موفق به پرونده پیوست شد.';
 
   @override
   String get message646 =>
-      'درخواست به‌صورت نمایشی ثبت شد؛ پرونده و وضعیت زنده آن را مشاهده کنید.';
+      'درخواست ثبت شد؛ پرونده و وضعیت زنده آن را مشاهده کنید.';
 
   @override
   String get message647 => 'تکمیل توضیحات درخواست';
 
   @override
-  String get message648 => 'وضعیت پرونده در کنترل دمو تغییر کرد.';
+  String get message648 => 'وضعیت پرونده در کنترل سناریو تغییر کرد.';
 
   @override
   String get message649 => 'وضعیت پرونده تغییر کرد';
@@ -2107,41 +2050,41 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message655 => 'پیش‌نویس قابل ویرایش نیست.';
 
   @override
-  String get message656 => 'تصویر نمونه محله';
+  String get message656 => 'تصویر محله';
 
   @override
   String get message657 => 'نسخه داده محلی با این برنامه سازگار نیست.';
 
   @override
-  String get message658 => 'اطلاعات نمونه در دسترس نیست';
+  String get message658 => 'اطلاعات در دسترس نیست';
 
   @override
   String get message659 =>
-      'خواندن اطلاعات نمونه با خطای تمرینی روبه‌رو شد. داده‌های شما محفوظ است.';
+      'خواندن اطلاعات با خطا روبه‌رو شد. داده‌های شما محفوظ است.';
 
   @override
-  String get message660 => 'برای این اقدام وارد نشست نمایشی شوید.';
+  String get message660 => 'برای این اقدام وارد شوید.';
 
   @override
-  String get message661 => 'زمان دمو فقط رو به جلو حرکت می‌کند.';
+  String get message661 => 'زمان برنامه فقط رو به جلو حرکت می‌کند.';
 
   @override
   String get message662 => 'بازنشانی به تأیید نیاز دارد.';
 
   @override
-  String get message663 => 'اعلان نمونه تازه';
+  String get message663 => 'اعلان تازه';
 
   @override
-  String get message664 => 'برای مرور مسیرهای نسخه نمایشی به خانه بروید.';
+  String get message664 => 'برای مرور مسیرها به خانه بروید.';
 
   @override
-  String get message665 => 'اطلاعات در داده‌های نمایشی پیدا نشد.';
+  String get message665 => 'اطلاعات پیدا نشد.';
 
   @override
   String get message666 => 'این اطلاعات متعلق به نشست شما نیست.';
 
   @override
-  String get message667 => 'مخزن محلی دمو';
+  String get message667 => 'مخزن محلی';
 
   @override
   String get message668 => 'پاسخ نظرسنجی نیازمند تأیید است.';
@@ -2159,21 +2102,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message672 => 'این اقدام نیازمند تأیید است.';
 
   @override
-  String get message673 => 'ظرفیت نمونه این برنامه تکمیل است.';
+  String get message673 => 'ظرفیت این برنامه تکمیل است.';
 
   @override
   String get message674 => 'گفت‌وگوی تازه';
 
   @override
   String get message675 =>
-      'سلام! در نسخه نمایشی می‌توانم خدمت پیدا کنم، پیش‌نویس بسازم یا پرونده خودتان را پیگیری کنم.';
+      'سلام! می‌توانم خدمت پیدا کنم، پیش‌نویس بسازم یا پرونده خودتان را پیگیری کنم.';
 
   @override
   String get message676 => '٠١٢٣٤٥٦٧٨٩';
 
   @override
   String get message677 =>
-      'این تغییر وضعیت در سناریوی نمایشی مجاز نیست؛ بازگشایی نیازمند توضیح است.';
+      'این تغییر وضعیت مجاز نیست؛ بازگشایی نیازمند توضیح است.';
 
   @override
   String get message678 => 'این فیلد را تکمیل کنید.';
@@ -2239,8 +2182,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get residenceIntent => 'محل سکونت';
 
   @override
-  String get message696 =>
-      'برای ادامه، تأیید شرایط نمونه را در فرم علامت بزنید';
+  String get message696 => 'برای ادامه، تأیید شرایط را در فرم علامت بزنید';
 
   @override
   String get message697 => 'تصویر نمادین نقشه ایران';
@@ -2261,7 +2203,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message702 => 'حذف منطقه';
 
   @override
-  String get message703 => 'این منطقه نمونه از فهرست حذف می‌شود.';
+  String get message703 => 'این منطقه از فهرست حذف می‌شود.';
 
   @override
   String get message704 => 'عنوان منطقه را وارد کنید.';
@@ -2274,13 +2216,13 @@ class AppLocalizationsFa extends AppLocalizations {
       'پیش از حذف، منطقه دیگری را به‌عنوان منطقه فعال انتخاب کنید.';
 
   @override
-  String get message707 => 'منطقه نمونه افزوده شد.';
+  String get message707 => 'منطقه افزوده شد.';
 
   @override
-  String get message708 => 'منطقه نمونه به‌روز شد.';
+  String get message708 => 'منطقه به‌روز شد.';
 
   @override
-  String get message709 => 'منطقه نمونه حذف شد.';
+  String get message709 => 'منطقه حذف شد.';
 
   @override
   String get message710 => 'ذخیره';
@@ -2320,7 +2262,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message722(String p0) {
-    return 'کد تأیید نمایشی: $p0';
+    return 'کد تأیید: $p0';
   }
 
   @override

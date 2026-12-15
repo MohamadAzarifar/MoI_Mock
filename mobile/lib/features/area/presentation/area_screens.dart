@@ -393,7 +393,6 @@ class _MapScreenState extends State<MapScreen> {
         title: L.message317,
         subtitle: repo.name('region', repo.regionId),
         children: [
-          const DemoLabel(text: L.message318),
           ChoiceStrip(
             values: const {
               'all': L.message319,

@@ -122,23 +122,24 @@ void main() {
     await tester.runAsync(() => repo.configure({'forcedError': 'case'}));
     await settle(tester);
     expect(find.text('تلاش دوباره'), findsOneWidget);
-    await tapText(tester, 'رفع خطای تمرینی');
+    await tapText(tester, 'رفع خطا');
     expect(repo.myCases.length, count);
-    expect(find.text('سلام، محمد'), findsOneWidget);
+    expect(find.text('تلاش دوباره'), findsNothing);
+    expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
     await unmountApp(tester, repo);
   });
   testWidgets('application validates input and blocks unchecked confirmation', (
     tester,
   ) async {
     final repo = await mountApp(tester, route: '/services/SRV-002/apply');
-    await tapText(tester, 'شرایط نمونه خدمت را خوانده‌ام.');
+    await tapText(tester, 'شرایط خدمت را خوانده‌ام.');
     await tapKey(tester, 'next-step');
     expect(find.text('این فیلد را تکمیل کنید.'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('field-title')), 'عنوان نمونه');
+    await tester.enterText(find.byKey(const Key('field-title')), 'عنوان درخواست');
     await tapKey(tester, 'next-step');
     await tester.enterText(
       find.byKey(const Key('field-description')),
-      'شرح کامل درخواست اطلاعات محلی نمونه',
+      'شرح کامل درخواست اطلاعات محلی',
     );
     await tapKey(tester, 'next-step');
     await tapKey(tester, 'next-step');

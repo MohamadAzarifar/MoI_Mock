@@ -190,7 +190,10 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
                           onTap: () => _open(banner),
-                          child: Ink(
+                          child: Semantics(
+                            button: true,
+                            label: banner.title,
+                            child: Ink(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(
                                 Brand.radiusLg,
@@ -316,6 +319,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
                                 ),
                               ],
                             ),
+                          ),
                           ),
                         ),
                       ),

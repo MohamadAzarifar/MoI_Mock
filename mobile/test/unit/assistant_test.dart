@@ -40,12 +40,12 @@ void main() {
       await engine.handleTurn(c.id, '@consent:no');
       expect(repo.get('conversation', c.id)!.flag('profileConsent'), false);
       await engine.handleTurn(c.id, '@region:TEH-CITY-D02');
-      await engine.handleTurn(c.id, 'عنوان درخواست نمونه');
+      await engine.handleTurn(c.id, 'عنوان درخواست');
       final invalid = await engine.handleTurn(c.id, 'کوتاه');
       expect(invalid.text('state'), 'collecting_description');
       final result = await engine.handleTurn(
         c.id,
-        'درخواست اطلاعات نمونه درباره خدمات محله دارم.',
+        'درخواست اطلاعات درباره خدمات محله دارم.',
       );
       final d = repo.get('draft', result.text('pendingDraftId'))!;
       expect(d.regionId, 'TEH-CITY-D02');
@@ -108,7 +108,7 @@ void main() {
     final before = repo.myCases.length;
     final c = await engine.startConversation();
     await engine.handleTurn(c.id, 'گزارش مشکل پسماند');
-    await engine.handleTurn(c.id, 'خیابان نمونه فاطمی');
+    await engine.handleTurn(c.id, 'خیابان فاطمی');
     await engine.handleTurn(c.id, '@region:TEH-CITY-D06');
     await engine.handleTurn(c.id, '@reject');
     expect(repo.myCases.length, before);

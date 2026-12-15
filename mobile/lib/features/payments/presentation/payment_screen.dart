@@ -62,7 +62,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
       return PageFrame(
         title: L.message193,
         children: [
-          const DemoLabel(text: L.message194),
           KeyValue(L.message195, service.title),
           KeyValue(L.message196, L.message190(fa(service.number('fee')))),
           if (success == null)

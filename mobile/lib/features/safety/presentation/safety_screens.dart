@@ -5,8 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/formatters.dart';
 
-const safetyNotice = L.message403;
-
 class SafetyScreen extends StatelessWidget {
   const SafetyScreen({super.key});
   @override
@@ -15,7 +13,6 @@ class SafetyScreen extends StatelessWidget {
     builder: (repo) => PageFrame(
       title: L.message159,
       children: [
-        const DemoLabel(text: safetyNotice, danger: true),
         const SectionTitle(L.message404),
         for (final a in repo.local('alert'))
           InfoCard(
@@ -63,7 +60,6 @@ class AlertScreen extends StatelessWidget {
       return PageFrame(
         title: L.message411,
         children: [
-          const DemoLabel(text: safetyNotice, danger: true),
           if (a == null)
             const EmptyState(message: L.message412)
           else ...[
@@ -81,11 +77,8 @@ class AlertScreen extends StatelessWidget {
               L.message282,
               displayDate(a.text('updatedAt'), time: true),
             ),
-            DemoLabel(
-              text: repo.clock.expired(a.text('validUntil'))
-                  ? L.message416
-                  : L.message417,
-            ),
+            if (repo.clock.expired(a.text('validUntil')))
+              const DemoLabel(text: L.message416),
             FilledButton(
               onPressed: () => context.push('/public/safety'),
               child: const Text(L.message418),
@@ -124,7 +117,6 @@ class ShelterScreen extends StatelessWidget {
       return PageFrame(
         title: s?.title ?? L.message422,
         children: [
-          const DemoLabel(text: safetyNotice, danger: true),
           if (s != null) ...[
             Text(s.text('description')),
             KeyValue(L.message423, repo.name('region', s.regionId)),

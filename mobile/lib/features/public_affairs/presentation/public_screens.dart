@@ -13,7 +13,6 @@ class PublicScreen extends StatelessWidget {
     title: L.message161,
     subtitle: L.message375,
     children: [
-      const DemoLabel(text: L.message376),
       for (final item in [
         ('elections', L.message377, Symbols.how_to_vote_rounded),
         ('organizations', L.message378, Symbols.groups_rounded),
@@ -48,12 +47,6 @@ class GuideScreen extends StatelessWidget {
           if (guide == null)
             const EmptyState()
           else ...[
-            DemoLabel(
-              danger: guide.text('topic') == 'safety',
-              text: guide.text('topic') == 'elections'
-                  ? L.message382
-                  : L.message383,
-            ),
             Text(
               guide.text('body'),
               style: Theme.of(context).textTheme.bodyLarge,
@@ -126,7 +119,6 @@ class _DivisionsScreenState extends State<DivisionsScreen> {
       return PageFrame(
         title: L.message397,
         children: [
-          const DemoLabel(text: L.message398),
           SearchBox(
             onChanged: (v) => setState(() => query = v),
             hint: L.message399,

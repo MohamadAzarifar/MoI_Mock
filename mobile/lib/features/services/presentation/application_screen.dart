@@ -321,8 +321,6 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                     const SizedBox(height: 16),
                     LinearProgressIndicator(value: (step + 1) / (last + 1)),
                     const SizedBox(height: 16),
-                    if (isIncident)
-                      const DemoLabel(danger: true, text: L.message564),
                     if (current.text('caseType') == 'suggestion') ...[
                       const SizedBox(height: 12),
                       const DemoLabel(text: L.message565),

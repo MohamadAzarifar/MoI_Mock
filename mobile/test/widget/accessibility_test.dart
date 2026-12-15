@@ -15,7 +15,7 @@ void main() {
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await go(tester, '/assistant');
         expect(find.byTooltip('ارسال پیام'), findsOneWidget);
-        expect(find.byTooltip('انتخاب عبارت صوتی نمونه'), findsOneWidget);
+        expect(find.byTooltip('انتخاب عبارت صوتی'), findsOneWidget);
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       } finally {
         semantics.dispose();

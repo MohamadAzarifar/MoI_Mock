@@ -16,8 +16,6 @@ import 'theme.dart';
 
 export 'page_background_texture.dart';
 
-const demoDisclaimer = L.message001;
-
 class NavChevron extends StatelessWidget {
   const NavChevron({super.key, this.size = 22, this.color});
   final double size;
@@ -33,7 +31,7 @@ class NavChevron extends StatelessWidget {
 }
 
 class DemoLabel extends StatelessWidget {
-  const DemoLabel({super.key, this.text = demoDisclaimer, this.danger = false});
+  const DemoLabel({super.key, required this.text, this.danger = false});
   final String text;
   final bool danger;
   @override
@@ -179,7 +177,6 @@ class PageFrame extends StatelessWidget {
     this.actions = const [],
     this.scrollKey,
     this.assistant = true,
-    this.showDemoLabel = false,
     this.padding,
     this.childSpacing = Brand.spaceLg,
     this.texture,
@@ -190,7 +187,6 @@ class PageFrame extends StatelessWidget {
   final List<Widget> children, actions;
   final String? scrollKey;
   final bool assistant;
-  final bool showDemoLabel;
   final EdgeInsetsGeometry? padding;
   final double childSpacing;
   final PageTextureKind? texture;
@@ -273,7 +269,6 @@ class PageFrame extends StatelessWidget {
               SizedBox(height: childSpacing),
             ],
             if (assistant) inset(const AssistantAskCta()),
-            if (showDemoLabel) inset(const DemoLabel()),
           ],
         ),
       ),
@@ -1445,7 +1440,6 @@ class _RepositoryGateState extends ConsumerState<RepositoryGate> {
           return PageFrame(
             title: L.message011,
             assistant: false,
-            showDemoLabel: true,
             children: [
               DemoLabel(text: errorMessage(snapshot.error!)),
               FilledButton(
@@ -1455,7 +1449,11 @@ class _RepositoryGateState extends ConsumerState<RepositoryGate> {
                 child: const Text(L.message012),
               ),
               OutlinedButton(
-                onPressed: () => repo.configure({'forcedError': ''}),
+                onPressed: () async {
+                  await repo.configure({'forcedError': ''});
+                  if (!mounted) return;
+                  setState(() => future = null);
+                },
                 child: const Text(L.message013),
               ),
               TextButton(

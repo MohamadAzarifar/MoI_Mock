@@ -33,7 +33,7 @@ void main() {
         );
         try {
           if (entry.key == 'form_error') {
-            await tapText(tester, 'شرایط نمونه خدمت را خوانده‌ام.');
+            await tapText(tester, 'شرایط خدمت را خوانده‌ام.');
             await tapKey(tester, 'next-step');
           }
           expect(tester.takeException(), isNull);

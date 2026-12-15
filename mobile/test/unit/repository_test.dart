@@ -114,8 +114,8 @@ void main() {
     final incident = await r.createDraft(
       caseType: 'incidentDemo',
       values: {
-        'title': 'حادثه تمرینی',
-        'description': 'شرح کامل حادثه کاملاً تمرینی',
+        'title': 'حادثه',
+        'description': 'شرح کامل حادثه',
       },
     );
     await expectLater(
@@ -212,7 +212,7 @@ void main() {
   test('case information updates source status and timeline', () async {
     await r.provideInformation(
       'CASE-DEMO-000112',
-      'توضیح تکمیلی کامل برای بررسی درخواست نمونه',
+      'توضیح تکمیلی کامل برای بررسی درخواست',
     );
     expect(r.caseById('CASE-DEMO-000112')!.status, 'underReview');
     expect(r.caseById('CASE-DEMO-000112')!.text('actionDescription'), '');
@@ -367,12 +367,12 @@ void main() {
   );
   test('urban district create update delete and block selected delete', () async {
     final created = await r.createUrbanDistrict(
-      title: 'تهران، منطقه آزمایشی',
+      title: 'تهران، منطقه سفارشی',
       parentId: 'TEH-CITY',
     );
     expect(created.text('level'), 'urbanDistrict');
     expect(created.text('parentId'), 'TEH-CITY');
-    expect(r.get('region', created.id)!.title, 'تهران، منطقه آزمایشی');
+    expect(r.get('region', created.id)!.title, 'تهران، منطقه سفارشی');
 
     await r.selectRegion(created.id);
     expect(r.regionId, created.id);

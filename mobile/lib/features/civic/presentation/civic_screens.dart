@@ -151,7 +151,6 @@ class _PollScreenState extends State<PollScreen> {
       return PageFrame(
         title: p.title,
         children: [
-          const DemoLabel(text: L.message229),
           Text(p.text('description')),
           KeyValue(L.message230, p.text('publisher')),
           KeyValue(

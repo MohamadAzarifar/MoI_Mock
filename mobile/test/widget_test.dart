@@ -22,7 +22,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('سلام، محمد'), findsOneWidget);
+      expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
       expect(find.byType(FloatingPillNavBar), findsOneWidget);
       for (var i = 0; i < 4; i++) {
         expect(find.byKey(Key('nav-$i')), findsOneWidget);
