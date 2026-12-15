@@ -289,50 +289,181 @@ class PageFrame extends StatelessWidget {
   }
 }
 
-class DetailScaffold extends StatelessWidget {
+/// Optional leave interceptor for detail routes (wizard back/home/system back).
+class DetailNavigationController extends ChangeNotifier {
+  Future<bool> Function()? _willLeave;
+
+  Future<bool> Function()? get willLeave => _willLeave;
+
+  set willLeave(Future<bool> Function()? value) {
+    if (identical(_willLeave, value)) return;
+    _willLeave = value;
+    notifyListeners();
+  }
+}
+
+class DetailNavigationScope extends InheritedNotifier<DetailNavigationController> {
+  const DetailNavigationScope({
+    super.key,
+    required DetailNavigationController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static DetailNavigationController? maybeOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<DetailNavigationScope>()
+      ?.notifier;
+}
+
+/// Registers [onWillLeave] with the enclosing [DetailScaffold] while mounted.
+/// Return `true` to allow leaving, `false` to stay.
+class DetailLeaveGuard extends StatefulWidget {
+  const DetailLeaveGuard({
+    super.key,
+    required this.onWillLeave,
+    required this.child,
+  });
+
+  final Future<bool> Function() onWillLeave;
+  final Widget child;
+
+  @override
+  State<DetailLeaveGuard> createState() => _DetailLeaveGuardState();
+}
+
+class _DetailLeaveGuardState extends State<DetailLeaveGuard> {
+  DetailNavigationController? _controller;
+
+  void _attach(DetailNavigationController? next) {
+    if (identical(_controller, next)) {
+      _controller?.willLeave = widget.onWillLeave;
+      return;
+    }
+    if (_controller != null &&
+        identical(_controller!.willLeave, widget.onWillLeave)) {
+      _controller!.willLeave = null;
+    }
+    _controller = next;
+    _controller?.willLeave = widget.onWillLeave;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _attach(DetailNavigationScope.maybeOf(context));
+  }
+
+  @override
+  void didUpdateWidget(covariant DetailLeaveGuard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _controller?.willLeave = widget.onWillLeave;
+  }
+
+  @override
+  void dispose() {
+    if (_controller != null &&
+        identical(_controller!.willLeave, widget.onWillLeave)) {
+      _controller!.willLeave = null;
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+class DetailScaffold extends StatefulWidget {
   const DetailScaffold({super.key, required this.child});
   final Widget child;
   @override
+  State<DetailScaffold> createState() => _DetailScaffoldState();
+}
+
+class _DetailScaffoldState extends State<DetailScaffold> {
+  final _nav = DetailNavigationController();
+
+  Future<void> _leave(void Function(BuildContext context) navigate) async {
+    final guard = _nav.willLeave;
+    if (guard != null) {
+      final allow = await guard();
+      if (!allow || !mounted) return;
+    }
+    if (!mounted) return;
+    navigate(context);
+  }
+
+  @override
+  void dispose() {
+    _nav.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          MediaQuery(
-            data: media.copyWith(padding: media.padding.copyWith(top: 0)),
-            child: FloatingAppBarInset(
-              clearance:
-                  FloatingChromeMetrics.contentClearance + media.padding.top,
-              child: child,
+    return ListenableBuilder(
+      listenable: _nav,
+      builder: (context, _) {
+        final guarded = _nav.willLeave != null;
+        return PopScope(
+          canPop: !guarded,
+          onPopInvokedWithResult: (didPop, result) async {
+            if (didPop || !guarded) return;
+            final allow = await _nav.willLeave!.call();
+            if (!allow || !mounted) return;
+            final router = GoRouter.of(this.context);
+            if (router.canPop()) {
+              router.pop();
+            } else {
+              router.go('/home');
+            }
+          },
+          child: DetailNavigationScope(
+            controller: _nav,
+            child: Scaffold(
+              body: Stack(
+                fit: StackFit.expand,
+                children: [
+                  MediaQuery(
+                    data: media.copyWith(
+                      padding: media.padding.copyWith(top: 0),
+                    ),
+                    child: FloatingAppBarInset(
+                      clearance:
+                          FloatingChromeMetrics.contentClearance +
+                          media.padding.top,
+                      child: widget.child,
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: FloatingEdgeScrim(
+                      edge: FloatingEdge.top,
+                      height: FloatingEdgeScrimMetrics.topHeight(context),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: FloatingDetailAppBar(
+                      onBack: () => _leave((ctx) {
+                        if (ctx.canPop()) {
+                          ctx.pop();
+                        } else {
+                          ctx.go('/home');
+                        }
+                      }),
+                      onHome: () => _leave((ctx) => ctx.go('/home')),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            child: FloatingEdgeScrim(
-              edge: FloatingEdge.top,
-              height: FloatingEdgeScrimMetrics.topHeight(context),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            child: FloatingDetailAppBar(
-              onBack: () {
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go('/home');
-                }
-              },
-              onHome: () => context.go('/home'),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

@@ -260,6 +260,70 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
     await _persist();
   }
 
+  Future<bool> _confirmLeave() async {
+    if (!mounted) return true;
+    if (draft == null || draft!.status == 'submitted') return true;
+    try {
+      await _persist();
+    } catch (_) {}
+    if (!mounted) return false;
+    final scheme = Theme.of(context).colorScheme;
+    final leave = await showModalBottomSheet<bool>(
+      context: context,
+      useRootNavigator: true,
+      backgroundColor: scheme.surface.withValues(alpha: .97),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  decoration: BoxDecoration(
+                    color: scheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+              Text(
+                L.message772,
+                style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                L.message773,
+                style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text(L.message774),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text(L.message775),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return leave == true;
+  }
+
   Future<void> _pay() async {
     setState(() => busy = true);
     try {
@@ -628,93 +692,98 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
         (step != paymentStep || paid) &&
         (step != 0 || accepted);
     final appBarClearance = FloatingAppBarInset.of(context);
-    return Column(
-      children: [
-        Expanded(
-          child: SafeArea(
-            top: appBarClearance == 0,
-            bottom: false,
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 840),
-                child: ListView(
-                  padding: EdgeInsetsDirectional.fromSTEB(
-                    16,
-                    20 + appBarClearance,
-                    16,
-                    24,
-                  ),
-                  children: [
-                    Text(
-                      L.message083,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.bold),
+    return DetailLeaveGuard(
+      onWillLeave: _confirmLeave,
+      child: Column(
+        children: [
+          Expanded(
+            child: SafeArea(
+              top: appBarClearance == 0,
+              bottom: false,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 840),
+                  child: ListView(
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      16,
+                      20 + appBarClearance,
+                      16,
+                      24,
                     ),
-                    Text(
-                      L.message563(
-                        fa(step + 1),
-                        fa(ngoWizardSteps.length),
-                        stepDef.title,
+                    children: [
+                      Text(
+                        L.message083,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      Text(
+                        L.message563(
+                          fa(step + 1),
+                          fa(ngoWizardSteps.length),
+                          stepDef.title,
+                        ),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    LinearProgressIndicator(
-                      value: (step + 1) / ngoWizardSteps.length,
-                    ),
-                    const SizedBox(height: 16),
-                    if (saveError != null) ...[
-                      DemoLabel(danger: true, text: saveError!),
-                      const SizedBox(height: 12),
-                    ],
-                    _stepBody(repo),
-                    if (step > 0) ...[
                       const SizedBox(height: 16),
-                      OutlinedButton(
-                        onPressed: busy ? null : _back,
-                        child: const Text(L.message582),
+                      LinearProgressIndicator(
+                        value: (step + 1) / ngoWizardSteps.length,
                       ),
+                      const SizedBox(height: 16),
+                      if (saveError != null) ...[
+                        DemoLabel(danger: true, text: saveError!),
+                        const SizedBox(height: 12),
+                      ],
+                      _stepBody(repo),
+                      if (step > 0) ...[
+                        const SizedBox(height: 16),
+                        OutlinedButton(
+                          onPressed: busy ? null : _back,
+                          child: const Text(L.message582),
+                        ),
+                      ],
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: busy
+                            ? null
+                            : () async {
+                                try {
+                                  await _persist();
+                                  if (context.mounted) {
+                                    context.go('/inbox?tab=drafts');
+                                  }
+                                } catch (_) {}
+                              },
+                        child: const Text(L.message583),
+                      ),
+                      const Text(L.message587),
                     ],
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: busy
-                          ? null
-                          : () async {
-                              try {
-                                await _persist();
-                                if (context.mounted) {
-                                  context.go('/inbox?tab=drafts');
-                                }
-                              } catch (_) {}
-                            },
-                      child: const Text(L.message583),
-                    ),
-                    const Text(L.message587),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        StickyCtaBar(
-          helper: step == paymentStep && !paid
-              ? Text(
-                  L.message760,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                )
-              : null,
-          primary: FilledButton(
-            key: Key(step == paymentStep && paid ? 'submit-draft' : 'next-step'),
-            onPressed: canPrimary ? _next : null,
-            child: Text(busy ? L.message580 : primaryLabel),
+          StickyCtaBar(
+            helper: step == paymentStep && !paid
+                ? Text(
+                    L.message760,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  )
+                : null,
+            primary: FilledButton(
+              key: Key(
+                step == paymentStep && paid ? 'submit-draft' : 'next-step',
+              ),
+              onPressed: canPrimary ? _next : null,
+              child: Text(busy ? L.message580 : primaryLabel),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

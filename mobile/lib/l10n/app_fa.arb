@@ -3270,5 +3270,21 @@
   "message771": "شرایط ثبت‌نام نمایشی را می‌پذیرم.",
   "@message771": {
     "description": "NGO intro acceptance checkbox"
+  },
+  "message772": "خروج از ثبت درخواست؟",
+  "@message772": {
+    "description": "NGO wizard leave confirmation title"
+  },
+  "message773": "پیشرفت شما به‌صورت پیش‌نویس در همین دستگاه ذخیره می‌شود. خارج می‌شوید؟",
+  "@message773": {
+    "description": "NGO wizard leave confirmation body"
+  },
+  "message774": "ادامه ویرایش",
+  "@message774": {
+    "description": "NGO wizard stay on form"
+  },
+  "message775": "خروج",
+  "@message775": {
+    "description": "NGO wizard confirm leave"
   }
 }

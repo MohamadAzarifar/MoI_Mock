@@ -2412,4 +2412,17 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message771 => 'شرایط ثبت‌نام نمایشی را می‌پذیرم.';
+
+  @override
+  String get message772 => 'خروج از ثبت درخواست؟';
+
+  @override
+  String get message773 =>
+      'پیشرفت شما به‌صورت پیش‌نویس در همین دستگاه ذخیره می‌شود. خارج می‌شوید؟';
+
+  @override
+  String get message774 => 'ادامه ویرایش';
+
+  @override
+  String get message775 => 'خروج';
 }

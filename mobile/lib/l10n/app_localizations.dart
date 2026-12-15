@@ -4653,6 +4653,30 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'شرایط ثبت‌نام نمایشی را می‌پذیرم.'**
   String get message771;
+
+  /// NGO wizard leave confirmation title
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج از ثبت درخواست؟'**
+  String get message772;
+
+  /// NGO wizard leave confirmation body
+  ///
+  /// In fa, this message translates to:
+  /// **'پیشرفت شما به‌صورت پیش‌نویس در همین دستگاه ذخیره می‌شود. خارج می‌شوید؟'**
+  String get message773;
+
+  /// NGO wizard stay on form
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه ویرایش'**
+  String get message774;
+
+  /// NGO wizard confirm leave
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج'**
+  String get message775;
 }
 
 class _AppLocalizationsDelegate

@@ -760,4 +760,9 @@ abstract final class L {
   static const message769 = "طول متن بیش از حد مجاز است.";
   static const message770 = "ادامه به پرداخت";
   static const message771 = "شرایط ثبت‌نام نمایشی را می‌پذیرم.";
+  static const message772 = "خروج از ثبت درخواست؟";
+  static const message773 =
+      "پیشرفت شما به‌صورت پیش‌نویس در همین دستگاه ذخیره می‌شود. خارج می‌شوید؟";
+  static const message774 = "ادامه ویرایش";
+  static const message775 = "خروج";
 }

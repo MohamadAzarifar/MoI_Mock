@@ -16,19 +16,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "issue",
     "popularity": 99,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -47,19 +41,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 97,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -78,19 +66,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 96,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -109,19 +91,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 95,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -140,19 +116,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 94,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -171,19 +141,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 93,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -202,19 +166,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 92,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -233,19 +191,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 91,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -264,19 +216,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 90,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -295,19 +241,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 89,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -326,19 +266,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 88,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -357,19 +291,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 87,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -388,19 +316,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 86,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -421,19 +343,13 @@
       "مفاد اساسنامه و ساختار هیئت مدیره",
       "پرداخت هزینه نمایشی و بازبینی نهایی"
     ],
-    "documents": [
-      "بدون پیوست در نسخه نمایشی"
-    ],
+    "documents": ["بدون پیوست در نسخه"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۱۲ دقیقه",
     "fee": 250000,
     "schemaId": "ngoRegister",
     "popularity": 98,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -452,19 +368,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 150000,
     "schemaId": "application",
     "popularity": 97,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -483,19 +393,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 96,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -514,19 +418,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 95,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -545,19 +443,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 94,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -576,19 +468,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 93,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -607,19 +493,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 92,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -638,19 +518,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 91,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -669,19 +543,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 90,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -700,19 +568,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 89,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -731,19 +593,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 88,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -762,19 +618,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 87,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -793,19 +643,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 86,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -824,19 +668,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 85,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -855,19 +693,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 84,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -886,19 +718,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 83,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -917,19 +743,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 82,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -948,19 +768,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 81,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -979,19 +793,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 80,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1010,19 +818,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 79,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1041,19 +843,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 78,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1072,19 +868,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 77,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1103,19 +893,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 76,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1134,19 +918,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 75,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1165,19 +943,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 74,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1196,19 +968,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 73,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1227,19 +993,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 72,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1258,19 +1018,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 71,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1289,19 +1043,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 70,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1320,19 +1068,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 69,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1351,19 +1093,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 68,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1382,19 +1118,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 67,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1413,19 +1143,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 66,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1444,19 +1168,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 65,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1475,19 +1193,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 64,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1506,19 +1218,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 63,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1537,19 +1243,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 62,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1568,19 +1268,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 61,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1599,19 +1293,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 60,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1630,19 +1318,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 59,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1661,19 +1343,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 58,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1692,19 +1368,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 57,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1723,19 +1393,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 56,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1754,19 +1418,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 55,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1785,19 +1443,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 54,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1816,19 +1468,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 53,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1847,19 +1493,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 52,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1878,19 +1518,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 51,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1909,19 +1543,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 50,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1940,19 +1568,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 49,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -1971,19 +1593,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 48,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "service",
@@ -2002,19 +1618,13 @@
       "شرح روشن درخواست",
       "بازبینی و تأیید اطلاعات"
     ],
-    "documents": [
-      "پیوست اختیاری"
-    ],
+    "documents": ["پیوست اختیاری"],
     "audience": "شهروند",
     "duration": "زمان تقریبی: ۳ دقیقه",
     "fee": 0,
     "schemaId": "application",
     "popularity": 47,
-    "regionIds": [
-      "TEH-CITY-D06",
-      "TEH-CITY-D02",
-      "ISF-CITY-D01"
-    ]
+    "regionIds": ["TEH-CITY-D06", "TEH-CITY-D02", "ISF-CITY-D01"]
   },
   {
     "kind": "schema",
