@@ -5,7 +5,7 @@ import '../features/assistant/presentation/assistant_sheet.dart';
 /// Tab roots hosted by [StatefulShellRoute]. Pushing these while a root
 /// detail sits above the shell clones the shell page with the same key and
 /// trips Navigator's duplicate-page-key assert — always [go] to them instead.
-const shellLocations = {'/home', '/services', '/inbox', '/area'};
+const shellLocations = {'/home', '/wallet', '/services', '/inbox', '/area'};
 
 bool isShellLocation(String location) =>
     shellLocations.contains(Uri.tryParse(location)?.path ?? location);

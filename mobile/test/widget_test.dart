@@ -8,7 +8,7 @@ import 'unit/repository_test.dart' as fixtures;
 
 void main() {
   testWidgets(
-    'home renders RTL identity and exactly four floating nav destinations',
+    'home renders RTL identity and exactly five floating nav destinations',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -24,7 +24,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
       expect(find.byType(FloatingPillNavBar), findsOneWidget);
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 5; i++) {
         expect(find.byKey(Key('nav-$i')), findsOneWidget);
       }
       expect(

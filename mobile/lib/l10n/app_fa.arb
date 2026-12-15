@@ -3286,5 +3286,9 @@
   "message775": "خروج",
   "@message775": {
     "description": "NGO wizard confirm leave"
+  },
+  "message776": "کیف پول",
+  "@message776": {
+    "description": "Shell tab: wallet"
   }
 }

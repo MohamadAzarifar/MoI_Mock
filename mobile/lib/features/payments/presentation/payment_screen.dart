@@ -12,7 +12,7 @@ class PaymentsScreen extends StatelessWidget {
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'payment',
     builder: (repo) => PageFrame(
-      title: L.message187,
+      title: L.message776,
       children: [
         if (repo.all('payment').isEmpty)
           const EmptyState(

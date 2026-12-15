@@ -35,7 +35,7 @@ void main() {
     '/notifications',
     '/appointments',
     '/appointments/new',
-    '/payments',
+    '/wallet',
     '/profile',
     '/settings',
     '/demo',
@@ -99,8 +99,8 @@ void main() {
     await go(tester, '/services');
     await tester.enterText(find.byType(TextField).first, 'اطلاعات');
     await settle(tester);
+    await tapKey(tester, 'nav-3');
     await tapKey(tester, 'nav-2');
-    await tapKey(tester, 'nav-1');
     expect(find.text('اطلاعات'), findsOneWidget);
     await unmountApp(tester, repo);
   });

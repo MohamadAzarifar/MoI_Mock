@@ -132,7 +132,7 @@ class _InboxScreenState extends State<InboxScreen> {
                 label: const Text(L.message264),
               ),
               OutlinedButton.icon(
-                onPressed: () => context.push('/payments'),
+                onPressed: () => context.openRoute('/wallet'),
                 icon: const Icon(Symbols.receipt_long_rounded),
                 label: const Text(L.message265),
               ),

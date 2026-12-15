@@ -2425,4 +2425,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message775 => 'خروج';
+
+  @override
+  String get message776 => 'کیف پول';
 }

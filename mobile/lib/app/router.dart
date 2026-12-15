@@ -92,6 +92,14 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/wallet',
+                builder: (context, state) => const PaymentsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/services',
                 builder: (context, state) => const ServicesScreen(),
               ),
@@ -177,7 +185,6 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
           appointmentId: s.uri.queryParameters['appointmentId'],
         ),
       ),
-      detail('/payments', (s) => const PaymentsScreen()),
       detail('/payments/:id', (s) => PaymentScreen(s.pathParameters['id']!)),
       detail(
         '/area/selector',
@@ -268,12 +275,14 @@ class AppShell extends ConsumerWidget {
     final wide = MediaQuery.sizeOf(context).width >= 600;
     const labels = [
       L.message005,
+      L.message776,
       L.message038,
       L.message039,
       L.message040,
     ];
     const icons = [
       Symbols.home_rounded,
+      Symbols.account_balance_wallet_rounded,
       Symbols.grid_view_rounded,
       Symbols.inbox_rounded,
       Symbols.location_on_rounded,
@@ -309,7 +318,7 @@ class AppShell extends ConsumerWidget {
             labelType: NavigationRailLabelType.all,
             onDestinationSelected: (i) => shell.goBranch(i),
             destinations: List.generate(
-              4,
+              labels.length,
               (i) => NavigationRailDestination(
                 icon: Icon(icons[i], fill: 0),
                 selectedIcon: Icon(icons[i], fill: 1),

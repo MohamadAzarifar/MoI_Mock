@@ -4677,6 +4677,12 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'خروج'**
   String get message775;
+
+  /// Shell tab: wallet
+  ///
+  /// In fa, this message translates to:
+  /// **'کیف پول'**
+  String get message776;
 }
 
 class _AppLocalizationsDelegate
