@@ -109,7 +109,7 @@ abstract final class L {
   static const message108 = "رزرو نوبت";
   static const message109 = "این مراکز به منطقه انتخابی شما مربوط‌اند.";
   static String message110(Object? p0) => ["منبع: اخبار مدیریت بحران؛ ناشر: گروه محتوا؛ تاریخ: ", p0, "."].join();
-  static const message111 = "اخبار";
+  static const message111 = "اخبار و اطلاعیه‌ها";
   static const message112 = "منبع راهنما";
   static const message113 = "اطلاعات کافی وجود ندارد. من فقط خدمات، فرم، پرونده‌های خودتان، نوبت و اطلاعات محلی را پوشش می‌دهم و تصمیم حقوقی، انتخاباتی یا امدادی نمی‌گیرم.";
   static const message114 = "کشف خدمت";
@@ -157,7 +157,7 @@ abstract final class L {
   static const message156 = "محله، مراکز و پروژه‌ها";
   static const message157 = "مشارکت شهروندی";
   static const message158 = "با هم برای محله بهتر";
-  static const message159 = "اخبار";
+  static const message159 = "اخبار و اطلاعیه‌ها";
   static const message160 = "ستاد مدیریت بحران";
   static const message161 = "امور عمومی کشور";
   static const message162 = "راهنمای عمومی";
@@ -181,7 +181,7 @@ abstract final class L {
   static const message180 = "هنوز درخواستی ثبت نکرده‌اید";
   static const message181 = "در منطقه شما";
   static String message182(Object? p0) => ["", p0, "٪ · شاخص"].join();
-  static const message183 = "اخبار";
+  static const message183 = "اخبار و اطلاعیه‌ها";
   static String message184(Object? p0) => ["هشدار · ", p0, ""].join();
   static const message185 = "پایان اعتبار";
   static const message186 = "اطلاع‌رسانی";
@@ -806,7 +806,7 @@ abstract final class L {
   static const message815 = "شارژ کیف پول";
   static const message816 = "تراکنش پیدا نشد";
   static const message817 = "کپی شناسه رسید";
-  static const message818 = "اخبار بیشتر";
+  static const message818 = "بیشتر";
   static const message819 = "اخبار مدیریت بحران";
   static const message820 = "ستاد مدیریت بحران";
   static const message821 = "خبر پیدا نشد.";

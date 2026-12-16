@@ -459,7 +459,7 @@
       }
     }
   },
-  "message111": "اخبار",
+  "message111": "اخبار و اطلاعیه‌ها",
   "@message111": {
     "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
   },
@@ -671,7 +671,7 @@
   "@message158": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message159": "اخبار",
+  "message159": "اخبار و اطلاعیه‌ها",
   "@message159": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -782,7 +782,7 @@
       }
     }
   },
-  "message183": "اخبار",
+  "message183": "اخبار و اطلاعیه‌ها",
   "@message183": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -3462,7 +3462,7 @@
   "@message817": {
     "description": "Wallet copy receipt"
   },
-  "message818": "اخبار بیشتر",
+  "message818": "بیشتر",
   "@message818": {
     "description": "Home news section CTA"
   },

@@ -356,7 +356,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message111 => 'اخبار';
+  String get message111 => 'اخبار و اطلاعیه‌ها';
 
   @override
   String get message112 => 'منبع راهنما';
@@ -510,7 +510,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message158 => 'با هم برای محله بهتر';
 
   @override
-  String get message159 => 'اخبار';
+  String get message159 => 'اخبار و اطلاعیه‌ها';
 
   @override
   String get message160 => 'ستاد مدیریت بحران';
@@ -588,7 +588,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message183 => 'اخبار';
+  String get message183 => 'اخبار و اطلاعیه‌ها';
 
   @override
   String message184(String p0) {
@@ -2559,7 +2559,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message817 => 'کپی شناسه رسید';
 
   @override
-  String get message818 => 'اخبار بیشتر';
+  String get message818 => 'بیشتر';
 
   @override
   String get message819 => 'اخبار مدیریت بحران';

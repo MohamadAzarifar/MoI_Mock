@@ -88,7 +88,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
       );
       await settle(tester);
       expect(repo.regionId, 'TEH-CITY-D02');
-      expect(find.text('اخبار'), findsWidgets);
+      expect(find.text('اخبار و اطلاعیه‌ها'), findsWidgets);
       await go(tester, '/profile');
       expect(find.text('محمد رضایی'), findsOneWidget);
       expect(find.text('تهران، منطقه ۲'), findsWidgets);
@@ -373,9 +373,9 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
   });
   journey('J-09 news list and detail from home', (tester, repo) async {
     await go(tester, '/home');
-    expect(find.text('اخبار'), findsWidgets);
-    expect(find.text('اخبار بیشتر'), findsOneWidget);
-    await tapText(tester, 'اخبار بیشتر');
+    expect(find.text('اخبار و اطلاعیه‌ها'), findsWidgets);
+    expect(find.text('بیشتر'), findsOneWidget);
+    await tapText(tester, 'بیشتر');
     expect(find.text('اخبار مدیریت بحران'), findsOneWidget);
     expect(repo.all('news'), isNotEmpty);
     final featured = repo.all('news').firstWhere((e) => e.flag('featured'));
@@ -444,7 +444,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     expect(repo.clock.offsetMinutes, 0);
     expect(repo.myCases.length, 4);
     await go(tester, '/home');
-    expect(find.text('اخبار'), findsWidgets);
+    expect(find.text('اخبار و اطلاعیه‌ها'), findsWidgets);
   });
 
   journey('J-NGO SRV-002 wizard review, payment gate, track number receipt', (

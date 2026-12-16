@@ -459,10 +459,17 @@ class _DetailScaffoldState extends State<DetailScaffold> {
 }
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.title, {super.key, this.action, this.onTap});
+  const SectionTitle(
+    this.title, {
+    super.key,
+    this.action,
+    this.onTap,
+    this.chevron = false,
+  });
   final String title;
   final String? action;
   final VoidCallback? onTap;
+  final bool chevron;
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -478,7 +485,25 @@ class SectionTitle extends StatelessWidget {
             fontWeight: FontWeight.w700,
           ),
         ),
-        if (action != null) TextButton(onPressed: onTap, child: Text(action!)),
+        if (action != null)
+          TextButton(
+            onPressed: onTap,
+            child: chevron
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(action!),
+                      const SizedBox(width: 2),
+                      Icon(
+                        // matchTextDirection: true — mirrors correctly in RTL.
+                        Symbols.chevron_right_rounded,
+                        size: 18,
+                        color: scheme.primary,
+                      ),
+                    ],
+                  )
+                : Text(action!),
+          ),
       ],
     );
   }

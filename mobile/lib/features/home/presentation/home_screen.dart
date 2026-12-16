@@ -68,16 +68,17 @@ class HomeScreen extends StatelessWidget {
         children: [
           if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
           if (news.isNotEmpty) ...[
-            const SectionTitle(L.message183),
+            SectionTitle(
+              L.message183,
+              action: L.message818,
+              onTap: () => context.push('/news'),
+              chevron: true,
+            ),
             ...news.map(
               (e) => NewsCompactCard(
                 item: e,
                 onTap: () => context.push('/news/${e.id}'),
               ),
-            ),
-            OutlinedButton(
-              onPressed: () => context.push('/news'),
-              child: const Text(L.message818),
             ),
           ],
           if (attention.isNotEmpty) ...[

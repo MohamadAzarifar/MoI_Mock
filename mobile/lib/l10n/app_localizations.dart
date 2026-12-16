@@ -751,7 +751,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
   ///
   /// In fa, this message translates to:
-  /// **'اخبار'**
+  /// **'اخبار و اطلاعیه‌ها'**
   String get message111;
 
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
@@ -1039,7 +1039,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'اخبار'**
+  /// **'اخبار و اطلاعیه‌ها'**
   String get message159;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -1183,7 +1183,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'اخبار'**
+  /// **'اخبار و اطلاعیه‌ها'**
   String get message183;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -4933,7 +4933,7 @@ abstract class AppLocalizations {
   /// Home news section CTA
   ///
   /// In fa, this message translates to:
-  /// **'اخبار بیشتر'**
+  /// **'بیشتر'**
   String get message818;
 
   /// News list screen title

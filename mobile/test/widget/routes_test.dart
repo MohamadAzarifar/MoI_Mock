@@ -91,7 +91,7 @@ void main() {
       'خدمات من',
       'زندگی در منطقه من',
       'مشارکت شهروندی',
-      'اخبار',
+      'اخبار و اطلاعیه‌ها',
       'امور عمومی کشور',
     ]) {
       await reveal(tester, find.text(title));
@@ -125,7 +125,7 @@ void main() {
     await tapText(tester, 'رفع خطا');
     expect(repo.myCases.length, count);
     expect(find.text('تلاش دوباره'), findsNothing);
-    expect(find.text('اخبار'), findsWidgets);
+    expect(find.text('اخبار و اطلاعیه‌ها'), findsWidgets);
     await unmountApp(tester, repo);
   });
   testWidgets('application validates input and blocks unchecked confirmation', (
