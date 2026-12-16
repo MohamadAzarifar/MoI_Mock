@@ -14,7 +14,7 @@ import 'data/app_database.dart';
 import 'data/demo_repository.dart';
 import 'features/onboarding/presentation/iran_outline_illustration.dart';
 
-const _splashBg = Brand.primary;
+const _splashBg = Brand.ink;
 const _splashAccent = Brand.sky;
 const _splashTagline = Brand.warning;
 const _splashMinDuration = Duration(seconds: 15);
@@ -97,7 +97,7 @@ class _BootstrapState extends State<Bootstrap> {
                         Color(0x00023047),
                         Color(0x22023047),
                         Color(0xB3023047),
-                        Brand.primary,
+                        Brand.ink,
                       ],
                       stops: [0, .45, .78, 1],
                     ),

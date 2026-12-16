@@ -11,17 +11,18 @@ import '../../../domain/entities/entity.dart';
 
 const _sparkle = Brand.sky;
 
-Color _bannerColor(String key) => switch (key) {
-  'teal' => Brand.teal,
-  'ink' => Brand.ink,
-  _ => Brand.primary,
-};
+/// Off-palette carousel tones (not Brand / Coolors), cycled per slide.
+const _carouselTones = <(Color, Color)>[
+  (Color(0xFF5B21B6), Color(0xFF2E1065)), // violet
+  (Color(0xFF9F1239), Color(0xFF4C0519)), // rose
+  (Color(0xFF166534), Color(0xFF14532D)), // forest
+  (Color(0xFF1D4ED8), Color(0xFF1E3A8A)), // royal
+  (Color(0xFF86198F), Color(0xFF701A75)), // fuchsia
+  (Color(0xFF9A3412), Color(0xFF7C2D12)), // rust
+];
 
-Color _bannerEnd(String key) => switch (key) {
-  'teal' => Brand.primary,
-  'ink' => Brand.pageDark,
-  _ => Brand.pageDark,
-};
+(Color, Color) _toneFor(int index) =>
+    _carouselTones[index % _carouselTones.length];
 
 IconData _bannerIcon(String destination) {
   if (destination == 'assistant') return Symbols.auto_awesome_rounded;
@@ -136,7 +137,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
     final banners = widget.banners;
     if (banners.isEmpty) return const SizedBox.shrink();
 
-    final activeColor = _bannerColor(banners[_index].text('color'));
+    final (activeColor, _) = _toneFor(_index);
     final activeDetails = _bannerDetails(banners[_index]);
 
     return Column(
@@ -156,8 +157,7 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
             },
             itemBuilder: (context, i) {
               final banner = banners[i];
-              final color = _bannerColor(banner.text('color'));
-              final end = _bannerEnd(banner.text('color'));
+              final (color, end) = _toneFor(i);
               final active = i == _index;
               final scale = _reduceMotion ? 1.0 : (active ? 1.0 : 0.94);
               final opacity = active ? 1.0 : 0.72;

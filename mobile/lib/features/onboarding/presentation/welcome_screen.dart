@@ -283,7 +283,7 @@ class _WelcomeHero extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const ColoredBox(color: Brand.primary),
+            const ColoredBox(color: Brand.ink),
             const Padding(
               padding: EdgeInsets.fromLTRB(
                 Brand.spaceLg,
@@ -302,7 +302,7 @@ class _WelcomeHero extends StatelessWidget {
                     Color(0x00023047),
                     Color(0x22023047),
                     Color(0xB3023047),
-                    Brand.primary,
+                    Brand.ink,
                   ],
                   stops: [0, .5, .78, 1],
                 ),
