@@ -109,7 +109,8 @@ class NewsDetailScreen extends StatelessWidget {
     builder: (repo) {
       final n = repo.get('news', id);
       return PageFrame(
-        title: n?.title ?? L.message819,
+        // Title lives in the body under the banner — avoid duplicating it here.
+        title: n == null ? L.message819 : null,
         children: [
           if (n == null)
             const EmptyState(message: L.message821)
@@ -117,7 +118,9 @@ class NewsDetailScreen extends StatelessWidget {
             NewsFeaturedCard(item: n, onTap: null, compactHero: true),
             Text(
               n.title,
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             Text(n.text('body')),
             KeyValue(L.message344, n.text('publisher')),
