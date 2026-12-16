@@ -352,11 +352,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message110(String p0) {
-    return 'منبع: راهنمای بحران؛ ناشر: گروه محتوا؛ تاریخ: $p0.';
+    return 'منبع: اخبار مدیریت بحران؛ ناشر: گروه محتوا؛ تاریخ: $p0.';
   }
 
   @override
-  String get message111 => 'هشدارها';
+  String get message111 => 'اخبار';
 
   @override
   String get message112 => 'منبع راهنما';
@@ -510,10 +510,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message158 => 'با هم برای محله بهتر';
 
   @override
-  String get message159 => 'امنیت و بحران';
+  String get message159 => 'اخبار';
 
   @override
-  String get message160 => 'آگاهی و آمادگی';
+  String get message160 => 'ستاد مدیریت بحران';
 
   @override
   String get message161 => 'امور عمومی کشور';
@@ -588,7 +588,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get message183 => 'هشدارها و اطلاعیه‌ها';
+  String get message183 => 'اخبار';
 
   @override
   String message184(String p0) {
@@ -2557,4 +2557,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message817 => 'کپی شناسه رسید';
+
+  @override
+  String get message818 => 'اخبار بیشتر';
+
+  @override
+  String get message819 => 'اخبار مدیریت بحران';
+
+  @override
+  String get message820 => 'ستاد مدیریت بحران';
+
+  @override
+  String get message821 => 'خبر پیدا نشد.';
+
+  @override
+  String get message822 => 'منبع';
 }

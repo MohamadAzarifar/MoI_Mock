@@ -431,7 +431,7 @@ class LocalAssistantEngine implements AssistantEngine {
         L.message110(displayDate(repository.clock.iso)),
         intent: intent,
         cards: [
-          {'kind': 'navigation', 'title': L.message111, 'route': '/safety'},
+          {'kind': 'navigation', 'title': L.message111, 'route': '/news'},
           {
             'kind': 'navigation',
             'title': L.message112,

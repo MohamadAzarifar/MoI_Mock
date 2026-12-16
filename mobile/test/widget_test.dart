@@ -22,7 +22,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
+      expect(find.text('اخبار'), findsWidgets);
       expect(find.byType(FloatingPillNavBar), findsOneWidget);
       for (var i = 0; i < 5; i++) {
         expect(find.byKey(Key('nav-$i')), findsOneWidget);

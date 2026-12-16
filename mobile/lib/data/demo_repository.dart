@@ -22,7 +22,7 @@ class DemoRepository extends ChangeNotifier
   bool _disposed = false;
   bool _closed = false;
   /// Bump when asset seed catalog changes so existing installs reseed.
-  static const currentSeedVersion = 8;
+  static const currentSeedVersion = 9;
   static const privateKinds = {
     'case',
     'draft',

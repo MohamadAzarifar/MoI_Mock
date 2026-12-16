@@ -88,7 +88,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
       );
       await settle(tester);
       expect(repo.regionId, 'TEH-CITY-D02');
-      expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
+      expect(find.text('اخبار'), findsWidgets);
       await go(tester, '/profile');
       expect(find.text('محمد رضایی'), findsOneWidget);
       expect(find.text('تهران، منطقه ۲'), findsWidgets);
@@ -371,18 +371,17 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     await reveal(tester, find.text(c.title));
     expect(find.text(c.title), findsOneWidget);
   });
-  journey('J-09 exercise warning, source guide and shelter map', (
-    tester,
-    repo,
-  ) async {
-    await go(tester, '/safety');
-    expect(find.text('هشدارهای منطقه'), findsOneWidget);
-    await go(tester, '/safety/alerts/ALERT-001');
-    expect(find.text('هشدار'), findsOneWidget);
-    await tapText(tester, 'مشاهده راهنمای عمومی');
-    await tapText(tester, 'مراکز اسکان');
-    expect(find.text('نقشه محلی'), findsOneWidget);
-    expect(repo.local('shelter'), isNotEmpty);
+  journey('J-09 news list and detail from home', (tester, repo) async {
+    await go(tester, '/home');
+    expect(find.text('اخبار'), findsWidgets);
+    expect(find.text('اخبار بیشتر'), findsOneWidget);
+    await tapText(tester, 'اخبار بیشتر');
+    expect(find.text('اخبار مدیریت بحران'), findsOneWidget);
+    expect(repo.all('news'), isNotEmpty);
+    final featured = repo.all('news').firstWhere((e) => e.flag('featured'));
+    await go(tester, '/news/${featured.id}');
+    expect(find.text(featured.title), findsWidgets);
+    expect(find.textContaining('نمایش تجربه شهروند'), findsOneWidget);
   });
   journey(
     'J-10 public guides and administrative levels stay explicitly unofficial',
@@ -445,7 +444,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     expect(repo.clock.offsetMinutes, 0);
     expect(repo.myCases.length, 4);
     await go(tester, '/home');
-    expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
+    expect(find.text('اخبار'), findsWidgets);
   });
 
   journey('J-NGO SRV-002 wizard review, payment gate, track number receipt', (

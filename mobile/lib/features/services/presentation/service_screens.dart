@@ -15,7 +15,7 @@ const journeyFacets = <String, (String, IconData, String)>{
   'services': (L.message153, Symbols.assignment_rounded, L.message154),
   'area': (L.message155, Symbols.location_on_rounded, L.message156),
   'civic': (L.message157, Symbols.groups_rounded, L.message158),
-  'safety': (L.message159, Symbols.shield_rounded, L.message160),
+  'news': (L.message159, Symbols.newspaper_rounded, L.message160),
   'public': (L.message161, Symbols.account_balance_rounded, L.message162),
 };
 
@@ -41,7 +41,7 @@ const serviceFacets = <String, (String, IconData)>{
   'services': (L.message153, Symbols.assignment_rounded),
   'area': (L.message155, Symbols.location_on_rounded),
   'civic': (L.message157, Symbols.groups_rounded),
-  'safety': (L.message159, Symbols.shield_rounded),
+  'news': (L.message159, Symbols.newspaper_rounded),
   'public': (L.message161, Symbols.account_balance_rounded),
   ...moiHelpDeskFacets,
 };

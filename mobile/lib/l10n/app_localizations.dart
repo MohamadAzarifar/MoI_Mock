@@ -745,13 +745,13 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
   ///
   /// In fa, this message translates to:
-  /// **'منبع: راهنمای بحران؛ ناشر: گروه محتوا؛ تاریخ: {p0}.'**
+  /// **'منبع: اخبار مدیریت بحران؛ ناشر: گروه محتوا؛ تاریخ: {p0}.'**
   String message110(String p0);
 
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
   ///
   /// In fa, this message translates to:
-  /// **'هشدارها'**
+  /// **'اخبار'**
   String get message111;
 
   /// UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart
@@ -1039,13 +1039,13 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'امنیت و بحران'**
+  /// **'اخبار'**
   String get message159;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'آگاهی و آمادگی'**
+  /// **'ستاد مدیریت بحران'**
   String get message160;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -1183,7 +1183,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'هشدارها و اطلاعیه‌ها'**
+  /// **'اخبار'**
   String get message183;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -4929,6 +4929,36 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'کپی شناسه رسید'**
   String get message817;
+
+  /// Home news section CTA
+  ///
+  /// In fa, this message translates to:
+  /// **'اخبار بیشتر'**
+  String get message818;
+
+  /// News list screen title
+  ///
+  /// In fa, this message translates to:
+  /// **'اخبار مدیریت بحران'**
+  String get message819;
+
+  /// News list screen subtitle
+  ///
+  /// In fa, this message translates to:
+  /// **'ستاد مدیریت بحران'**
+  String get message820;
+
+  /// News detail missing state
+  ///
+  /// In fa, this message translates to:
+  /// **'خبر پیدا نشد.'**
+  String get message821;
+
+  /// News detail source label
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع'**
+  String get message822;
 }
 
 class _AppLocalizationsDelegate

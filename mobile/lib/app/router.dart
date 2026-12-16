@@ -18,6 +18,7 @@ import '../features/inbox/presentation/inbox_screens.dart';
 import '../features/area/presentation/area_screens.dart';
 import '../features/civic/presentation/civic_screens.dart';
 import '../features/safety/presentation/safety_screens.dart';
+import '../features/news/presentation/news_screens.dart';
 import '../features/public_affairs/presentation/public_screens.dart';
 import '../features/assistant/presentation/assistant_screen.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
@@ -231,18 +232,11 @@ GoRouter createRouter(DemoRepository repo, {String initialLocation = '/home'}) {
         '/civic/volunteer/:id',
         (s) => VolunteerScreen(s.pathParameters['id']!),
       ),
-      detail('/safety', (s) => const SafetyScreen()),
-      detail('/safety/alerts/:id', (s) => AlertScreen(s.pathParameters['id']!)),
+      detail('/news', (s) => const NewsListScreen()),
+      detail('/news/:id', (s) => NewsDetailScreen(s.pathParameters['id']!)),
       detail(
         '/safety/shelters/:id',
         (s) => ShelterScreen(s.pathParameters['id']!),
-      ),
-      detail(
-        '/safety/report',
-        (s) => const ApplicationScreen(
-          serviceId: 'SRV-010',
-          caseType: 'incidentDemo',
-        ),
       ),
       detail('/public', (s) => const PublicScreen()),
       detail('/public/divisions', (s) => const DivisionsScreen()),

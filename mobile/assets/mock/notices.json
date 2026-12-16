@@ -114,9 +114,9 @@
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
     "ownerId": "USR-DEMO-001",
-    "title": "تمرین اطلاع‌رسانی محله",
+    "title": "خبر مدیریت بحران",
     "body": "برای مشاهده اطلاعات وارد جزئیات شوید.",
-    "target": "/safety/alerts/ALERT-001",
+    "target": "/news/NEWS-001",
     "isRead": true,
     "type": "sample",
     "publisher": "مرکز اعلان محلی"

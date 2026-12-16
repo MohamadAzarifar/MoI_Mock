@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "baseTime": "2026-11-17T05:30:00Z",
   "files": [
     "citizens.json",
@@ -11,6 +11,7 @@
     "projects.json",
     "notices.json",
     "alerts.json",
+    "news.json",
     "civic.json",
     "guides.json",
     "assistant_scenarios.json",

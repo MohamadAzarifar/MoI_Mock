@@ -6,6 +6,7 @@ import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
+import '../../news/presentation/news_screens.dart';
 import 'home_banner_carousel.dart';
 import 'home_region_weather_chip.dart';
 import 'mock_weather.dart';
@@ -14,7 +15,7 @@ const domains = <String, (String, IconData, String)>{
   'moi': (L.message736, Symbols.apartment_rounded, L.message737),
   'services': (L.message153, Symbols.assignment_rounded, L.message154),
   'area': (L.message155, Symbols.location_on_rounded, L.message156),
-  'safety': (L.message159, Symbols.shield_rounded, L.message160),
+  'news': (L.message159, Symbols.newspaper_rounded, L.message160),
   'civic': (L.message157, Symbols.groups_rounded, L.message158),
   'public': (L.message161, Symbols.account_balance_rounded, L.message162),
 };
@@ -34,7 +35,7 @@ class HomeScreen extends StatelessWidget {
           .where((e) => e.status == 'draft')
           .take(2)
           .toList();
-      final alerts = repo.local('alert').take(1).toList();
+      final news = sortedNews(repo.all('news')).take(2).toList();
       final banners = repo.all('banner').toList()
         ..sort((a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')));
       final today = DateTime.now();
@@ -66,17 +67,17 @@ class HomeScreen extends StatelessWidget {
         childSpacing: Brand.spaceXl,
         children: [
           if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
-          if (alerts.isNotEmpty) ...[
+          if (news.isNotEmpty) ...[
             const SectionTitle(L.message183),
-            ...alerts.map(
-              (e) => AlertBanner(
-                title: L.message184(e.title),
-                subtitle: repo.clock.expired(e.text('validUntil'))
-                    ? L.message185
-                    : L.message186,
-                expired: repo.clock.expired(e.text('validUntil')),
-                onTap: () => context.push('/safety/alerts/${e.id}'),
+            ...news.map(
+              (e) => NewsCompactCard(
+                item: e,
+                onTap: () => context.push('/news/${e.id}'),
               ),
+            ),
+            OutlinedButton(
+              onPressed: () => context.push('/news'),
+              child: const Text(L.message818),
             ),
           ],
           if (attention.isNotEmpty) ...[
@@ -201,19 +202,12 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   for (final e in domains.entries)
                     SizedBox(
-                      width:
-                          e.key == 'moi' ||
-                              (e.key == 'safety' && alerts.isNotEmpty)
-                          ? constraints.maxWidth
-                          : half,
+                      width: e.key == 'moi' ? constraints.maxWidth : half,
                       child: DomainTile(
                         title: e.value.$1,
                         subtitle: e.value.$3,
                         icon: e.value.$2,
-                        tall:
-                            e.key == 'moi' ||
-                            (e.key == 'safety' && alerts.isNotEmpty),
-                        color: e.key == 'safety' ? Brand.danger : null,
+                        tall: e.key == 'moi',
                         onTap: () => e.key == 'moi'
                             ? context.push('/services/moi')
                             : context.openRoute('/${e.key}'),

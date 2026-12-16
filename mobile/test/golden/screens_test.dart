@@ -11,7 +11,7 @@ void main() {
     'case_detail': '/inbox/CASE-DEMO-000218',
     'area': '/area',
     'civic': '/civic',
-    'alert': '/safety/alerts/ALERT-001',
+    'news': '/news/NEWS-001',
     'public': '/public',
     'assistant': '/assistant',
     'review': '/assistant/drafts/DRF-DEMO-000001',

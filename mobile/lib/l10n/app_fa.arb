@@ -450,7 +450,7 @@
   "@message109": {
     "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
   },
-  "message110": "منبع: راهنمای بحران؛ ناشر: گروه محتوا؛ تاریخ: {p0}.",
+  "message110": "منبع: اخبار مدیریت بحران؛ ناشر: گروه محتوا؛ تاریخ: {p0}.",
   "@message110": {
     "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart",
     "placeholders": {
@@ -459,7 +459,7 @@
       }
     }
   },
-  "message111": "هشدارها",
+  "message111": "اخبار",
   "@message111": {
     "description": "UI and local simulator: lib/features/assistant/simulator/local_assistant_engine.dart"
   },
@@ -671,11 +671,11 @@
   "@message158": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message159": "امنیت و بحران",
+  "message159": "اخبار",
   "@message159": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message160": "آگاهی و آمادگی",
+  "message160": "ستاد مدیریت بحران",
   "@message160": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -782,7 +782,7 @@
       }
     }
   },
-  "message183": "هشدارها و اطلاعیه‌ها",
+  "message183": "اخبار",
   "@message183": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -3461,5 +3461,25 @@
   "message817": "کپی شناسه رسید",
   "@message817": {
     "description": "Wallet copy receipt"
+  },
+  "message818": "اخبار بیشتر",
+  "@message818": {
+    "description": "Home news section CTA"
+  },
+  "message819": "اخبار مدیریت بحران",
+  "@message819": {
+    "description": "News list screen title"
+  },
+  "message820": "ستاد مدیریت بحران",
+  "@message820": {
+    "description": "News list screen subtitle"
+  },
+  "message821": "خبر پیدا نشد.",
+  "@message821": {
+    "description": "News detail missing state"
+  },
+  "message822": "منبع",
+  "@message822": {
+    "description": "News detail source label"
   }
 }

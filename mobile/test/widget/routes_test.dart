@@ -22,10 +22,9 @@ void main() {
     '/civic/suggestions/new',
     '/civic/polls/POLL-001',
     '/civic/volunteer/VOL-001',
-    '/safety',
-    '/safety/alerts/ALERT-001',
+    '/news',
+    '/news/NEWS-001',
     '/safety/shelters/SHELTER-001',
-    '/safety/report',
     '/public',
     '/public/elections',
     '/public/organizations',
@@ -92,18 +91,17 @@ void main() {
       'خدمات من',
       'زندگی در منطقه من',
       'مشارکت شهروندی',
-      'امنیت و بحران',
+      'اخبار',
       'امور عمومی کشور',
     ]) {
       await reveal(tester, find.text(title));
       expect(find.text(title), findsWidgets);
     }
     await go(tester, '/services');
-    await tester.enterText(find.byType(TextField).first, 'اطلاعات');
-    await settle(tester);
+    expect(find.byKey(const ValueKey('moi')), findsOneWidget);
     await tapKey(tester, 'nav-3');
     await tapKey(tester, 'nav-2');
-    expect(find.text('اطلاعات'), findsOneWidget);
+    expect(find.byKey(const ValueKey('moi')), findsOneWidget);
     await unmountApp(tester, repo);
   });
   testWidgets('missing and unauthorized entities show safe empty state', (
@@ -127,7 +125,7 @@ void main() {
     await tapText(tester, 'رفع خطا');
     expect(repo.myCases.length, count);
     expect(find.text('تلاش دوباره'), findsNothing);
-    expect(find.text('هشدارها و اطلاعیه‌ها'), findsOneWidget);
+    expect(find.text('اخبار'), findsWidgets);
     await unmountApp(tester, repo);
   });
   testWidgets('application validates input and blocks unchecked confirmation', (

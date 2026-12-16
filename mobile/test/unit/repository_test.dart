@@ -272,15 +272,10 @@ void main() {
     );
   });
   test('clock changes expiration without using wall clock', () async {
-    expect(
-      r.clock.expired(r.get('alert', 'ALERT-001')!.text('validUntil')),
-      false,
-    );
+    const until = '2026-11-19T05:30:00Z';
+    expect(r.clock.expired(until), false);
     await r.advanceTime(3 * 24 * 60);
-    expect(
-      r.clock.expired(r.get('alert', 'ALERT-001')!.text('validUntil')),
-      true,
-    );
+    expect(r.clock.expired(until), true);
     expect(displayDate('2026-11-17T05:30:00Z'), '۱۴۰۵/۰۸/۲۶');
   });
   test('forced failure rolls back and recovery preserves data', () async {
