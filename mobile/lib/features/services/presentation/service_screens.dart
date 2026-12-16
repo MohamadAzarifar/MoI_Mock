@@ -8,17 +8,6 @@ import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../home/presentation/home_banner_carousel.dart';
 
-/// Journey domains on `/services` top level.
-/// Kept separate from Home domains so catalog layout can differ.
-/// Values: (title, icon, subtitle) — same copy as home `domains`.
-const journeyFacets = <String, (String, IconData, String)>{
-  'services': (L.message153, Symbols.assignment_rounded, L.message154),
-  'area': (L.message155, Symbols.location_on_rounded, L.message156),
-  'civic': (L.message157, Symbols.groups_rounded, L.message158),
-  'news': (L.message159, Symbols.newspaper_rounded, L.message160),
-  'public': (L.message161, Symbols.account_balance_rounded, L.message162),
-};
-
 /// MoI help-desk categories nested under `/services/moi`.
 /// Home links to the MoI parent via `/services/moi`; these facets stay nested.
 const moiHelpDeskFacets = <String, (String, IconData)>{
@@ -55,35 +44,45 @@ const quickServiceIcons = <String, IconData>{
   'SRV-070': Symbols.campaign_rounded,
 };
 
+String _hubRoute(String key) => switch (key) {
+  'moi' => '/services/moi',
+  'news' => '/news',
+  _ => '/services/category/$key',
+};
+
 class ServicesScreen extends StatelessWidget {
   const ServicesScreen({super.key});
   @override
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'banner',
     builder: (repo) {
-      final facets = [
-        const MapEntry(
-          'moi',
-          (L.message736, Symbols.apartment_rounded, L.message737),
-        ),
-        ...journeyFacets.entries,
-      ];
-      final quick = repo
-          .all('service')
-          .where((e) => e.text('domain') == 'quick' && repo.servesRegion(e))
-          .toList()
-        ..sort(
-          (a, b) => b.number('popularity').compareTo(a.number('popularity')),
-        );
       final banners = repo.all('banner').toList()
         ..sort(
           (a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')),
         );
+      final electionAds = repo.get('service', 'SRV-070');
+      final finance = [
+        for (final id in const ['SRV-066', 'SRV-067', 'SRV-068', 'SRV-069'])
+          if (repo.get('service', id) case final service?
+              when repo.servesRegion(service))
+            service,
+      ];
+      const countryHubs = <(String, String, IconData, bool)>[
+        ('moi', L.message736, Symbols.apartment_rounded, true),
+        ('civic', L.message157, Symbols.groups_rounded, false),
+        ('public', L.message161, Symbols.account_balance_rounded, false),
+      ];
+      const publicHubs = <(String, String, IconData)>[
+        ('services', L.message153, Symbols.assignment_rounded),
+        ('area', L.message155, Symbols.location_on_rounded),
+        ('news', L.message159, Symbols.newspaper_rounded),
+      ];
       return PageFrame(
         scrollKey: 'services',
         texture: PageTextureKind.noise,
         children: [
           if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
+          const SectionTitle(L.message824),
           LayoutBuilder(
             builder: (context, constraints) {
               const gap = Brand.spaceMd;
@@ -92,24 +91,67 @@ class ServicesScreen extends StatelessWidget {
                 spacing: gap,
                 runSpacing: gap,
                 children: [
-                  for (var i = 0; i < facets.length; i++)
+                  for (final hub in countryHubs)
                     SizedBox(
-                      width: i % 5 == 0 ? constraints.maxWidth : half,
+                      width: hub.$4 ? constraints.maxWidth : half,
                       child: DomainTile(
-                        key: ValueKey(facets[i].key),
-                        title: facets[i].value.$1,
-                        icon: facets[i].value.$2,
-                        tall: i % 5 == 0,
-                        onTap: () => context.push(
-                          facets[i].key == 'moi'
-                              ? '/services/moi'
-                              : facets[i].key == 'news'
-                                  ? '/news'
-                                  : '/services/category/${facets[i].key}',
-                        ),
+                        key: ValueKey(hub.$1),
+                        title: hub.$2,
+                        icon: hub.$3,
+                        tall: hub.$4,
+                        onTap: () => context.push(_hubRoute(hub.$1)),
                       ),
                     ),
-                  for (final service in quick)
+                  if (electionAds != null && repo.servesRegion(electionAds))
+                    SizedBox(
+                      width: half,
+                      child: DomainTile(
+                        key: ValueKey(electionAds.id),
+                        title: electionAds.title,
+                        icon:
+                            quickServiceIcons[electionAds.id] ??
+                            Symbols.assignment_rounded,
+                        onTap: () =>
+                            context.push('/services/${electionAds.id}'),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          const SectionTitle(L.message825),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = Brand.spaceMd;
+              final half = (constraints.maxWidth - gap) / 2;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final hub in publicHubs)
+                    SizedBox(
+                      width: half,
+                      child: DomainTile(
+                        key: ValueKey(hub.$1),
+                        title: hub.$2,
+                        icon: hub.$3,
+                        onTap: () => context.push(_hubRoute(hub.$1)),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          const SectionTitle(L.message823),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = Brand.spaceMd;
+              final half = (constraints.maxWidth - gap) / 2;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final service in finance)
                     SizedBox(
                       width: half,
                       child: DomainTile(

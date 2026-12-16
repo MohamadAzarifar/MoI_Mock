@@ -153,7 +153,7 @@ abstract final class L {
   static const message152 = "ارسال پیام";
   static const message153 = "خدمات من";
   static const message154 = "کشف، ثبت و پیگیری";
-  static const message155 = "زندگی در منطقه من";
+  static const message155 = "منطقه من";
   static const message156 = "محله، مراکز و پروژه‌ها";
   static const message157 = "مشارکت شهروندی";
   static const message158 = "با هم برای محله بهتر";
@@ -812,4 +812,6 @@ abstract final class L {
   static const message821 = "خبر پیدا نشد.";
   static const message822 = "منبع";
   static const message823 = "خدمات مالی";
+  static const message824 = "خدمات کشور";
+  static const message825 = "خدمات عمومی";
 }

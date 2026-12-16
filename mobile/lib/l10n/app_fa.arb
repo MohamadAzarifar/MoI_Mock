@@ -655,7 +655,7 @@
   "@message154": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message155": "زندگی در منطقه من",
+  "message155": "منطقه من",
   "@message155": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -3485,5 +3485,13 @@
   "message823": "خدمات مالی",
   "@message823": {
     "description": "Wallet finance services section title"
+  },
+  "message824": "خدمات کشور",
+  "@message824": {
+    "description": "Services tab country services section title"
+  },
+  "message825": "خدمات عمومی",
+  "@message825": {
+    "description": "Services tab public services section title"
   }
 }

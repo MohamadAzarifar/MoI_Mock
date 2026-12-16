@@ -498,7 +498,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message154 => 'کشف، ثبت و پیگیری';
 
   @override
-  String get message155 => 'زندگی در منطقه من';
+  String get message155 => 'منطقه من';
 
   @override
   String get message156 => 'محله، مراکز و پروژه‌ها';
@@ -2575,4 +2575,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message823 => 'خدمات مالی';
+
+  @override
+  String get message824 => 'خدمات کشور';
+
+  @override
+  String get message825 => 'خدمات عمومی';
 }

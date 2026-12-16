@@ -1015,7 +1015,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'زندگی در منطقه من'**
+  /// **'منطقه من'**
   String get message155;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -4965,6 +4965,18 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'خدمات مالی'**
   String get message823;
+
+  /// Services tab country services section title
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات کشور'**
+  String get message824;
+
+  /// Services tab public services section title
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات عمومی'**
+  String get message825;
 }
 
 class _AppLocalizationsDelegate
