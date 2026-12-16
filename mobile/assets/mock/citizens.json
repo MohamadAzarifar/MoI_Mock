@@ -5,7 +5,7 @@
     "isDemo": true,
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
-    "seedVersion": 12,
+    "seedVersion": 14,
     "userId": "",
     "onboarded": false,
     "clockOffset": 0,
@@ -31,9 +31,7 @@
     "firstName": "محمد",
     "residenceRegionId": "TEH-CITY-D06",
     "regionId": "TEH-CITY-D06",
-    "interests": [
-      "خدمات محلی"
-    ],
+    "interests": ["خدمات محلی"],
     "notifications": true
   },
   {
@@ -46,9 +44,7 @@
     "firstName": "سارا",
     "residenceRegionId": "TEH-CITY-D02",
     "regionId": "TEH-CITY-D02",
-    "interests": [
-      "خدمات محلی"
-    ],
+    "interests": ["خدمات محلی"],
     "notifications": true
   }
 ]

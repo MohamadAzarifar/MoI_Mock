@@ -21,8 +21,9 @@ class DemoRepository extends ChangeNotifier
   final _changes = StreamController<void>.broadcast();
   bool _disposed = false;
   bool _closed = false;
+
   /// Bump when asset seed catalog changes so existing installs reseed.
-  static const currentSeedVersion = 12;
+  static const currentSeedVersion = 14;
   static const privateKinds = {
     'case',
     'draft',
@@ -250,11 +251,7 @@ class DemoRepository extends ChangeNotifier
       throw const DemoFailure('validation', L.message705);
     }
     tx.put(
-      region.copy({
-        'title': name,
-        'parentId': parentId,
-        'updatedAt': tx.now,
-      }),
+      region.copy({'title': name, 'parentId': parentId, 'updatedAt': tx.now}),
     );
   });
   Future<void> deleteUrbanDistrict(String id, {required bool confirmed}) =>

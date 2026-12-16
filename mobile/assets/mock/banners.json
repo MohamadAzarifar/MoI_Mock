@@ -5,15 +5,11 @@
     "isDemo": true,
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
-    "title": "سازمان‌های مردم‌نهاد",
-    "subtitle": "خدمات صدور، تمدید و پیگیری پروانه سمن‌ها",
-    "destination": "/services/category/ngo",
+    "title": "میز خدمت وزارت کشور",
+    "subtitle": "سازمان‌های مردم نهاد، شوراهای اسلامی، امور اتباع",
+    "destination": "/services/moi",
     "color": "primary",
-    "details": [
-      "صدور و تمدید پروانه",
-      "پیگیری آنلاین",
-      "بدون مراجعه حضوری"
-    ],
+    "details": ["سمن‌ها و انجمن‌ها", "انتخابات و شوراها", "پیگیری آنلاین"],
     "sortOrder": 1
   },
   {
@@ -22,15 +18,11 @@
     "isDemo": true,
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
-    "title": "همرات",
-    "subtitle": "سوال بپرسید و مسیر مناسب را پیدا کنید",
-    "destination": "assistant",
+    "title": "تبلیغات منطقه ای انتخابات",
+    "subtitle": "درخواست و پیگیری تبلیغات انتخاباتی در منطقه شما",
+    "destination": "/services/SRV-070",
     "color": "teal",
-    "details": [
-      "پاسخ فوری",
-      "پیشنهاد مسیر خدمت",
-      "۲۴ ساعته"
-    ],
+    "details": ["انتخاب منطقه", "ثبت درخواست", "پیگیری وضعیت"],
     "sortOrder": 2
   },
   {
@@ -39,15 +31,11 @@
     "isDemo": true,
     "createdAt": "2026-11-17T05:30:00Z",
     "updatedAt": "2026-11-17T05:30:00Z",
-    "title": "انجمن‌های اقلیت‌های دینی",
-    "subtitle": "پروانه فعالیت و مجوز دفاتر و شعب",
-    "destination": "/services/category/religiousMinorities",
+    "title": "خدمات مالی",
+    "subtitle": "پرداخت قبوض، بسته اینترنت، شارژ و کیف پول",
+    "destination": "/wallet",
     "color": "ink",
-    "details": [
-      "پروانه فعالیت",
-      "مجوز دفتر و شعبه",
-      "پیگیری درخواست"
-    ],
+    "details": ["پرداخت قبوض", "بسته اینترنت", "شارژ و کیف پول"],
     "sortOrder": 3
   }
 ]

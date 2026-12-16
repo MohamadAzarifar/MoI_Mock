@@ -73,7 +73,8 @@ class PersonalizationHint extends StatelessWidget {
   );
 }
 
-/// Promote-adjacent duty: sole persistent assistant entry (page footer).
+/// Detail-page assistant entry (page footer). Shell tabs use app-bar presence
+/// instead — [PageFrame] omits this CTA on shell locations.
 /// Tap opens the assistant — do not duplicate with mid-page promo cards.
 class AssistantAskCta extends StatelessWidget {
   const AssistantAskCta({super.key, this.onPressed});
@@ -158,6 +159,8 @@ class PageFrame extends StatelessWidget {
   final Widget? subtitleWidget;
   final List<Widget> children, actions;
   final String? scrollKey;
+  /// When true, append [AssistantAskCta] on detail routes. Shell tabs already
+  /// show همرات in [FloatingShellAppBar], so the footer is skipped there.
   final bool assistant;
   final EdgeInsetsGeometry? padding;
   final double childSpacing;
@@ -166,6 +169,9 @@ class PageFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final navClearance = FloatingNavInset.of(context);
     final appBarClearance = FloatingAppBarInset.of(context);
+    final showAsk =
+        assistant &&
+        !isShellLocation(GoRouterState.of(context).matchedLocation);
     final defaultPadding = EdgeInsetsDirectional.fromSTEB(
       Brand.spaceLg,
       20 + appBarClearance,
@@ -242,7 +248,7 @@ class PageFrame extends StatelessWidget {
                 child is EdgeToEdgeWidget ? child : inset(child),
                 SizedBox(height: childSpacing),
               ],
-              if (assistant) inset(const AssistantAskCta()),
+              if (showAsk) inset(const AssistantAskCta()),
             ],
           ),
         ),

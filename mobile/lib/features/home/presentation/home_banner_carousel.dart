@@ -26,6 +26,15 @@ const _carouselTones = <(Color, Color)>[
 
 IconData _bannerIcon(String destination) {
   if (destination == 'assistant') return Symbols.auto_awesome_rounded;
+  if (destination.contains('/services/moi')) {
+    return Symbols.apartment_rounded;
+  }
+  if (destination.contains('SRV-070') || destination.contains('elections')) {
+    return Symbols.campaign_rounded;
+  }
+  if (destination.contains('wallet') || destination.contains('payment')) {
+    return Symbols.account_balance_wallet_rounded;
+  }
   if (destination.contains('religiousMinorities')) {
     return Symbols.church_rounded;
   }
