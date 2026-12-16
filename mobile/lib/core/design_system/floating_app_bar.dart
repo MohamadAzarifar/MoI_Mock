@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -45,7 +43,10 @@ class FloatingAppBarInset extends InheritedWidget {
 
 enum FloatingEdge { top, bottom }
 
-/// Full-width edge scrim clipped to chrome height; soft blur ramp into content.
+/// Full-width edge scrim clipped to chrome height; soft fade into content.
+///
+/// Gradient-only (no [BackdropFilter]): stacked blurs over scrolling content
+/// are a major Android GPU cost and were nearly invisible at the old sigma.
 class FloatingEdgeScrim extends StatelessWidget {
   const FloatingEdgeScrim({
     super.key,
@@ -61,10 +62,6 @@ class FloatingEdgeScrim extends StatelessWidget {
   /// Gradient tint; defaults to scaffold page color for the current brightness.
   final Color? color;
 
-  static const _steps = 4;
-  static const _minSigma = 0.0;
-  static const _maxSigma = 0.7;
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -72,51 +69,23 @@ class FloatingEdgeScrim extends StatelessWidget {
     final isTop = edge == FloatingEdge.top;
     final begin = isTop ? Alignment.topCenter : Alignment.bottomCenter;
     final end = isTop ? Alignment.bottomCenter : Alignment.topCenter;
-    final strip = height / _steps;
 
     return IgnorePointer(
       child: SizedBox(
         height: height,
         width: double.infinity,
-        child: ClipRect(
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // i=0 at outer/chrome edge (more blur) → content edge (softer).
-              for (var i = 0; i < _steps; i++)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: isTop ? strip * i : null,
-                  bottom: isTop ? null : strip * i,
-                  height: strip + 1,
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(
-                      sigmaX:
-                          _maxSigma -
-                          (_maxSigma - _minSigma) * (i / (_steps - 1)),
-                      sigmaY:
-                          _maxSigma -
-                          (_maxSigma - _minSigma) * (i / (_steps - 1)),
-                    ),
-                    child: const ColoredBox(color: Color(0x00000000)),
-                  ),
-                ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: begin,
-                    end: end,
-                    colors: [
-                      base.withValues(alpha: isDark ? 0.40 : 0.42),
-                      base.withValues(alpha: isDark ? 0.14 : 0.16),
-                      base.withValues(alpha: 0),
-                    ],
-                    stops: const [0, 0.6, 1],
-                  ),
-                ),
-              ),
-            ],
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: begin,
+              end: end,
+              colors: [
+                base.withValues(alpha: isDark ? 0.40 : 0.42),
+                base.withValues(alpha: isDark ? 0.14 : 0.16),
+                base.withValues(alpha: 0),
+              ],
+              stops: const [0, 0.6, 1],
+            ),
           ),
         ),
       ),
@@ -159,47 +128,35 @@ class FloatingGlassSurface extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
+        // Single light shadow — stacked soft blurs stay costly on Android GPUs.
         boxShadow: [
           BoxShadow(
-            color: Brand.ink.withValues(alpha: isDark ? 0.50 : 0.18),
-            blurRadius: 28,
-            spreadRadius: -4,
-            offset: const Offset(0, 10),
+            color: Brand.ink.withValues(alpha: isDark ? 0.35 : 0.12),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
-          BoxShadow(
-            color: Brand.ink.withValues(alpha: isDark ? 0.28 : 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-          if (!isDark)
-            BoxShadow(
-              color: Brand.ink.withValues(alpha: 0.04),
-              blurRadius: 2,
-              offset: const Offset(0, 1),
-            ),
         ],
       ),
+      // Nearly-opaque fills already sell the glass look; skip BackdropFilter —
+      // it is expensive on Android while content scrolls underneath.
       child: ClipRRect(
         borderRadius: radius,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [fillTop, fillBottom],
+            ),
+            border: Border.all(color: outline, width: isDark ? 0.5 : 1),
+          ),
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: radius,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [fillTop, fillBottom],
-              ),
-              border: Border.all(color: outline, width: isDark ? 0.5 : 1),
+              border: Border(top: BorderSide(color: edge, width: 0.8)),
             ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                border: Border(top: BorderSide(color: edge, width: 0.8)),
-              ),
-              child: SizedBox(height: height, width: width, child: child),
-            ),
+            child: SizedBox(height: height, width: width, child: child),
           ),
         ),
       ),
@@ -237,8 +194,7 @@ class FloatingCircleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
-    final content =
-        child ?? Icon(icon!, size: 24, color: color, weight: 400);
+    final content = child ?? Icon(icon!, size: 24, color: color);
     return Tooltip(
       message: tooltip,
       child: FloatingGlassSurface(
@@ -276,8 +232,7 @@ class FloatingChromeIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
-    final content =
-        child ?? Icon(icon!, size: 24, color: color, weight: 400);
+    final content = child ?? Icon(icon!, size: 24, color: color);
     return Tooltip(
       message: tooltip,
       child: GestureDetector(

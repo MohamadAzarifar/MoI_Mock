@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -12,38 +13,56 @@ enum PageTextureKind {
 }
 
 /// Non-interactive, static texture painted behind page content.
-class PageBackgroundTexture extends StatelessWidget {
+///
+/// Speckles are recorded once per size/color into a [ui.Picture] so scroll
+/// frames do not re-issue thousands of drawCircle calls.
+class PageBackgroundTexture extends StatefulWidget {
   const PageBackgroundTexture({super.key, required this.kind});
 
   final PageTextureKind kind;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final ink = scheme.onSurface.withValues(alpha: dark ? .055 : .04);
-
-    return IgnorePointer(
-      child: CustomPaint(
-        painter: switch (kind) {
-          PageTextureKind.noise => _NoiseTexturePainter(ink),
-          PageTextureKind.geometric => _GeometricTexturePainter(ink),
-        },
-        child: const SizedBox.expand(),
-      ),
-    );
-  }
+  State<PageBackgroundTexture> createState() => _PageBackgroundTextureState();
 }
 
-class _NoiseTexturePainter extends CustomPainter {
-  _NoiseTexturePainter(this.ink);
-  final Color ink;
+class _PageBackgroundTextureState extends State<PageBackgroundTexture> {
+  ui.Picture? _picture;
+  Size? _pictureSize;
+  Color? _pictureInk;
+  PageTextureKind? _pictureKind;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void dispose() {
+    _picture?.dispose();
+    super.dispose();
+  }
+
+  void _ensurePicture(Size size, Color ink) {
+    if (_picture != null &&
+        _pictureSize == size &&
+        _pictureInk == ink &&
+        _pictureKind == widget.kind) {
+      return;
+    }
+    _picture?.dispose();
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    switch (widget.kind) {
+      case PageTextureKind.noise:
+        _paintNoise(canvas, size, ink);
+      case PageTextureKind.geometric:
+        _paintGeometric(canvas, size, ink);
+    }
+    _picture = recorder.endRecording();
+    _pictureSize = size;
+    _pictureInk = ink;
+    _pictureKind = widget.kind;
+  }
+
+  static void _paintNoise(Canvas canvas, Size size, Color ink) {
     final paint = Paint()..color = ink;
-    // Deterministic grid of jittered speckles — stable across rebuilds.
-    const step = 7.0;
+    // Slightly coarser than the original 7px grid — same look, fewer dots.
+    const step = 10.0;
     final cols = (size.width / step).ceil() + 1;
     final rows = (size.height / step).ceil() + 1;
     for (var row = 0; row < rows; row++) {
@@ -63,22 +82,7 @@ class _NoiseTexturePainter extends CustomPainter {
     }
   }
 
-  static double _unit(int seed) {
-    final x = math.sin(seed.toDouble() * 12.9898) * 43758.5453;
-    return x - x.floorToDouble();
-  }
-
-  @override
-  bool shouldRepaint(covariant _NoiseTexturePainter oldDelegate) =>
-      oldDelegate.ink != ink;
-}
-
-class _GeometricTexturePainter extends CustomPainter {
-  _GeometricTexturePainter(this.ink);
-  final Color ink;
-
-  @override
-  void paint(Canvas canvas, Size size) {
+  static void _paintGeometric(Canvas canvas, Size size, Color ink) {
     final paint = Paint()..color = ink;
     const step = 18.0;
     const radius = 1.15;
@@ -94,7 +98,48 @@ class _GeometricTexturePainter extends CustomPainter {
     }
   }
 
+  static double _unit(int seed) {
+    final x = math.sin(seed.toDouble() * 12.9898) * 43758.5453;
+    return x - x.floorToDouble();
+  }
+
   @override
-  bool shouldRepaint(covariant _GeometricTexturePainter oldDelegate) =>
-      oldDelegate.ink != ink;
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = scheme.onSurface.withValues(alpha: dark ? .055 : .04);
+
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = Size(constraints.maxWidth, constraints.maxHeight);
+            if (!size.isEmpty && size.isFinite) {
+              _ensurePicture(size, ink);
+            }
+            return CustomPaint(
+              painter: _CachedPicturePainter(_picture),
+              size: size,
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _CachedPicturePainter extends CustomPainter {
+  _CachedPicturePainter(this.picture);
+
+  final ui.Picture? picture;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final picture = this.picture;
+    if (picture != null) canvas.drawPicture(picture);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CachedPicturePainter oldDelegate) =>
+      oldDelegate.picture != picture;
 }

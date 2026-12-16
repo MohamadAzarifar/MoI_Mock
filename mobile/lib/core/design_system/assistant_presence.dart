@@ -98,7 +98,8 @@ class _AssistantPresenceState extends State<AssistantPresence>
   }
 
   void _syncMotion() {
-    final disable = MediaQuery.disableAnimationsOf(context);
+    final disable = MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled;
     _blinkWait?.cancel();
     _blinkWait = null;
     _fidgetWait?.cancel();
@@ -125,16 +126,24 @@ class _AssistantPresenceState extends State<AssistantPresence>
 
   void _scheduleNextFidget({bool initial = false}) {
     _fidgetWait?.cancel();
-    if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
-    // First move soon so the character isn't frozen on open; then 3–6s gaps.
+    if (!mounted ||
+        MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled) {
+      return;
+    }
+    // Sparse fidget so shell chrome does not compete with scroll frames on Android.
     final gapMs = initial
-        ? 400 + _rng.nextInt(700)
-        : 3000 + _rng.nextInt(3001);
+        ? 800 + _rng.nextInt(900)
+        : 7000 + _rng.nextInt(5001);
     _fidgetWait = Timer(Duration(milliseconds: gapMs), _startFidget);
   }
 
   void _startFidget() {
-    if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+    if (!mounted ||
+        MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled) {
+      return;
+    }
     _fromOffset = _currentOffset;
     _fromAngle = _currentAngle;
 
@@ -162,12 +171,16 @@ class _AssistantPresenceState extends State<AssistantPresence>
 
   void _scheduleNextBlink() {
     _blinkWait?.cancel();
-    if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+    if (!mounted ||
+        MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled) {
+      return;
+    }
     final thinking = widget.state == AssistantPresenceState.thinking;
-    // Idle 1.2–2.8s; thinking 0.9–2.0s — blinks carry the aliveness.
+    // Idle 2.5–4.5s; thinking 1.5–3.0s — fewer blinks while scrolling.
     final gapMs = thinking
-        ? 900 + _rng.nextInt(1101)
-        : 1200 + _rng.nextInt(1601);
+        ? 1500 + _rng.nextInt(1501)
+        : 2500 + _rng.nextInt(2001);
     _blinkWait = Timer(Duration(milliseconds: gapMs), () {
       if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
       final roll = _rng.nextDouble();
@@ -206,20 +219,22 @@ class _AssistantPresenceState extends State<AssistantPresence>
 
   @override
   Widget build(BuildContext context) {
-    final body = SizedBox(
-      width: widget.size,
-      height: widget.size,
-      child: AnimatedBuilder(
-        animation: _tick,
-        builder: (context, _) {
-          return CustomPaint(
-            painter: _PresencePainter(
-              drift: _currentOffset,
-              angle: _currentAngle,
-              eyeOpen: _eyeOpen,
-            ),
-          );
-        },
+    final body = RepaintBoundary(
+      child: SizedBox(
+        width: widget.size,
+        height: widget.size,
+        child: AnimatedBuilder(
+          animation: _tick,
+          builder: (context, _) {
+            return CustomPaint(
+              painter: _PresencePainter(
+                drift: _currentOffset,
+                angle: _currentAngle,
+                eyeOpen: _eyeOpen,
+              ),
+            );
+          },
+        ),
       ),
     );
     if (widget.excludeSemantics) {
@@ -257,11 +272,14 @@ class _PresencePainter extends CustomPainter {
 
     final bodyPath = _squirclePath(radius);
 
-    canvas.drawPath(
-      bodyPath.shift(Offset(0, radius * 0.07)),
-      Paint()
-        ..color = const Color(0xFF8B4510).withValues(alpha: 0.22)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.16),
+    // Soft oval cast instead of MaskFilter.blur — same depth cue, cheaper on Android.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(0, radius * 0.12),
+        width: radius * 1.55,
+        height: radius * 0.55,
+      ),
+      Paint()..color = const Color(0xFF8B4510).withValues(alpha: 0.18),
     );
 
     canvas.drawPath(

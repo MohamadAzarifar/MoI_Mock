@@ -55,11 +55,13 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
   Timer? _detailTimer;
   Timer? _pageTimer;
   bool? _lastReduceMotion;
+  bool _pageSettled = true;
 
   @override
   void initState() {
     super.initState();
-    _controller = PageController(viewportFraction: 0.86);
+    // Full-width pages avoid overlapping peek cards (AnimatedOpacity/shadow cost).
+    _controller = PageController();
   }
 
   @override
@@ -94,14 +96,19 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
   bool get _reduceMotion =>
       _lastReduceMotion ?? MediaQuery.disableAnimationsOf(context);
 
+  bool get _timersAllowed =>
+      !_reduceMotion &&
+      _pageSettled &&
+      TickerMode.valuesOf(context).enabled;
+
   void _syncDetailTimer() {
     _detailTimer?.cancel();
     _detailTimer = null;
-    if (_reduceMotion || widget.banners.isEmpty) return;
+    if (!_timersAllowed || widget.banners.isEmpty) return;
     final details = _bannerDetails(widget.banners[_index]);
     if (details.length < 2) return;
     _detailTimer = Timer.periodic(const Duration(milliseconds: 2800), (_) {
-      if (!mounted) return;
+      if (!mounted || !_timersAllowed) return;
       final current = _bannerDetails(widget.banners[_index]);
       if (current.length < 2) return;
       setState(() => _detailIndex = (_detailIndex + 1) % current.length);
@@ -111,13 +118,13 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
   void _syncPageTimer() {
     _pageTimer?.cancel();
     _pageTimer = null;
-    if (_reduceMotion || widget.banners.length < 2) return;
-    _pageTimer = Timer.periodic(const Duration(seconds: 7), (_) {
-      if (!mounted || !_controller.hasClients) return;
+    if (!_timersAllowed || widget.banners.length < 2) return;
+    _pageTimer = Timer.periodic(const Duration(seconds: 8), (_) {
+      if (!mounted || !_timersAllowed || !_controller.hasClients) return;
       final next = (_index + 1) % widget.banners.length;
       _controller.animateToPage(
         next,
-        duration: const Duration(milliseconds: 420),
+        duration: const Duration(milliseconds: 360),
         curve: Curves.easeOutCubic,
       );
     });
@@ -140,60 +147,55 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
     final (activeColor, _) = _toneFor(_index);
     final activeDetails = _bannerDetails(banners[_index]);
 
-    return Column(
-      children: [
-        SizedBox(
-          height: 176,
-          child: PageView.builder(
-            controller: _controller,
-            itemCount: banners.length,
-            onPageChanged: (i) {
-              setState(() {
-                _index = i;
-                _detailIndex = 0;
-              });
-              _syncDetailTimer();
-              _syncPageTimer();
-            },
-            itemBuilder: (context, i) {
-              final banner = banners[i];
-              final (color, end) = _toneFor(i);
-              final active = i == _index;
-              final scale = _reduceMotion ? 1.0 : (active ? 1.0 : 0.94);
-              final opacity = active ? 1.0 : 0.72;
+    return RepaintBoundary(
+      child: Column(
+        children: [
+          SizedBox(
+            height: 176,
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (notification) {
+                if (notification.depth != 0) return false;
+                if (notification is ScrollStartNotification) {
+                  _pageSettled = false;
+                  _detailTimer?.cancel();
+                  _pageTimer?.cancel();
+                } else if (notification is ScrollEndNotification) {
+                  _pageSettled = true;
+                  _syncDetailTimer();
+                  _syncPageTimer();
+                }
+                return false;
+              },
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: banners.length,
+                onPageChanged: (i) {
+                  setState(() {
+                    _index = i;
+                    _detailIndex = 0;
+                  });
+                  _syncDetailTimer();
+                  _syncPageTimer();
+                },
+                itemBuilder: (context, i) {
+                  final banner = banners[i];
+                  final (color, end) = _toneFor(i);
+                  final active = i == _index;
 
-              return AnimatedScale(
-                scale: scale,
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                child: AnimatedOpacity(
-                  opacity: opacity,
-                  duration: const Duration(milliseconds: 220),
-                  child: Padding(
+                  return Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: Brand.spaceSm,
+                      horizontal: Brand.spaceMd,
                     ),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Brand.radiusLg),
-                        boxShadow: [
-                          BoxShadow(
-                            color: color.withValues(alpha: active ? .28 : .12),
-                            blurRadius: active ? 18 : 10,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(Brand.radiusLg),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: () => _open(banner),
-                          child: Semantics(
-                            button: true,
-                            label: banner.title,
-                            child: Ink(
+                    child: Material(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(Brand.radiusLg),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => _open(banner),
+                        child: Semantics(
+                          button: true,
+                          label: banner.title,
+                          child: Ink(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(
                                 Brand.radiusLg,
@@ -312,7 +314,6 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
                                           text:
                                               activeDetails[_detailIndex %
                                                   activeDetails.length],
-                                          animate: !_reduceMotion,
                                         ),
                                     ],
                                   ),
@@ -320,102 +321,79 @@ class _HomeBannerCarouselState extends State<HomeBannerCarousel> {
                               ],
                             ),
                           ),
-                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-              );
-            },
+                  );
+                },
+              ),
+            ),
           ),
-        ),
-        if (banners.length > 1) ...[
-          const SizedBox(height: Brand.spaceMd),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < banners.length; i++)
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  width: i == _index ? 16 : 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: i == _index
-                        ? activeColor
-                        : activeColor.withValues(alpha: .28),
-                    borderRadius: BorderRadius.circular(3),
+          if (banners.length > 1) ...[
+            const SizedBox(height: Brand.spaceMd),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < banners.length; i++)
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: i == _index ? 16 : 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: i == _index
+                          ? activeColor
+                          : activeColor.withValues(alpha: .28),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
                   ),
-                ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
 
 class _DetailChip extends StatelessWidget {
-  const _DetailChip({required this.text, required this.animate});
+  const _DetailChip({required this.text});
   final String text;
-  final bool animate;
 
   @override
   Widget build(BuildContext context) {
-    final chip = Container(
-      key: ValueKey(text),
-      padding: const EdgeInsets.symmetric(
-        horizontal: Brand.spaceMd,
-        vertical: Brand.spaceXs + 2,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .14),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white.withValues(alpha: .18)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Symbols.bolt_rounded, size: 14, color: _sparkle),
-          const SizedBox(width: Brand.spaceXs),
-          Flexible(
-            child: Text(
-              text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: .95),
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                height: 1.2,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-
-    if (!animate)
-      return Align(alignment: AlignmentDirectional.centerStart, child: chip);
-
     return Align(
       alignment: AlignmentDirectional.centerStart,
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 320),
-        switchInCurve: Curves.easeOutCubic,
-        switchOutCurve: Curves.easeInCubic,
-        transitionBuilder: (child, animation) {
-          final offset = Tween<Offset>(
-            begin: const Offset(0, 0.35),
-            end: Offset.zero,
-          ).animate(animation);
-          return FadeTransition(
-            opacity: animation,
-            child: SlideTransition(position: offset, child: child),
-          );
-        },
-        child: chip,
+      child: Container(
+        key: ValueKey(text),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Brand.spaceMd,
+          vertical: Brand.spaceXs + 2,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: .14),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: Colors.white.withValues(alpha: .18)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Symbols.bolt_rounded, size: 14, color: _sparkle),
+            const SizedBox(width: Brand.spaceXs),
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: .95),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  height: 1.2,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

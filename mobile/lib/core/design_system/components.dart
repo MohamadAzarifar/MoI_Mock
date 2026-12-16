@@ -103,15 +103,6 @@ class AssistantAskCta extends StatelessWidget {
                   ? const [Brand.primary, Brand.teal]
                   : const [Brand.teal, Brand.primary],
             ),
-            boxShadow: [
-              BoxShadow(
-                color: (dark ? Brand.teal : Brand.primary).withValues(
-                  alpha: dark ? .28 : .2,
-                ),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-            ],
           ),
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 12, 14),
@@ -730,28 +721,16 @@ class DomainTile extends StatelessWidget {
       );
     }
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
+    return Material(
+      color: Colors.transparent,
+      borderRadius: radius,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: radius,
-        boxShadow: [
-          BoxShadow(
-            color: start.withValues(alpha: dark ? .28 : .2),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: radius,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: Ink(
-            decoration: BoxDecoration(borderRadius: radius, gradient: gradient),
-            child: body,
-          ),
+        child: Ink(
+          decoration: BoxDecoration(borderRadius: radius, gradient: gradient),
+          child: body,
         ),
       ),
     );

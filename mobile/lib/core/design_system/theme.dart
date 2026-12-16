@@ -123,7 +123,8 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
             color: scheme.onSurface,
           ),
         ),
-    iconTheme: const IconThemeData(fill: 0, weight: 400, opticalSize: 24),
+    // Avoid Material Symbols variable-font axes app-wide (Android raster cost).
+    iconTheme: const IconThemeData(),
     appBarTheme: AppBarTheme(
       backgroundColor: Brand.primary,
       foregroundColor: Colors.white,
@@ -131,18 +132,8 @@ ThemeData appTheme({bool dark = false, bool highContrast = false}) {
       toolbarHeight: 64,
       elevation: 0,
       systemOverlayStyle: overlay,
-      iconTheme: const IconThemeData(
-        color: Colors.white,
-        fill: 0,
-        weight: 400,
-        opticalSize: 24,
-      ),
-      actionsIconTheme: const IconThemeData(
-        color: Colors.white,
-        fill: 0,
-        weight: 400,
-        opticalSize: 24,
-      ),
+      iconTheme: const IconThemeData(color: Colors.white),
+      actionsIconTheme: const IconThemeData(color: Colors.white),
     ),
     cardTheme: CardThemeData(
       elevation: 0,

@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -89,68 +87,54 @@ class FloatingPillNavBar extends StatelessWidget {
             borderRadius: BorderRadius.circular(FloatingNavMetrics.radius),
             boxShadow: [
               BoxShadow(
-                color: Brand.ink.withValues(alpha: isDark ? 0.50 : 0.18),
-                blurRadius: 36,
-                spreadRadius: -4,
-                offset: const Offset(0, 14),
-              ),
-              BoxShadow(
-                color: Brand.ink.withValues(alpha: isDark ? 0.28 : 0.08),
+                color: Brand.ink.withValues(alpha: isDark ? 0.35 : 0.12),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
-              if (!isDark)
-                BoxShadow(
-                  color: Brand.ink.withValues(alpha: 0.04),
-                  blurRadius: 2,
-                  offset: const Offset(0, 1),
-                ),
             ],
           ),
+          // Opaque-enough frosted fill without BackdropFilter (Android scroll cost).
           child: ClipRRect(
             borderRadius: BorderRadius.circular(FloatingNavMetrics.radius),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(
+                  FloatingNavMetrics.radius,
+                ),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [fillTop, fillBottom],
+                ),
+                border: Border.all(color: outline, width: isDark ? 0.5 : 1),
+              ),
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(
                     FloatingNavMetrics.radius,
                   ),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [fillTop, fillBottom],
-                  ),
-                  border: Border.all(color: outline, width: isDark ? 0.5 : 1),
+                  border: Border(top: BorderSide(color: edge, width: 0.8)),
                 ),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(
-                      FloatingNavMetrics.radius,
-                    ),
-                    border: Border(top: BorderSide(color: edge, width: 0.8)),
-                  ),
-                  child: SizedBox(
-                    height: FloatingNavMetrics.barHeight,
-                    child: Row(
-                      children: [
-                        for (var i = 0; i < icons.length; i++)
-                          Expanded(
-                            child: _NavItem(
-                              key: Key('nav-$i'),
-                              icon: icons[i],
-                              label: labels[i],
-                              selected: selectedIndex == i,
-                              onTap: () {
-                                if (selectedIndex != i) {
-                                  HapticFeedback.selectionClick();
-                                }
-                                onDestinationSelected(i);
-                              },
-                            ),
+                child: SizedBox(
+                  height: FloatingNavMetrics.barHeight,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < icons.length; i++)
+                        Expanded(
+                          child: _NavItem(
+                            key: Key('nav-$i'),
+                            icon: icons[i],
+                            label: labels[i],
+                            selected: selectedIndex == i,
+                            onTap: () {
+                              if (selectedIndex != i) {
+                                HapticFeedback.selectionClick();
+                              }
+                              onDestinationSelected(i);
+                            },
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -202,9 +186,7 @@ class _NavItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 240),
-                  curve: Curves.easeOutCubic,
+                Container(
                   width: 52,
                   height: 32,
                   alignment: Alignment.center,
@@ -214,24 +196,19 @@ class _NavItem extends StatelessWidget {
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: AnimatedScale(
-                    scale: selected ? 1.04 : 1,
-                    duration: const Duration(milliseconds: 240),
-                    curve: Curves.easeOutBack,
-                    child: Icon(
-                      icon,
-                      size: 26,
-                      fill: selected ? 1 : 0,
-                      weight: selected ? 500 : 400,
-                      opticalSize: 28,
-                      color: selected ? active : idle,
-                    ),
+                  // Fixed icon axes — variable-font fill/weight anims are costly on Android.
+                  child: Icon(
+                    icon,
+                    size: 26,
+                    color: selected ? active : idle,
                   ),
                 ),
                 const SizedBox(height: 2),
-                AnimatedDefaultTextStyle(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOutCubic,
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Vazirmatn',
                     color: selected ? active : idle,
@@ -239,12 +216,6 @@ class _NavItem extends StatelessWidget {
                     fontSize: 12,
                     height: 1.2,
                     letterSpacing: -0.1,
-                  ),
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
                   ),
                 ),
               ],

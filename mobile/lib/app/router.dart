@@ -325,8 +325,8 @@ class AppShell extends ConsumerWidget {
             destinations: List.generate(
               labels.length,
               (i) => NavigationRailDestination(
-                icon: Icon(icons[i], fill: 0),
-                selectedIcon: Icon(icons[i], fill: 1),
+                icon: Icon(icons[i]),
+                selectedIcon: Icon(icons[i]),
                 label: Text(labels[i]),
               ),
             ),
