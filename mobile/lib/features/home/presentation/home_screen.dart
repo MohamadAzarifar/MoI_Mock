@@ -66,7 +66,26 @@ class HomeScreen extends StatelessWidget {
         ),
         childSpacing: Brand.spaceXl,
         children: [
+          // Promote
           if (banners.isNotEmpty) HomeBannerCarousel(banners: banners),
+          // Act
+          if (attention.isNotEmpty) ...[
+            const SectionTitle(L.message685),
+            ...attention.take(3).map(CaseCard.new),
+          ],
+          if (drafts.isNotEmpty) ...[
+            const SectionTitle(L.message686),
+            ...drafts.map(
+              (d) => DraftCard(
+                title: d.title.isEmpty ? L.message692 : d.title,
+                subtitle: displayDate(d.text('updatedAt'), time: true),
+                onTap: () => context.push(
+                  '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
+                ),
+              ),
+            ),
+          ],
+          // Browse
           if (news.isNotEmpty) ...[
             SectionTitle(
               L.message183,
@@ -81,77 +100,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
-          if (attention.isNotEmpty) ...[
-            const SectionTitle(L.message685),
-            ...attention.take(3).map(CaseCard.new),
-          ],
-          if (drafts.isNotEmpty) ...[
-            const SectionTitle(L.message686),
-            ...drafts.map(
-              (d) => InfoCard(
-                title: d.title.isEmpty ? L.message692 : d.title,
-                subtitle: displayDate(d.text('updatedAt'), time: true),
-                icon: Symbols.edit_note_rounded,
-                onTap: () => context.push(
-                  '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
-                ),
-              ),
-            ),
-          ],
-          Card(
-            color: Brand.primary,
-            child: Padding(
-              padding: const EdgeInsets.all(Brand.spaceLg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Symbols.auto_awesome_rounded,
-                        color: Brand.sky,
-                      ),
-                      const SizedBox(width: Brand.spaceMd),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              L.message168.replaceAll('\n', ' '),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                height: 1.4,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              L.message169,
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: .9),
-                                fontSize: 13,
-                                height: 1.45,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: Brand.spaceMd),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FilledButton.tonal(
-                      onPressed: () => context.openAssistant(),
-                      child: const Text(L.message170),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          // Navigate — quick actions
           const SectionTitle(L.message172),
           LayoutBuilder(
             builder: (context, constraints) {
@@ -187,6 +136,7 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
+          // Navigate — explore hubs
           const SectionTitle(L.message688),
           LayoutBuilder(
             builder: (context, constraints) {
@@ -206,7 +156,6 @@ class HomeScreen extends StatelessWidget {
                       width: e.key == 'moi' ? constraints.maxWidth : half,
                       child: DomainTile(
                         title: e.value.$1,
-                        subtitle: e.value.$3,
                         icon: e.value.$2,
                         tall: e.key == 'moi',
                         onTap: () => e.key == 'moi'
@@ -218,6 +167,7 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
+          // Act preview — my requests
           SectionTitle(
             L.message178,
             action: L.message179,
@@ -228,6 +178,7 @@ class HomeScreen extends StatelessWidget {
               .where((e) => e.status != 'actionRequired')
               .take(3)
               .map(CaseCard.new),
+          // List / Browse — around you
           SectionTitle(
             L.message690,
             action: L.message179,
@@ -244,17 +195,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
           ...repo
-              .local('notice')
-              .take(1)
-              .map(
-                (e) => InfoCard(
-                  title: e.title,
-                  subtitle: e.text('publisher'),
-                  icon: Symbols.campaign_rounded,
-                  onTap: () => context.push('/area/notices/${e.id}'),
-                ),
-              ),
-          ...repo
               .local('project')
               .take(1)
               .map(
@@ -263,6 +203,18 @@ class HomeScreen extends StatelessWidget {
                   subtitle: L.message182(fa(e.number('progress'))),
                   icon: Symbols.construction_rounded,
                   onTap: () => context.push('/area/projects/${e.id}'),
+                ),
+              ),
+          ...repo
+              .local('notice')
+              .take(1)
+              .map(
+                (e) => BrowseCompactCard(
+                  title: e.title,
+                  meta:
+                      '${e.text('publisher')} · ${displayDate(e.text('publishedAt'))}',
+                  icon: Symbols.campaign_rounded,
+                  onTap: () => context.push('/area/notices/${e.id}'),
                 ),
               ),
         ],

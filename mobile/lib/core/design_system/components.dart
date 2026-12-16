@@ -72,7 +72,8 @@ class PersonalizationHint extends StatelessWidget {
   );
 }
 
-/// Full-width “ask the assistant” CTA used at the end of most screens.
+/// Promote-adjacent duty: sole persistent assistant entry (page footer).
+/// Tap opens the assistant — do not duplicate with mid-page promo cards.
 class AssistantAskCta extends StatelessWidget {
   const AssistantAskCta({super.key, this.onPressed});
   final VoidCallback? onPressed;
@@ -88,56 +89,60 @@ class AssistantAskCta extends StatelessWidget {
           contextRoute: GoRouterState.of(context).uri.toString(),
         );
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: open,
-        borderRadius: BorderRadius.circular(Brand.radiusLg),
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Brand.radiusLg),
-            gradient: LinearGradient(
-              begin: AlignmentDirectional.centerStart,
-              end: AlignmentDirectional.centerEnd,
-              colors: dark
-                  ? const [Brand.primary, Brand.teal]
-                  : const [Brand.teal, Brand.primary],
+    return Semantics(
+      button: true,
+      label: L.message002,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: open,
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Brand.radiusLg),
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.centerStart,
+                end: AlignmentDirectional.centerEnd,
+                colors: dark
+                    ? const [Brand.primary, Brand.teal]
+                    : const [Brand.teal, Brand.primary],
+              ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 12, 14),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: .14),
-                    borderRadius: BorderRadius.circular(Brand.radiusMd),
-                  ),
-                  child: const Icon(
-                    Symbols.auto_awesome_rounded,
-                    color: _sparkle,
-                  ),
-                ),
-                const SizedBox(width: Brand.spaceMd),
-                const Expanded(
-                  child: Text(
-                    L.message002,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontFamily: 'Vazirmatn',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                      height: 1.35,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 12, 14),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: .14),
+                      borderRadius: BorderRadius.circular(Brand.radiusMd),
+                    ),
+                    child: const Icon(
+                      Symbols.auto_awesome_rounded,
+                      color: _sparkle,
                     ),
                   ),
-                ),
-                Icon(
-                  Symbols.chevron_right_rounded,
-                  color: Colors.white.withValues(alpha: .9),
-                ),
-              ],
+                  const SizedBox(width: Brand.spaceMd),
+                  const Expanded(
+                    child: Text(
+                      L.message002,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Vazirmatn',
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Symbols.chevron_right_rounded,
+                    color: Colors.white.withValues(alpha: .9),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -216,50 +221,53 @@ class PageFrame extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 840),
-        child: ListView(
+        child: SingleChildScrollView(
           key: PageStorageKey(scrollKey ?? title ?? 'page'),
           padding: listPadding,
-          children: [
-            if (showHeader) ...[
-              inset(
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (hasTitle)
-                            Text(
-                              title!,
-                              style: Theme.of(context).textTheme.headlineSmall
-                                  ?.copyWith(
-                                    fontFamily: 'Cairo',
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
-                          if (subtitleWidget != null)
-                            DefaultTextStyle.merge(
-                              style: subtitleStyle,
-                              child: subtitleWidget!,
-                            )
-                          else if (subtitle != null)
-                            Text(subtitle!, style: subtitleStyle),
-                        ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (showHeader) ...[
+                inset(
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (hasTitle)
+                              Text(
+                                title!,
+                                style: Theme.of(context).textTheme.headlineSmall
+                                    ?.copyWith(
+                                      fontFamily: 'Cairo',
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                              ),
+                            if (subtitleWidget != null)
+                              DefaultTextStyle.merge(
+                                style: subtitleStyle,
+                                child: subtitleWidget!,
+                              )
+                            else if (subtitle != null)
+                              Text(subtitle!, style: subtitleStyle),
+                          ],
+                        ),
                       ),
-                    ),
-                    ...actions,
-                  ],
+                      ...actions,
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
+                const SizedBox(height: 20),
+              ],
+              for (final child in children) ...[
+                child is EdgeToEdgeWidget ? child : inset(child),
+                SizedBox(height: childSpacing),
+              ],
+              if (assistant) inset(const AssistantAskCta()),
             ],
-            for (final child in children) ...[
-              child is EdgeToEdgeWidget ? child : inset(child),
-              SizedBox(height: childSpacing),
-            ],
-            if (assistant) inset(const AssistantAskCta()),
-          ],
+          ),
         ),
       ),
     );
@@ -510,6 +518,8 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
+/// List duty: icon chip + title + short subtitle + chevron.
+/// Tap opens a record detail. Do not use for status/action or hub navigation.
 class InfoCard extends StatelessWidget {
   const InfoCard({
     super.key,
@@ -521,6 +531,7 @@ class InfoCard extends StatelessWidget {
     this.child,
     this.color,
     this.borderColor,
+    this.semanticLabel,
   });
   final String title;
   final String? subtitle;
@@ -528,10 +539,11 @@ class InfoCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? trailing, child;
   final Color? color, borderColor;
+  final String? semanticLabel;
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Card(
+    final card = Card(
       shape: borderColor == null
           ? null
           : RoundedRectangleBorder(
@@ -565,6 +577,8 @@ class InfoCard extends StatelessWidget {
                       children: [
                         Text(
                           title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
@@ -572,9 +586,11 @@ class InfoCard extends StatelessWidget {
                           const SizedBox(height: Brand.spaceXs),
                           Text(
                             subtitle!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(
                               context,
-                            ).textTheme.bodySmall?.copyWith(height: 1.6),
+                            ).textTheme.bodySmall?.copyWith(height: 1.4),
                           ),
                         ],
                       ],
@@ -591,6 +607,12 @@ class InfoCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (onTap == null && semanticLabel == null) return card;
+    return Semantics(
+      button: onTap != null,
+      label: semanticLabel ?? title,
+      child: card,
     );
   }
 }
@@ -611,6 +633,8 @@ class ServiceTile extends StatelessWidget {
       InfoCard(title: title, subtitle: subtitle, icon: icon, onTap: onTap);
 }
 
+/// Navigate duty: filled grid tile, icon-first, short label.
+/// Tap opens a hub or starts a named flow. Prefer filled over [outlined] on tabs.
 class DomainTile extends StatelessWidget {
   const DomainTile({
     super.key,
@@ -621,6 +645,7 @@ class DomainTile extends StatelessWidget {
     this.color,
     this.tall = false,
     this.outlined = false,
+    this.semanticLabel,
   });
   final String title;
   final String? subtitle;
@@ -630,7 +655,9 @@ class DomainTile extends StatelessWidget {
   final bool tall;
 
   /// Transparent fill with a gradient stroke (page texture shows through).
+  /// Prefer filled tiles on tab roots so Navigate stays one silhouette.
   final bool outlined;
+  final String? semanticLabel;
 
   static const _endTeal = Brand.primary;
   static const _endInk = Brand.pageDark;
@@ -730,9 +757,10 @@ class DomainTile extends StatelessWidget {
       ],
     );
 
+    final Widget tile;
     if (outlined) {
       // Stroke-only border so the page texture shows through the tile.
-      return CustomPaint(
+      tile = CustomPaint(
         painter: _GradientBorderPainter(
           gradient: gradient,
           radius: Brand.radiusLg,
@@ -745,20 +773,25 @@ class DomainTile extends StatelessWidget {
           child: InkWell(onTap: onTap, borderRadius: radius, child: body),
         ),
       );
-    }
-
-    return Material(
-      color: Colors.transparent,
-      borderRadius: radius,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
+    } else {
+      tile = Material(
+        color: Colors.transparent,
         borderRadius: radius,
-        child: Ink(
-          decoration: BoxDecoration(borderRadius: radius, gradient: gradient),
-          child: body,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Ink(
+            decoration: BoxDecoration(borderRadius: radius, gradient: gradient),
+            child: body,
+          ),
         ),
-      ),
+      );
+    }
+    return Semantics(
+      button: true,
+      label: semanticLabel ?? title,
+      child: tile,
     );
   }
 }
@@ -852,6 +885,7 @@ class StatusChip extends StatelessWidget {
   );
 }
 
+/// Act duty: status-first case row. Tap opens the case in inbox.
 class CaseCard extends ConsumerWidget {
   const CaseCard(this.entity, {super.key});
   final Entity entity;
@@ -861,83 +895,303 @@ class CaseCard extends ConsumerWidget {
     final tokens =
         Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
     final urgent = entity.status == 'actionRequired';
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Brand.radiusLg),
-        side: BorderSide(
-          color: urgent
-              ? tokens.warning.withValues(alpha: .55)
-              : Theme.of(
-                  context,
-                ).colorScheme.outlineVariant.withValues(alpha: .5),
-          width: urgent ? 1.2 : 1,
+    return Semantics(
+      button: true,
+      label: entity.title,
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          side: BorderSide(
+            color: urgent
+                ? tokens.warning.withValues(alpha: .55)
+                : Theme.of(
+                    context,
+                  ).colorScheme.outlineVariant.withValues(alpha: .5),
+            width: urgent ? 1.2 : 1,
+          ),
         ),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Brand.radiusLg),
-        onTap: () => context.push('/inbox/${entity.id}'),
-        child: Padding(
-          padding: const EdgeInsets.all(Brand.spaceLg),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: (urgent ? tokens.warning : Brand.primary).withValues(
-                    alpha: .1,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          onTap: () => context.push('/inbox/${entity.id}'),
+          child: Padding(
+            padding: const EdgeInsets.all(Brand.spaceLg),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: (urgent ? tokens.warning : Brand.primary)
+                        .withValues(alpha: .1),
+                    borderRadius: BorderRadius.circular(Brand.radiusMd),
                   ),
-                  borderRadius: BorderRadius.circular(Brand.radiusMd),
+                  child: Icon(
+                    Symbols.folder_rounded,
+                    color: urgent ? tokens.warning : Brand.primary,
+                  ),
                 ),
-                child: Icon(
-                  Symbols.folder_rounded,
-                  color: urgent ? tokens.warning : Brand.primary,
-                ),
-              ),
-              const SizedBox(width: Brand.spaceMd),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      entity.title,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
+                const SizedBox(width: Brand.spaceMd),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        entity.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    StatusChip(entity.status),
-                    const SizedBox(height: 6),
-                    Text(
-                      '${repo.name('authority', entity.text('authorityId'))} · ${displayDate(entity.text('updatedAt'))}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      fa(entity.id),
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    if (urgent) ...[
+                      const SizedBox(height: 6),
+                      StatusChip(entity.status),
                       const SizedBox(height: 6),
                       Text(
-                        L.message006,
-                        style: TextStyle(
-                          color: tokens.warning,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12,
+                        '${repo.name('authority', entity.text('authorityId'))} · ${displayDate(entity.text('updatedAt'))}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        fa(entity.id),
+                        style: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                            ),
+                      ),
+                      if (urgent) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          L.message006,
+                          style: TextStyle(
+                            color: tokens.warning,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const NavChevron(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Act duty: same silhouette as [CaseCard] for unfinished drafts.
+/// Tap resumes the application (or payment) flow.
+class DraftCard extends StatelessWidget {
+  const DraftCard({
+    super.key,
+    required this.title,
+    required this.onTap,
+    this.subtitle,
+    this.status = 'draft',
+    this.icon = Symbols.edit_note_rounded,
+    this.semanticLabel,
+    this.accent,
+  });
+
+  final String title;
+  final String? subtitle;
+  final String status;
+  final IconData icon;
+  final VoidCallback onTap;
+  final String? semanticLabel;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens =
+        Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    final color = accent ?? tokens.warning;
+    return Semantics(
+      button: true,
+      label: semanticLabel ?? title,
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          side: BorderSide(
+            color: color.withValues(alpha: .55),
+            width: 1.2,
+          ),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(Brand.spaceLg),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: .1),
+                    borderRadius: BorderRadius.circular(Brand.radiusMd),
+                  ),
+                  child: Icon(icon, color: color),
+                ),
+                const SizedBox(width: Brand.spaceMd),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 6),
+                      StatusChip(status),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          subtitle!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const NavChevron(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Browse duty: media thumb + title + meta. Tap opens content to read.
+class BrowseCompactCard extends StatelessWidget {
+  const BrowseCompactCard({
+    super.key,
+    required this.title,
+    required this.onTap,
+    this.meta,
+    this.icon = Symbols.campaign_rounded,
+    this.tone,
+    this.semanticLabel,
+  });
+
+  static const _tones = <(Color, Color)>[
+    (Color(0xFF5B21B6), Color(0xFF2E1065)),
+    (Color(0xFF9F1239), Color(0xFF4C0519)),
+    (Color(0xFF166534), Color(0xFF14532D)),
+    (Color(0xFF1D4ED8), Color(0xFF1E3A8A)),
+    (Color(0xFF86198F), Color(0xFF701A75)),
+    (Color(0xFF9A3412), Color(0xFF7C2D12)),
+  ];
+
+  final String title;
+  final String? meta;
+  final IconData icon;
+  final (Color, Color)? tone;
+  final VoidCallback onTap;
+  final String? semanticLabel;
+
+  (Color, Color) _toneFor(String seed) {
+    if (tone != null) return tone!;
+    return _tones[seed.hashCode.abs() % _tones.length];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = _toneFor(title);
+    return Semantics(
+      button: true,
+      label: semanticLabel ?? title,
+      child: Material(
+        color: Theme.of(context).colorScheme.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          child: Padding(
+            padding: const EdgeInsets.all(Brand.spaceMd),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (meta != null) ...[
+                        Text(
+                          meta!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                        const SizedBox(height: Brand.spaceXs),
+                      ],
+                      Text(
+                        title,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          height: 1.35,
                         ),
                       ),
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const NavChevron(),
-            ],
+                const SizedBox(width: Brand.spaceMd),
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Brand.radiusMd),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [colors.$1, colors.$2],
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    icon,
+                    size: 28,
+                    color: Colors.white.withValues(alpha: .95),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1020,6 +1274,7 @@ class TimelineEventCard extends StatelessWidget {
   }
 }
 
+/// Empty list placeholder on the List silhouette; CTA is an explicit button (commit).
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,

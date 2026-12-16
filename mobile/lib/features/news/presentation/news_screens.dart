@@ -306,6 +306,7 @@ class NewsHalfCard extends StatelessWidget {
   }
 }
 
+/// Browse duty wrapper for news entities (shared [BrowseCompactCard] silhouette).
 class NewsCompactCard extends StatelessWidget {
   const NewsCompactCard({super.key, required this.item, required this.onTap});
   final Entity item;
@@ -313,77 +314,18 @@ class NewsCompactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = newsToneFor(item);
-    return InkWell(
+    final publisher = item.text('publisher');
+    final date = displayDate(item.text('publishedAt'));
+    final meta = [
+      if (publisher.isNotEmpty) publisher,
+      if (date.isNotEmpty) date,
+    ].join(' · ');
+    return BrowseCompactCard(
+      title: item.title,
+      meta: meta.isEmpty ? null : meta,
+      icon: newsIconFor(item),
+      tone: newsToneFor(item),
       onTap: onTap,
-      borderRadius: BorderRadius.circular(Brand.radiusLg),
-      child: Material(
-        color: Theme.of(context).colorScheme.surface,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(Brand.spaceMd),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.text('publisher'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: Brand.spaceXs),
-                    Text(
-                      item.title,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        height: 1.35,
-                      ),
-                    ),
-                    const SizedBox(height: Brand.spaceSm),
-                    Text(
-                      displayDate(item.text('publishedAt')),
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: Brand.spaceMd),
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Brand.radiusMd),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [tone.$1, tone.$2],
-                  ),
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  newsIconFor(item),
-                  size: 28,
-                  color: Colors.white.withValues(alpha: .95),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

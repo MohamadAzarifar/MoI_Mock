@@ -46,6 +46,21 @@ Future<DemoRepository> mountApp(
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
+    // material_symbols_icons — required so goldens don't flake on missing glyphs.
+    final symbolsRounded = FontLoader('MaterialSymbolsRounded')
+      ..addFont(
+        rootBundle.load(
+          'packages/material_symbols_icons/lib/fonts/MaterialSymbolsRounded.ttf',
+        ),
+      );
+    await symbolsRounded.load();
+    final symbolsOutlined = FontLoader('MaterialSymbolsOutlined')
+      ..addFont(
+        rootBundle.load(
+          'packages/material_symbols_icons/lib/fonts/MaterialSymbolsOutlined.ttf',
+        ),
+      );
+    await symbolsOutlined.load();
   });
   await tester.pumpWidget(
     ProviderScope(
@@ -81,10 +96,13 @@ Future<void> reveal(WidgetTester tester, Finder finder) async {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
   }
   if (finder.evaluate().isEmpty) {
-    final lists = find.byType(ListView);
-    final scrollable = find
-        .descendant(of: lists.last, matching: find.byType(Scrollable))
-        .first;
+    // Prefer the page column scroll view — not nested PageViews (banners).
+    final page = find.byType(SingleChildScrollView);
+    final scrollable = page.evaluate().isNotEmpty
+        ? find
+              .descendant(of: page.last, matching: find.byType(Scrollable))
+              .first
+        : find.byType(Scrollable).last;
     final position = tester.state<ScrollableState>(scrollable).position;
     position.jumpTo(0);
     await tester.pump();

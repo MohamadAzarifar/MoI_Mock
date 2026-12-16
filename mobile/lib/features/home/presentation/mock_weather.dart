@@ -30,10 +30,20 @@ class MockWeather {
   };
 }
 
+/// FNV-1a 32-bit — stable across isolates (unlike [Object.hash] / String.hashCode).
+int _stableHash(String input) {
+  var hash = 0x811c9dc5;
+  for (final unit in input.codeUnits) {
+    hash ^= unit;
+    hash = (hash * 0x01000193) & 0xffffffff;
+  }
+  return hash;
+}
+
 /// Deterministic mock weather for a region/day (demo-stable, no network).
 MockWeather mockWeatherFor(String regionId, DateTime now) {
   final dayKey = '${now.year}-${now.month}-${now.day}';
-  final seed = Object.hash(regionId, dayKey).abs();
+  final seed = _stableHash('$regionId|$dayKey');
   const conditions = MockWeatherCondition.values;
   final condition = conditions[seed % conditions.length];
   final tempC = 5 + (seed % 26); // 5–30 °C

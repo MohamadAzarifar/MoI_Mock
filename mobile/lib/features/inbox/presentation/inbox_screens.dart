@@ -185,10 +185,9 @@ class _InboxScreenState extends State<InboxScreen> {
           if (tab == 'drafts') ...[
             if (drafts.isEmpty) const EmptyState(message: L.message274),
             for (final d in drafts)
-              InfoCard(
+              DraftCard(
                 title: d.title.isEmpty ? L.message275 : d.title,
                 subtitle: displayDate(d.text('updatedAt'), time: true),
-                icon: Symbols.edit_note_rounded,
                 onTap: () => context.push(
                   '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
                 ),

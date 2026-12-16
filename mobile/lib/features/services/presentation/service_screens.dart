@@ -82,10 +82,8 @@ class ServicesScreen extends StatelessWidget {
                       child: DomainTile(
                         key: ValueKey(facets[i].key),
                         title: facets[i].value.$1,
-                        subtitle: facets[i].value.$3,
                         icon: facets[i].value.$2,
                         tall: i % 5 == 0,
-                        outlined: true,
                         onTap: () => context.push(
                           facets[i].key == 'moi'
                               ? '/services/moi'

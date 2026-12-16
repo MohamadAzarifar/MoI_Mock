@@ -56,10 +56,10 @@ void main() {
         await go(tester, route);
         expect(tester.takeException(), isNull, reason: route);
         expect(find.byType(Scaffold), findsWidgets);
-        final lists = find.byType(ListView);
-        if (lists.evaluate().isNotEmpty) {
+        final pages = find.byType(SingleChildScrollView);
+        if (pages.evaluate().isNotEmpty) {
           final scrollable = find
-              .descendant(of: lists.first, matching: find.byType(Scrollable))
+              .descendant(of: pages.first, matching: find.byType(Scrollable))
               .first;
           final position = tester.state<ScrollableState>(scrollable).position;
           for (

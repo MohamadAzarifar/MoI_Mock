@@ -37,6 +37,9 @@ void main() {
             await tapKey(tester, 'next-step');
           }
           expect(tester.takeException(), isNull);
+          // Extra frames so PageView/banner indicators settle before capture.
+          await tester.pump(const Duration(milliseconds: 100));
+          await tester.pumpAndSettle();
           await expectLater(
             find.byType(MaterialApp),
             matchesGoldenFile('baselines/${entry.key}_${viewport.$1}.png'),
@@ -54,6 +57,8 @@ void main() {
       size: const Size(1024, 768),
     );
     try {
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('baselines/home_dark_tablet.png'),

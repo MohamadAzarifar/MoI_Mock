@@ -67,7 +67,7 @@ class _WalletScreenState extends State<WalletScreen> {
           if (unpaid.isNotEmpty) ...[
             const SectionTitle(L.message792),
             for (final d in unpaid)
-              InfoCard(
+              DraftCard(
                 title: d.title,
                 subtitle: L.message190(
                   faAmount(
@@ -75,8 +75,8 @@ class _WalletScreenState extends State<WalletScreen> {
                         0,
                   ),
                 ),
+                status: 'pending',
                 icon: Symbols.payments_rounded,
-                color: Brand.warning,
                 onTap: () => context.push('/payments/${d.id}'),
               ),
           ],
@@ -102,7 +102,7 @@ class _WalletScreenState extends State<WalletScreen> {
                     ? walletTypeLabel(p.text('type'))
                     : p.text('title'),
                 subtitle:
-                    '${L.message190(faAmount(p.number('amount')))} · ${statusLabel(p.status)}\n${displayDate(p.text('createdAt'), time: true)}',
+                    '${L.message190(faAmount(p.number('amount')))} · ${statusLabel(p.status)} · ${displayDate(p.text('createdAt'), time: true)}',
                 icon: walletTypeIcon(
                   p.text('type').isEmpty ? 'fee' : p.text('type'),
                 ),
@@ -129,6 +129,7 @@ class _WalletScreenState extends State<WalletScreen> {
   );
 }
 
+/// Summary duty: wallet state panel (not a list row). Inspect balance / limits.
 class _BalanceCard extends StatelessWidget {
   const _BalanceCard({required this.wallet});
   final Entity wallet;

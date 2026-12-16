@@ -39,7 +39,7 @@ List<String> _bannerDetails(Entity banner) => banner
     .where((e) => e.isNotEmpty)
     .toList();
 
-/// Swipeable branded promo cards for the home dashboard.
+/// Promote duty: swipeable campaign heroes. Tap deep-links to a destination.
 class HomeBannerCarousel extends StatefulWidget with EdgeToEdgeWidget {
   const HomeBannerCarousel({super.key, required this.banners});
   final List<Entity> banners;

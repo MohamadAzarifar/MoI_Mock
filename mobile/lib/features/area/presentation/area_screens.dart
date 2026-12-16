@@ -196,6 +196,7 @@ class _AreaScreenState extends State<AreaScreen> {
           ),
           icon: Symbols.location_on_rounded,
           color: Brand.teal,
+          semanticLabel: L.message167,
           onTap: () => context.push('/area/selector'),
         ),
         FilledButton.icon(
@@ -243,9 +244,9 @@ class _AreaScreenState extends State<AreaScreen> {
           ),
         const SectionTitle(L.message314),
         for (final n in repo.local('notice'))
-          InfoCard(
+          BrowseCompactCard(
             title: n.title,
-            subtitle:
+            meta:
                 '${n.text('publisher')} · ${displayDate(n.text('publishedAt'))}',
             icon: Symbols.campaign_rounded,
             onTap: () => context.push('/area/notices/${n.id}'),
