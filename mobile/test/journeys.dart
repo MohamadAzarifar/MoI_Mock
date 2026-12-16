@@ -263,7 +263,7 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     );
     await tapKey(tester, 'wallet-top-up');
     expect(find.text('شارژ کیف پول'), findsWidgets);
-    await tapText(tester, L.message190(fa(100000)));
+    await tapText(tester, L.message190(faAmount(100000)));
     await tapKey(tester, 'wallet-topup-confirm');
     await tapText(tester, 'تأیید');
     expect(find.text('جزئیات تراکنش'), findsOneWidget);

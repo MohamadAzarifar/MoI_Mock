@@ -70,7 +70,7 @@ class _WalletScreenState extends State<WalletScreen> {
               InfoCard(
                 title: d.title,
                 subtitle: L.message190(
-                  fa(
+                  faAmount(
                     repo.get('service', d.text('serviceId'))?.number('fee') ??
                         0,
                   ),
@@ -102,7 +102,7 @@ class _WalletScreenState extends State<WalletScreen> {
                     ? walletTypeLabel(p.text('type'))
                     : p.text('title'),
                 subtitle:
-                    '${L.message190(fa(p.number('amount')))} · ${statusLabel(p.status)}\n${displayDate(p.text('createdAt'), time: true)}',
+                    '${L.message190(faAmount(p.number('amount')))} · ${statusLabel(p.status)}\n${displayDate(p.text('createdAt'), time: true)}',
                 icon: walletTypeIcon(
                   p.text('type').isEmpty ? 'fee' : p.text('type'),
                 ),
@@ -159,7 +159,7 @@ class _BalanceCard extends StatelessWidget {
           ),
           const SizedBox(height: Brand.spaceSm),
           Text(
-            L.message190(fa(wallet.number('balance'))),
+            L.message190(faAmount(wallet.number('balance'))),
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w700,
               color: scheme.primary,
@@ -168,8 +168,8 @@ class _BalanceCard extends StatelessWidget {
           const SizedBox(height: Brand.spaceXs),
           Text(
             L.message789(
-              fa(wallet.number('dailySpent')),
-              fa(wallet.number('dailyLimit')),
+              faAmount(wallet.number('dailySpent')),
+              faAmount(wallet.number('dailyLimit')),
             ),
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -215,7 +215,10 @@ class _WalletTopUpScreenState extends State<WalletTopUpScreen> {
         title: L.message815,
         children: [
           if (wallet != null)
-            KeyValue(L.message788, L.message190(fa(wallet.number('balance')))),
+            KeyValue(
+              L.message788,
+              L.message190(faAmount(wallet.number('balance'))),
+            ),
           if (frozen) DemoLabel(text: L.message785, danger: true),
           const Text(L.message798),
           Wrap(
@@ -224,7 +227,7 @@ class _WalletTopUpScreenState extends State<WalletTopUpScreen> {
             children: [
               for (final value in presets)
                 ChoiceChip(
-                  label: Text(L.message190(fa(value))),
+                  label: Text(L.message190(faAmount(value))),
                   selected: selected == value,
                   onSelected: frozen
                       ? null
@@ -252,7 +255,7 @@ class _WalletTopUpScreenState extends State<WalletTopUpScreen> {
                     final ok = await confirmAction(
                       context,
                       L.message815,
-                      L.message190(fa(amount)),
+                      L.message190(faAmount(amount)),
                     );
                     if (!ok || !context.mounted) return;
                     setState(() {
@@ -306,7 +309,7 @@ class WalletTxnScreen extends StatelessWidget {
           KeyValue(L.message195, p.text('title').isEmpty
               ? walletTypeLabel(type)
               : p.text('title')),
-          KeyValue(L.message196, L.message190(fa(p.number('amount')))),
+          KeyValue(L.message196, L.message190(faAmount(p.number('amount')))),
           KeyValue(L.message051, statusLabel(p.status)),
           KeyValue(L.message803, L.message804),
           if (p.text('receiptNumber').isNotEmpty)

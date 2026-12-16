@@ -53,11 +53,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
         title: L.message193,
         children: [
           KeyValue(L.message195, service.title),
-          KeyValue(L.message196, L.message190(fa(fee))),
+          KeyValue(L.message196, L.message190(faAmount(fee))),
           if (wallet != null) ...[
-            KeyValue(L.message788, L.message190(fa(balance))),
+            KeyValue(L.message788, L.message190(faAmount(balance))),
             if (success == null && canAfford)
-              Text(L.message806(L.message190(fa(balance - fee)))),
+              Text(L.message806(L.message190(faAmount(balance - fee)))),
           ],
           if (frozen) DemoLabel(text: L.message785, danger: true),
           if (!frozen && success == null && !canAfford)
@@ -94,7 +94,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       final ok = await confirmAction(
                         context,
                         L.message193,
-                        L.message190(fa(fee)),
+                        L.message190(faAmount(fee)),
                       );
                       if (!ok || !mounted) return;
                       setState(() => busy = true);

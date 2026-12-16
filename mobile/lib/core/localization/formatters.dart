@@ -10,6 +10,16 @@ String fa(Object? value) {
   return result;
 }
 
+/// Formats a money integer with thousand separators, then Persian digits.
+String faAmount(Object? value) {
+  final n = value is num ? value.round() : int.tryParse('$value') ?? 0;
+  final grouped = n.abs().toString().replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => ',',
+  );
+  return fa(n < 0 ? '-$grouped' : grouped);
+}
+
 DateTime _iranLocal(DateTime date) =>
     date.toUtc().add(const Duration(hours: 3, minutes: 30));
 
