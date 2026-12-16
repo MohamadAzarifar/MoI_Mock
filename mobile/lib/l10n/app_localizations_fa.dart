@@ -9,7 +9,7 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get message002 => 'از دستیار بپرس';
+  String get message002 => 'از همرات بپرس';
 
   @override
   String get message003 => 'کشور.دیجیتال';
@@ -127,7 +127,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message040 => 'منطقه';
 
   @override
-  String get message041 => 'دستیار';
+  String get message041 => 'همرات';
 
   @override
   String get message042 => 'پروفایل و تنظیمات';
@@ -423,7 +423,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message130 => 'بازبینی پیش‌نویس';
 
   @override
-  String get message131 => 'دستیار هوشمند کشور.دیجیتال';
+  String get message131 => 'همرات کشور.دیجیتال';
 
   @override
   String get message132 => 'تاریخچه گفت‌وگوها';
@@ -453,7 +453,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message140 => 'شما';
 
   @override
-  String get message141 => 'دستیار';
+  String get message141 => 'همرات';
 
   @override
   String message142(String p0) {
@@ -522,7 +522,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message162 => 'راهنمای عمومی';
 
   @override
-  String get message163 => 'دستیار هوشمند';
+  String get message163 => 'همرات';
 
   @override
   String get message164 => 'همراه شما در مسیر خدمات';
@@ -544,10 +544,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message168 => 'چه کاری می‌توانم\nبرایتان انجام بدهم؟';
 
   @override
-  String get message169 => 'با دستیار، مسیر خدمات را ساده‌تر پیدا کنید.';
+  String get message169 => 'با همرات، مسیر خدمات را ساده‌تر پیدا کنید.';
 
   @override
-  String get message170 => 'گفت‌وگو با دستیار';
+  String get message170 => 'گفت‌وگو با همرات';
 
   @override
   String get message171 => 'جست‌وجوی خدمات و اطلاعات';
@@ -866,7 +866,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message271 => 'حادثه';
 
   @override
-  String get message272 => 'کمک دستیار';
+  String get message272 => 'کمک همرات';
 
   @override
   String get message273 => 'جدیدترین تغییرات در ابتدا';
@@ -960,7 +960,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message301 => 'کپی شناسه';
 
   @override
-  String get message302 => 'پیگیری با دستیار';
+  String get message302 => 'پیگیری با همرات';
 
   @override
   String get message303 => 'انتخاب منطقه';
@@ -1426,7 +1426,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message456 => 'خانه و منطقه انتخابی را بررسی کنید.';
 
   @override
-  String get message457 => 'در دستیار، مشکل جمع‌آوری پسماند را شرح دهید.';
+  String get message457 => 'در همرات، مشکل جمع‌آوری پسماند را شرح دهید.';
 
   @override
   String get message458 =>
@@ -1443,7 +1443,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message461 => 'اعلان تغییر وضعیت را باز کنید.';
 
   @override
-  String get message462 => 'در دستیار آخرین وضعیت پرونده را بخوانید.';
+  String get message462 => 'در همرات آخرین وضعیت پرونده را بخوانید.';
 
   @override
   String get message463 => 'مشارکت، بحران و راهنماهای عمومی را مرور کنید.';
@@ -1453,7 +1453,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String message465(String p0) {
-    return 'سناریوی شاخص: گزارش مشکل با دستیار\n$p0';
+    return 'سناریوی شاخص: گزارش مشکل با همرات\n$p0';
   }
 
   @override
@@ -1691,7 +1691,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message541 => 'ورود به خدمت';
 
   @override
-  String get message542 => 'تکمیل با کمک دستیار';
+  String get message542 => 'تکمیل با کمک همرات';
 
   @override
   String get message543 => 'سد معبر';
@@ -1839,7 +1839,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get message589 => 'پیگیری شفاف';
 
   @override
-  String get message590 => 'همراهی دستیار هوشمند';
+  String get message590 => 'همراهی همرات';
 
   @override
   String get message591 =>
@@ -1892,7 +1892,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message606 =>
-      'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. دستیار یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.';
+      'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. همرات یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.';
 
   @override
   String get message607 => 'چطور یک درخواست ثبت کنم؟';

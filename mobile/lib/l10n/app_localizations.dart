@@ -97,7 +97,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/core/design_system/components.dart
   ///
   /// In fa, this message translates to:
-  /// **'از دستیار بپرس'**
+  /// **'از همرات بپرس'**
   String get message002;
 
   /// UI and local simulator: lib/core/design_system/components.dart
@@ -331,7 +331,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/app/router.dart
   ///
   /// In fa, this message translates to:
-  /// **'دستیار'**
+  /// **'همرات'**
   String get message041;
 
   /// UI and local simulator: lib/app/router.dart
@@ -871,7 +871,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'دستیار هوشمند کشور.دیجیتال'**
+  /// **'همرات کشور.دیجیتال'**
   String get message131;
 
   /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
@@ -931,7 +931,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'دستیار'**
+  /// **'همرات'**
   String get message141;
 
   /// UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart
@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'دستیار هوشمند'**
+  /// **'همرات'**
   String get message163;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -1099,13 +1099,13 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'با دستیار، مسیر خدمات را ساده‌تر پیدا کنید.'**
+  /// **'با همرات، مسیر خدمات را ساده‌تر پیدا کنید.'**
   String get message169;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'گفت‌وگو با دستیار'**
+  /// **'گفت‌وگو با همرات'**
   String get message170;
 
   /// UI and local simulator: lib/features/home/presentation/home_screen.dart
@@ -1705,7 +1705,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
   ///
   /// In fa, this message translates to:
-  /// **'کمک دستیار'**
+  /// **'کمک همرات'**
   String get message272;
 
   /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
@@ -1885,7 +1885,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart
   ///
   /// In fa, this message translates to:
-  /// **'پیگیری با دستیار'**
+  /// **'پیگیری با همرات'**
   String get message302;
 
   /// UI and local simulator: lib/features/area/presentation/area_screens.dart
@@ -2779,7 +2779,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'در دستیار، مشکل جمع‌آوری پسماند را شرح دهید.'**
+  /// **'در همرات، مشکل جمع‌آوری پسماند را شرح دهید.'**
   String get message457;
 
   /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
@@ -2809,7 +2809,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'در دستیار آخرین وضعیت پرونده را بخوانید.'**
+  /// **'در همرات آخرین وضعیت پرونده را بخوانید.'**
   String get message462;
 
   /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
@@ -2827,7 +2827,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'سناریوی شاخص: گزارش مشکل با دستیار\n{p0}'**
+  /// **'سناریوی شاخص: گزارش مشکل با همرات\n{p0}'**
   String message465(String p0);
 
   /// UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart
@@ -3277,7 +3277,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/services/presentation/service_screens.dart
   ///
   /// In fa, this message translates to:
-  /// **'تکمیل با کمک دستیار'**
+  /// **'تکمیل با کمک همرات'**
   String get message542;
 
   /// UI and local simulator: lib/features/services/presentation/application_screen.dart
@@ -3559,7 +3559,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'همراهی دستیار هوشمند'**
+  /// **'همراهی همرات'**
   String get message590;
 
   /// UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart
@@ -3655,7 +3655,7 @@ abstract class AppLocalizations {
   /// UI and local simulator: lib/features/help/presentation/help_screen.dart
   ///
   /// In fa, this message translates to:
-  /// **'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. دستیار یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.'**
+  /// **'رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. همرات یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.'**
   String get message606;
 
   /// UI and local simulator: lib/features/help/presentation/help_screen.dart

@@ -18,10 +18,10 @@
 | FR-012 پیشنهاد/داوطلبی | فرم suggestion، VolunteerScreen | J-08؛ ثبت پیشنهاد، ظرفیت و لغو داوطلبی |
 | FR-013 بحران | SafetyScreen، AlertScreen، ShelterScreen، incidentDemo | J-09؛ انقضا با DemoClock و تأیید مستقل حادثه |
 | FR-014 امور عمومی | PublicScreen، GuideScreen، DivisionsScreen | J-10؛ برچسب غیررسمی و سطح urbanDistrict |
-| FR-015 دستیار | LocalAssistantEngine، AssistantScreen، فرم بازبینی مشترک | AJ-01..04؛ J-03؛ رد تأیید، latest status، consent refusal |
+| FR-015 همرات | LocalAssistantEngine، AssistantScreen، فرم بازبینی مشترک | AJ-01..04؛ J-03؛ رد تأیید، latest status، consent refusal |
 | FR-016 اعلان | NotificationsScreen و تولید تراکنشی notification | J-03، J-04؛ خوانده‌شدن و مقصد پرونده |
 | FR-017 تنظیمات | ProfileScreen، SettingsScreen | J-01؛ theme/scaling/contrast و علایق در SQLite |
-| FR-018 کنترل دمو | DemoScreen، SeedService، DemoClock | J-11، J-12؛ گذار قانونی، خطا، reset و بازگشت دستیار |
+| FR-018 کنترل دمو | DemoScreen، SeedService، DemoClock | J-11، J-12؛ گذار قانونی، خطا، reset و بازگشت همرات |
 | FR-019 پایداری | AppDatabase، صف نوشتن و commit پیش از انتشار | آزمون فایل SQLite با close/open و بررسی پرونده/تاریخچه |
 | FR-020 حدود دمو | DemoLabel، بحران/امورعمومی/رسید، عدم استفاده از client شبکه | J-09/J-10؛ بازبینی سورس و مجوزهای native |
 
@@ -39,10 +39,10 @@
 | NFR-10 | format، analyze و مجموعه آزمون‌ها؛ نتیجه واقعی در گزارش آزمون |
 | NFR-11 | J-03 در مجموعه widget و integration_test مشترک |
 | NFR-12 | بازنشانی تأییدشده Seed و clock، آزمون شناسه‌های مرجع و حذف محتوای جلسه |
-| NFR-13 | دستیار فقط مصرف‌کننده repository است؛ منطق وضعیت در case_operations و rules مشترک |
+| NFR-13 | همرات فقط مصرف‌کننده repository است؛ منطق وضعیت در case_operations و rules مشترک |
 | NFR-14 | ARB + facade تولیدشده، Theme مشترک، JSON fixtures؛ تفاوت مدل immutable و MVVM سبک در DECISIONS |
 | NFR-15 | پیمایش کامل ۳۶ مسیر در ۳۲۰×۷۴۰، ۳۹۰×۸۴۴ با متن۲۰۰٪ و ۱۰۲۴×۷۶۸ |
-| NFR-16 | برچسب تمرینی بحران، غیررسمی امور عمومی، نمایشی رسید/پرداخت/دستیار؛ Golden و J-09/J-10 |
+| NFR-16 | برچسب تمرینی بحران، غیررسمی امور عمومی، نمایشی رسید/پرداخت/همرات؛ Golden و J-09/J-10 |
 
 ## قرارداد صفحات و آزمون‌های فصل ۱۶
 

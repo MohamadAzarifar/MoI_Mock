@@ -9,6 +9,7 @@ import '../../app/navigation.dart';
 import '../../data/demo_repository.dart';
 import '../../domain/entities/entity.dart';
 import '../localization/formatters.dart';
+import 'assistant_presence.dart';
 import 'floating_app_bar.dart';
 import 'floating_nav_bar.dart';
 import 'page_background_texture.dart';
@@ -78,11 +79,9 @@ class AssistantAskCta extends StatelessWidget {
   const AssistantAskCta({super.key, this.onPressed});
   final VoidCallback? onPressed;
 
-  static const _sparkle = Brand.sky;
-
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
     final open =
         onPressed ??
         () => context.openAssistant(
@@ -93,56 +92,40 @@ class AssistantAskCta extends StatelessWidget {
       button: true,
       label: L.message002,
       child: Material(
-        color: Colors.transparent,
+        color: scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Brand.radiusLg),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: open,
           borderRadius: BorderRadius.circular(Brand.radiusLg),
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Brand.radiusLg),
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-                colors: dark
-                    ? const [Brand.primary, Brand.teal]
-                    : const [Brand.teal, Brand.primary],
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 12, 14),
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: .14),
-                      borderRadius: BorderRadius.circular(Brand.radiusMd),
-                    ),
-                    child: const Icon(
-                      Symbols.auto_awesome_rounded,
-                      color: _sparkle,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 12, 12),
+            child: Row(
+              children: [
+                const AssistantPresence(
+                  size: 40,
+                  state: AssistantPresenceState.idle,
+                  excludeSemantics: true,
+                ),
+                const SizedBox(width: Brand.spaceMd),
+                Expanded(
+                  child: Text(
+                    L.message002,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontFamily: 'Vazirmatn',
+                      fontWeight: FontWeight.w700,
+                      height: 1.35,
                     ),
                   ),
-                  const SizedBox(width: Brand.spaceMd),
-                  const Expanded(
-                    child: Text(
-                      L.message002,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'Vazirmatn',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 15,
-                        height: 1.35,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    Symbols.chevron_right_rounded,
-                    color: Colors.white.withValues(alpha: .9),
-                  ),
-                ],
-              ),
+                ),
+                Icon(
+                  Symbols.chevron_right_rounded,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ],
             ),
           ),
         ),

@@ -1,6 +1,6 @@
 {
   "@@locale": "fa",
-  "message002": "از دستیار بپرس",
+  "message002": "از همرات بپرس",
   "@message002": {
     "description": "UI and local simulator: lib/core/design_system/components.dart"
   },
@@ -156,7 +156,7 @@
   "@message040": {
     "description": "UI and local simulator: lib/app/router.dart"
   },
-  "message041": "دستیار",
+  "message041": "همرات",
   "@message041": {
     "description": "UI and local simulator: lib/app/router.dart"
   },
@@ -554,7 +554,7 @@
   "@message130": {
     "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
   },
-  "message131": "دستیار هوشمند کشور.دیجیتال",
+  "message131": "همرات کشور.دیجیتال",
   "@message131": {
     "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
   },
@@ -594,7 +594,7 @@
   "@message140": {
     "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
   },
-  "message141": "دستیار",
+  "message141": "همرات",
   "@message141": {
     "description": "UI and local simulator: lib/features/assistant/presentation/assistant_screen.dart"
   },
@@ -687,7 +687,7 @@
   "@message162": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message163": "دستیار هوشمند",
+  "message163": "همرات",
   "@message163": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -721,11 +721,11 @@
   "@message168": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message169": "با دستیار، مسیر خدمات را ساده‌تر پیدا کنید.",
+  "message169": "با همرات، مسیر خدمات را ساده‌تر پیدا کنید.",
   "@message169": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
-  "message170": "گفت‌وگو با دستیار",
+  "message170": "گفت‌وگو با همرات",
   "@message170": {
     "description": "UI and local simulator: lib/features/home/presentation/home_screen.dart"
   },
@@ -1182,7 +1182,7 @@
   "@message271": {
     "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
   },
-  "message272": "کمک دستیار",
+  "message272": "کمک همرات",
   "@message272": {
     "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
   },
@@ -1312,7 +1312,7 @@
   "@message301": {
     "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
   },
-  "message302": "پیگیری با دستیار",
+  "message302": "پیگیری با همرات",
   "@message302": {
     "description": "UI and local simulator: lib/features/inbox/presentation/inbox_screens.dart"
   },
@@ -1957,7 +1957,7 @@
   "@message456": {
     "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
   },
-  "message457": "در دستیار، مشکل جمع‌آوری پسماند را شرح دهید.",
+  "message457": "در همرات، مشکل جمع‌آوری پسماند را شرح دهید.",
   "@message457": {
     "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
   },
@@ -1977,7 +1977,7 @@
   "@message461": {
     "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
   },
-  "message462": "در دستیار آخرین وضعیت پرونده را بخوانید.",
+  "message462": "در همرات آخرین وضعیت پرونده را بخوانید.",
   "@message462": {
     "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
   },
@@ -1989,7 +1989,7 @@
   "@message464": {
     "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart"
   },
-  "message465": "سناریوی شاخص: گزارش مشکل با دستیار\n{p0}",
+  "message465": "سناریوی شاخص: گزارش مشکل با همرات\n{p0}",
   "@message465": {
     "description": "UI and local simulator: lib/features/demo_control/presentation/demo_screen.dart",
     "placeholders": {
@@ -2320,7 +2320,7 @@
   "@message541": {
     "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
   },
-  "message542": "تکمیل با کمک دستیار",
+  "message542": "تکمیل با کمک همرات",
   "@message542": {
     "description": "UI and local simulator: lib/features/services/presentation/service_screens.dart"
   },
@@ -2524,7 +2524,7 @@
   "@message589": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
-  "message590": "همراهی دستیار هوشمند",
+  "message590": "همراهی همرات",
   "@message590": {
     "description": "UI and local simulator: lib/features/onboarding/presentation/welcome_screen.dart"
   },
@@ -2588,7 +2588,7 @@
   "@message605": {
     "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
   },
-  "message606": "رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. دستیار یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.",
+  "message606": "رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. همرات یک موتور قطعی محلی است. این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.",
   "@message606": {
     "description": "UI and local simulator: lib/features/help/presentation/help_screen.dart"
   },

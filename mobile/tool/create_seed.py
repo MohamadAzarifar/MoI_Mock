@@ -162,11 +162,11 @@ for i,(topic,title,body) in enumerate([
  ('safety','آشنایی با هشدار','عنوان، ناشر، محدوده و تاریخ اعتبار هشدار را بررسی کنید. برای شرایط واقعی از کانال‌های رسمی استفاده کنید؛ این برنامه مرجع اضطراری نیست.'),
  ('services','راهنمای ثبت درخواست','خدمت را پیدا کنید، شرایط را بخوانید، فرم را تکمیل و بازبینی کنید. پس از تأیید، شناسه در کارتابل نمایش داده می‌شود.'),
  ('privacy','حریم خصوصی','همه اطلاعات در همین دستگاه ذخیره می‌شوند. اطلاعات شخصی واقعی وارد نکنید. با بازنشانی داده‌ها تغییرات شما پاک می‌شوند.'),
- ('help','راهنمای پیگیری','پرونده خود را از کارتابل یا دستیار انتخاب کنید. آخرین رویداد و مرجع پیشنهادی از مخزن محلی مشترک خوانده می‌شوند.')],1): add('guides','guide',f'GUIDE-{i:03}',topic=topic,title=title,body=body,source='محتوای آموزشی',publisher='گروه محتوا',validUntil=date(30),isOfficial=False)
+ ('help','راهنمای پیگیری','پرونده خود را از کارتابل یا همرات انتخاب کنید. آخرین رویداد و مرجع پیشنهادی از مخزن محلی مشترک خوانده می‌شوند.')],1): add('guides','guide',f'GUIDE-{i:03}',topic=topic,title=title,body=body,source='محتوای آموزشی',publisher='گروه محتوا',validUntil=date(30),isOfficial=False)
 for i,title in enumerate(['کشف خدمت','تکمیل کمک‌شده فرم','پیگیری پرونده','گزارش مشکل محلی'],1): add('assistant_scenarios','scenario',f'AJ-{i:02}',title=title)
 for i,(title,subtitle,destination,color,details) in enumerate([
  ('سازمان‌های مردم‌نهاد','خدمات صدور، تمدید و پیگیری پروانه سمن‌ها','/services/category/ngo','primary',['صدور و تمدید پروانه','پیگیری آنلاین','بدون مراجعه حضوری']),
- ('دستیار هوشمند','سوال بپرسید و مسیر مناسب را پیدا کنید','assistant','teal',['پاسخ فوری','پیشنهاد مسیر خدمت','۲۴ ساعته']),
+ ('همرات','سوال بپرسید و مسیر مناسب را پیدا کنید','assistant','teal',['پاسخ فوری','پیشنهاد مسیر خدمت','۲۴ ساعته']),
  ('انجمن‌های اقلیت‌های دینی','پروانه فعالیت و مجوز دفاتر و شعب','/services/category/religiousMinorities','ink',['پروانه فعالیت','مجوز دفتر و شعبه','پیگیری درخواست']),
 ],1): add('banners','banner',f'BANNER-{i:03}',title=title,subtitle=subtitle,destination=destination,color=color,details=details,sortOrder=i)
 add('wallet','wallet','WAL-DEMO-001',ownerId=u,balance=2500000,status='active',dailySpent=150000,dailyLimit=5000000)
