@@ -81,55 +81,49 @@ class AssistantAskCta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final open =
         onPressed ??
         () => context.openAssistant(
           contextRoute: GoRouterState.of(context).uri.toString(),
         );
 
-    return Semantics(
-      button: true,
-      label: L.message002,
-      child: Material(
-        color: scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-          side: BorderSide(color: scheme.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: open,
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 12, 12),
-            child: Row(
-              children: [
-                const AssistantPresence(
-                  size: 40,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Divider(),
+        const SizedBox(height: Brand.spaceLg),
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: open,
+                behavior: HitTestBehavior.opaque,
+                child: const AssistantPresence(
+                  size: 72,
                   state: AssistantPresenceState.idle,
                   excludeSemantics: true,
                 ),
-                const SizedBox(width: Brand.spaceMd),
-                Expanded(
-                  child: Text(
-                    L.message002,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontFamily: 'Vazirmatn',
-                      fontWeight: FontWeight.w700,
-                      height: 1.35,
-                    ),
+              ),
+              TextButton(
+                onPressed: open,
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.primary,
+                ),
+                child: Text(
+                  L.message002,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontFamily: 'Vazirmatn',
+                    fontWeight: FontWeight.w700,
+                    height: 1.35,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
-                Icon(
-                  Symbols.chevron_right_rounded,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      ),
+      ],
     );
   }
 }
