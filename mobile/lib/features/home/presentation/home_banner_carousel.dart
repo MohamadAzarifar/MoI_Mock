@@ -14,7 +14,7 @@ const _sparkle = Brand.sky;
 /// Off-palette carousel tones (not Brand / Coolors), cycled per slide.
 const _carouselTones = <(Color, Color)>[
   (Color(0xFF5B21B6), Color(0xFF2E1065)), // violet
-  (Color(0xFF9F1239), Color(0xFF4C0519)), // rose
+  (Color(0xFF0D9488), Color(0xFF115E59)), // teal
   (Color(0xFF166534), Color(0xFF14532D)), // forest
   (Color(0xFF1D4ED8), Color(0xFF1E3A8A)), // royal
   (Color(0xFF86198F), Color(0xFF701A75)), // fuchsia

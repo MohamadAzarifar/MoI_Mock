@@ -1083,7 +1083,7 @@ class BrowseCompactCard extends StatelessWidget {
 
   static const _tones = <(Color, Color)>[
     (Color(0xFF5B21B6), Color(0xFF2E1065)),
-    (Color(0xFF9F1239), Color(0xFF4C0519)),
+    (Color(0xFF0D9488), Color(0xFF115E59)),
     (Color(0xFF166534), Color(0xFF14532D)),
     (Color(0xFF1D4ED8), Color(0xFF1E3A8A)),
     (Color(0xFF86198F), Color(0xFF701A75)),
