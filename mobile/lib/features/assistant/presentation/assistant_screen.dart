@@ -333,14 +333,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      L.message135,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                        height: 1.45,
-                      ),
-                    ),
                     const SizedBox(height: 16),
                     Wrap(
                       spacing: 8,
