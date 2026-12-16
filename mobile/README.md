@@ -12,6 +12,14 @@ flutter pub get
 flutter run
 ```
 
+برای مرورگر (Chrome):
+
+```bash
+flutter run -d chrome
+```
+
+فایل‌های `web/sqlite3.wasm` و `web/drift_worker.js` برای Drift روی وب لازم‌اند. بدون هدرهای COOP/COEP هم کار می‌کند (IndexedDB)؛ برای OPFS می‌توانید `--web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp` بگذارید.
+
 در اولین اجرا سه اسلاید معرفی و سپس دو شخصیت نمونه نمایش داده می‌شود. ورود رمز، OTP یا اینترنت نمی‌خواهد. منطقه پیش‌فرض تهران، منطقه ۶ است. «پروفایل ← کنترل دمو» به خطا، تأخیر، پیشروی زمان، تغییر قانونی وضعیت و بازنشانی تأییدشده دسترسی می‌دهد.
 
 ## تولید کد و داده
@@ -48,7 +56,10 @@ flutter test --update-goldens test/golden/screens_test.dart
 ```bash
 flutter build apk --release --target-platform android-arm64
 flutter build ios --simulator
+flutter build web --release
 ```
+
+خروجی وب در `build/web` است (شامل service worker برای PWA). برای نصب/افزودن به صفحه اصلی، همان پوشه را روی HTTPS یا `localhost` سرو کنید. نام، توضیح و آیکن‌های وب از برند کشور.دیجیتال در `web/` تنظیم شده‌اند.
 
 بسته آماده در [artifacts/dolat-man-1.0.0-arm64.apk](../artifacts/dolat-man-1.0.0-arm64.apk) است. APK حاصل از ساخت دوباره در `build/app/outputs/flutter-apk/app-release.apk` و اپ شبیه‌ساز در `build/ios/iphonesimulator/Runner.app` ایجاد می‌شود. APK این تحویل برای دستگاه Android ARM64 با Android 7.0 یا جدیدتر (minSdk24) است. برای خروجی چندمعماری `flutter build apk --release` اجرا کنید؛ نخستین ساخت به دریافت وابستگی‌های Gradle و باینری SQLite هر معماری نیاز دارد. امضای Android از پیکربندی debug پروژه اولیه برای نصب دمو استفاده می‌کند؛ انتشار فروشگاهی نیازمند شناسه و signing تولیدی است. خروجی iOS simulator برای نصب روی iPhone واقعی مناسب نیست؛ انتشار دستگاه به signing تیم توسعه نیاز دارد.
 

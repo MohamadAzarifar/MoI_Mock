@@ -1,13 +1,21 @@
 {
-    "name": "moi",
-    "short_name": "moi",
+    "name": "کشور.دیجیتال",
+    "short_name": "کشور.دیجیتال",
+    "id": "/",
+    "lang": "fa",
+    "dir": "rtl",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
     "background_color": "#023047",
     "theme_color": "#023047",
-    "description": "A new Flutter project.",
+    "description": "درگاه یکپارچه خدمات شهروندی — نمونه آفلاین",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
+    "categories": [
+        "government",
+        "utilities"
+    ],
     "icons": [
         {
             "src": "icons/Icon-192.png",

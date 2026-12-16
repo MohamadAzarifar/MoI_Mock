@@ -16,7 +16,16 @@ class Documents extends Table {
 @DriftDatabase(tables: [Documents])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'citizen_demo'));
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'citizen_demo',
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.js'),
+              ),
+            ),
+      );
   @override
   int get schemaVersion => 1;
   Future<List<Entity>> load() async => (await select(documents).get())

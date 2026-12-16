@@ -1,4 +1,5 @@
 import '../core/localization/catalog.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -277,7 +278,10 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repo = ref.watch(repositoryProvider);
-    final wide = MediaQuery.sizeOf(context).width >= 600;
+    // Web is mobile-browser only: always use phone chrome (bottom nav), even
+    // when the window is wide. Native keeps the tablet NavigationRail path.
+    final wide =
+        !kIsWeb && MediaQuery.sizeOf(context).width >= 600;
     const labels = [
       L.message005,
       L.message776,
