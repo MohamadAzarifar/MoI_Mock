@@ -103,7 +103,9 @@ class ServicesScreen extends StatelessWidget {
                         onTap: () => context.push(
                           facets[i].key == 'moi'
                               ? '/services/moi'
-                              : '/services/category/${facets[i].key}',
+                              : facets[i].key == 'news'
+                                  ? '/news'
+                                  : '/services/category/${facets[i].key}',
                         ),
                       ),
                     ),
