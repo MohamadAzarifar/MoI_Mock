@@ -132,7 +132,7 @@ class _BootstrapState extends State<Bootstrap> {
                             letterSpacing: -0.4,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: Brand.spaceMd),
                         Text(
                           L.message594,
                           textAlign: TextAlign.center,

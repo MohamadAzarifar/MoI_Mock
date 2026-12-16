@@ -44,7 +44,7 @@ class HomeScreen extends StatelessWidget {
         texture: PageTextureKind.noise,
         title: displayJalaliCalendar(today),
         subtitleWidget: Padding(
-          padding: const EdgeInsets.only(top: Brand.spaceXs),
+          padding: const EdgeInsets.only(top: Brand.spaceMd),
           child: Row(
             children: [
               HomeRegionWeatherChip(
