@@ -3481,5 +3481,9 @@
   "message822": "منبع",
   "@message822": {
     "description": "News detail source label"
+  },
+  "message823": "خدمات مالی",
+  "@message823": {
+    "description": "Wallet finance services section title"
   }
 }

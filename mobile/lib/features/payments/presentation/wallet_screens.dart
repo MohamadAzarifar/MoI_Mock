@@ -8,6 +8,7 @@ import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
 import '../../../data/demo_repository.dart';
 import '../../../domain/entities/entity.dart';
+import '../../services/presentation/service_screens.dart';
 
 String walletTypeLabel(String type) => switch (type) {
   'topUp' => L.message779,
@@ -37,6 +38,18 @@ class _WalletScreenState extends State<WalletScreen> {
     builder: (repo) {
       final wallet = repo.currentWallet;
       final unpaid = repo.unpaidFeeDrafts();
+      final finance = repo
+          .all('service')
+          .where(
+            (e) =>
+                e.text('domain') == 'quick' &&
+                e.id != 'SRV-070' &&
+                repo.servesRegion(e),
+          )
+          .toList()
+        ..sort(
+          (a, b) => b.number('popularity').compareTo(a.number('popularity')),
+        );
       final payments = repo.all('payment').toList()
         ..sort((a, b) => b.text('createdAt').compareTo(a.text('createdAt')));
       final filtered = payments.where((p) {
@@ -62,6 +75,34 @@ class _WalletScreenState extends State<WalletScreen> {
               onPressed: frozen ? null : () => context.push('/wallet/top-up'),
               icon: const Icon(Symbols.add_rounded),
               label: const Text(L.message790),
+            ),
+          ],
+          if (finance.isNotEmpty) ...[
+            const SectionTitle(L.message823),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const gap = Brand.spaceMd;
+                final half = (constraints.maxWidth - gap) / 2;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final service in finance)
+                      SizedBox(
+                        width: half,
+                        child: DomainTile(
+                          key: ValueKey(service.id),
+                          title: service.title,
+                          icon:
+                              quickServiceIcons[service.id] ??
+                              Symbols.assignment_rounded,
+                          onTap: () =>
+                              context.push('/services/${service.id}'),
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
           ],
           if (unpaid.isNotEmpty) ...[

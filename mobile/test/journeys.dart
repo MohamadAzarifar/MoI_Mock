@@ -256,11 +256,16 @@ void registerJourneys({Future<DemoRepository> Function()? create}) {
     await go(tester, '/wallet');
     expect(find.text('کیف پول'), findsWidgets);
     expect(find.text('موجودی'), findsOneWidget);
+    expect(find.text('خدمات مالی'), findsOneWidget);
+    expect(find.byKey(const ValueKey('SRV-066')), findsOneWidget);
     expect(repo.currentWallet!.number('balance'), 2500000);
     expect(
       repo.unpaidFeeDrafts().any((d) => d.id == 'DRF-DEMO-000015'),
       isTrue,
     );
+    await tapKey(tester, 'SRV-066');
+    expect(find.text('قبض'), findsWidgets);
+    await go(tester, '/wallet');
     await tapKey(tester, 'wallet-top-up');
     expect(find.text('شارژ کیف پول'), findsWidgets);
     await tapText(tester, L.message190(faAmount(100000)));

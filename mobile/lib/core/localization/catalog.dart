@@ -811,4 +811,5 @@ abstract final class L {
   static const message820 = "ستاد مدیریت بحران";
   static const message821 = "خبر پیدا نشد.";
   static const message822 = "منبع";
+  static const message823 = "خدمات مالی";
 }

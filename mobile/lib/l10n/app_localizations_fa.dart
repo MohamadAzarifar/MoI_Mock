@@ -2572,4 +2572,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message822 => 'منبع';
+
+  @override
+  String get message823 => 'خدمات مالی';
 }

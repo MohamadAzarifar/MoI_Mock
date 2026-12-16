@@ -4959,6 +4959,12 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'منبع'**
   String get message822;
+
+  /// Wallet finance services section title
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمات مالی'**
+  String get message823;
 }
 
 class _AppLocalizationsDelegate
