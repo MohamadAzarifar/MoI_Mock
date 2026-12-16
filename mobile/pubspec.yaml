@@ -48,6 +48,7 @@ flutter:
   generate: true
   assets:
     - assets/fonts/OFL.txt
+    - assets/fonts/Cairo-OFL.txt
     - assets/mock/
     - assets/mock/ngo/
     - assets/illustrations/
@@ -57,4 +58,10 @@ flutter:
         - asset: assets/fonts/Vazirmatn-Regular.ttf
           weight: 400
         - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Bold.ttf
           weight: 700

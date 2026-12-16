@@ -234,7 +234,7 @@ class PageFrame extends StatelessWidget {
                               title!,
                               style: Theme.of(context).textTheme.headlineSmall
                                   ?.copyWith(
-                                    fontFamily: 'Vazirmatn',
+                                    fontFamily: 'Cairo',
                                     fontWeight: FontWeight.w700,
                                   ),
                             ),
@@ -481,6 +481,7 @@ class SectionTitle extends StatelessWidget {
         Text(
           title,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            fontFamily: 'Cairo',
             color: scheme.onSurfaceVariant,
             fontWeight: FontWeight.w700,
           ),

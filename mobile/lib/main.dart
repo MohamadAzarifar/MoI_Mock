@@ -25,6 +25,9 @@ void main() {
     yield LicenseEntryWithLineBreaks([
       'Vazirmatn',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Cairo',
+    ], await rootBundle.loadString('assets/fonts/Cairo-OFL.txt'));
   });
   runApp(const Bootstrap());
 }
@@ -121,6 +124,7 @@ class _BootstrapState extends State<Bootstrap> {
                           L.message003,
                           textAlign: TextAlign.center,
                           style: TextStyle(
+                            fontFamily: 'Cairo',
                             color: Colors.white,
                             fontSize: 34,
                             fontWeight: FontWeight.w700,

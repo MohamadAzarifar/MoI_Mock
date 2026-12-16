@@ -39,6 +39,10 @@ Future<DemoRepository> mountApp(
       ..addFont(rootBundle.load('assets/fonts/Vazirmatn-Regular.ttf'))
       ..addFont(rootBundle.load('assets/fonts/Vazirmatn-Bold.ttf'));
     await font.load();
+    final cairo = FontLoader('Cairo')
+      ..addFont(rootBundle.load('assets/fonts/Cairo-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Cairo-Bold.ttf'));
+    await cairo.load();
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
