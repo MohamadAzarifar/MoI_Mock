@@ -46,6 +46,15 @@ const serviceFacets = <String, (String, IconData)>{
   ...moiHelpDeskFacets,
 };
 
+/// Icons for top-level quick services on `/services` (not category hubs).
+const quickServiceIcons = <String, IconData>{
+  'SRV-066': Symbols.receipt_long_rounded,
+  'SRV-067': Symbols.wifi_rounded,
+  'SRV-068': Symbols.phone_iphone_rounded,
+  'SRV-069': Symbols.travel_explore_rounded,
+  'SRV-070': Symbols.campaign_rounded,
+};
+
 class ServicesScreen extends StatelessWidget {
   const ServicesScreen({super.key});
   @override
@@ -59,6 +68,13 @@ class ServicesScreen extends StatelessWidget {
         ),
         ...journeyFacets.entries,
       ];
+      final quick = repo
+          .all('service')
+          .where((e) => e.text('domain') == 'quick' && repo.servesRegion(e))
+          .toList()
+        ..sort(
+          (a, b) => b.number('popularity').compareTo(a.number('popularity')),
+        );
       final banners = repo.all('banner').toList()
         ..sort(
           (a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')),
@@ -89,6 +105,18 @@ class ServicesScreen extends StatelessWidget {
                               ? '/services/moi'
                               : '/services/category/${facets[i].key}',
                         ),
+                      ),
+                    ),
+                  for (final service in quick)
+                    SizedBox(
+                      width: half,
+                      child: DomainTile(
+                        key: ValueKey(service.id),
+                        title: service.title,
+                        icon:
+                            quickServiceIcons[service.id] ??
+                            Symbols.assignment_rounded,
+                        onTap: () => context.push('/services/${service.id}'),
                       ),
                     ),
                 ],
