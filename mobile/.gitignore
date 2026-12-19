@@ -33,6 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Flutter golden failure dumps (isolatedDiff/maskedDiff/testImage/masterImage)
+test/**/failures/
+
 # Symbolication related
 app.*.symbols
 

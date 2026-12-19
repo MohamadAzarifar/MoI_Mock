@@ -43,11 +43,7 @@ flutter devices
 flutter test integration_test/citizen_journeys_test.dart -d <device-id>
 ```
 
-آزمون یکپارچه هر ۱۲ سفر J-01..12 را روی همان ویجت‌ها و SQLite بومی اجرا می‌کند. آزمون مستقل پایداری، فایل دیتابیس را می‌بندد و دوباره باز می‌کند. آزمون‌های Golden در macOS و Flutter 3.44.5 با قلم ثابت ساخته شده‌اند؛ تغییر موتور رندر یا سیستم عامل ممکن است اختلاف پیکسل ایجاد کند. پس از بازبینی تغییر بصری، مرجع را با دستور زیر به‌روز کنید:
-
-```bash
-flutter test --update-goldens test/golden/screens_test.dart
-```
+آزمون یکپارچه هر ۱۲ سفر J-01..12 را روی همان ویجت‌ها و SQLite بومی اجرا می‌کند. آزمون مستقل پایداری، فایل دیتابیس را می‌بندد و دوباره باز می‌کند.
 
 نتیجه واقعی اجراها و محدودیت‌ها: [گزارش آزمون](../docs/TEST_REPORT.md).
 
@@ -75,7 +71,7 @@ flutter build web --release
 | flutter_localizations / intl | زبان فارسی، RTL و منابع تولیدشده |
 | shamsi_date | نمایش تاریخ جلالی با ساعت ثابت دمو |
 | build_runner / drift_dev | تولید قابل بازتولید کد دیتابیس |
-| flutter_test / integration_test | آزمون قواعد، صفحات، تصاویر و سفرها |
+| flutter_test / integration_test | آزمون قواعد، صفحات و سفرها |
 
 نسخه‌های دقیق lock مرجع‌اند. ارتقای عمده Riverpod یا سایر بسته‌ها مستقل از تحویل PoC و پس از بررسی سازگاری انجام می‌شود.
 

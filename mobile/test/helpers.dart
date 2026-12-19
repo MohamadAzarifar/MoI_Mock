@@ -46,7 +46,7 @@ Future<DemoRepository> mountApp(
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
-    // material_symbols_icons — required so goldens don't flake on missing glyphs.
+    // material_symbols_icons — keep symbol glyphs available in widget tests.
     final symbolsRounded = FontLoader('MaterialSymbolsRounded')
       ..addFont(
         rootBundle.load(
