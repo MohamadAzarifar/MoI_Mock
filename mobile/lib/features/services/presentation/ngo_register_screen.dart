@@ -221,8 +221,7 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
           : (() {
               final bind = errors.keys.first;
               final label =
-                  fields.firstWhereOrNull((f) => f.bind == bind)?.label ??
-                  bind;
+                  fields.firstWhereOrNull((f) => f.bind == bind)?.label ?? bind;
               return '$label: ${errors[bind]}';
             })();
     });
@@ -295,9 +294,9 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
               ),
               Text(
                 L.message772,
-                style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(
+                  ctx,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text(
@@ -430,9 +429,9 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
           },
           onMultiToggle: (opt) {
             final list = List<Map<String, dynamic>>.from(
-              ((values[field.bind] as List?) ?? const [])
-                  .whereType<Map>()
-                  .map((e) => Map<String, dynamic>.from(e)),
+              ((values[field.bind] as List?) ?? const []).whereType<Map>().map(
+                (e) => Map<String, dynamic>.from(e),
+              ),
             );
             final ref = opt.ref!;
             final idx = list.indexWhere((e) => NgoCodeRef.fromJson(e) == ref);
@@ -469,7 +468,8 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
             key: Key('ngo-field-${field.bind}'),
             controller: controller,
             maxLines: lines,
-            keyboardType: field.validators.any((v) => (v as Map)['type'] == 'number')
+            keyboardType:
+                field.validators.any((v) => (v as Map)['type'] == 'number')
                 ? TextInputType.number
                 : TextInputType.text,
             decoration: InputDecoration(
@@ -506,7 +506,8 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
               key: Key('ngo-field-${field.bind}'),
               onTap: opts.isEmpty
                   ? null
-                  : () => _pickOption(field: field, options: opts, multi: false),
+                  : () =>
+                        _pickOption(field: field, options: opts, multi: false),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Row(
@@ -688,9 +689,8 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
         : step == reviewStep
         ? L.message770
         : L.message579;
-    final canPrimary = !busy &&
-        (step != paymentStep || paid) &&
-        (step != 0 || accepted);
+    final canPrimary =
+        !busy && (step != paymentStep || paid) && (step != 0 || accepted);
     final appBarClearance = FloatingAppBarInset.of(context);
     return DetailLeaveGuard(
       onWillLeave: _confirmLeave,
@@ -759,6 +759,11 @@ class _NgoRegisterScreenState extends ConsumerState<NgoRegisterScreen> {
                         child: const Text(L.message583),
                       ),
                       const Text(L.message587),
+                      const SizedBox(height: 16),
+                      const AssistantAskCta(
+                        intent: 'fill_form',
+                        contextId: 'SRV-002',
+                      ),
                     ],
                   ),
                 ),
@@ -832,12 +837,9 @@ class _NgoOptionPickerSheetState extends State<_NgoOptionPickerSheet> {
   bool _isSelected(NgoOption opt) {
     final bind = widget.field.bind;
     if (widget.multi) {
-      return (widget.values[bind] as List? ?? const [])
-          .whereType<Map>()
-          .any(
-            (e) =>
-                NgoCodeRef.fromJson(Map<String, dynamic>.from(e)) == opt.ref,
-          );
+      return (widget.values[bind] as List? ?? const []).whereType<Map>().any(
+        (e) => NgoCodeRef.fromJson(Map<String, dynamic>.from(e)) == opt.ref,
+      );
     }
     if (widget.field.options?['source'] == 'GeoPos') {
       return widget.values[bind] == opt.value;

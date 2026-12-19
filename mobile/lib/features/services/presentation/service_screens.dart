@@ -2,7 +2,6 @@ import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
-import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/design_system/theme.dart';
 import '../../../core/localization/formatters.dart';
@@ -311,6 +310,9 @@ class ServiceDetailScreen extends StatelessWidget {
         title: e.title,
         subtitle: fa(e.id),
         childSpacing: Brand.spaceXl,
+        assistantIntent: isApply ? 'fill_form' : '',
+        assistantContextId: id,
+        assistantContextRoute: '/services/$id',
         children: [
           if (showDescription)
             Text(
@@ -355,18 +357,6 @@ class ServiceDetailScreen extends StatelessWidget {
                 onPressed: () => context.push(target),
                 child: Text(_serviceCta(rawTarget)),
               ),
-              if (isApply) ...[
-                const SizedBox(height: Brand.spaceMd),
-                OutlinedButton.icon(
-                  onPressed: () => context.openAssistant(
-                    intent: 'fill_form',
-                    contextId: id,
-                    contextRoute: '/services/$id',
-                  ),
-                  icon: const Icon(Symbols.auto_awesome_rounded),
-                  label: const Text(L.message542),
-                ),
-              ],
             ],
           ),
           _ServiceSection(

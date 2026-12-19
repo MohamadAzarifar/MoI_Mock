@@ -409,10 +409,12 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                               ),
                             ),
                           ],
-                          if ((!issue && step == 1) || (issue && step == 2)) ...[
+                          if ((!issue && step == 1) ||
+                              (issue && step == 2)) ...[
                             field('description', description, lines: 5),
                           ],
-                          if ((!issue && step == 2) || (issue && step == 2)) ...[
+                          if ((!issue && step == 2) ||
+                              (issue && step == 2)) ...[
                             if (!issue) regionField(repo),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
@@ -468,12 +470,8 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                           if (step == last) ...[
                             KeyValue(L.message511, title.text),
                             KeyValue(L.message255, description.text),
-                            KeyValue(
-                              L.message280,
-                              repo.name('region', region),
-                            ),
-                            if (issue)
-                              KeyValue(L.message281, location.text),
+                            KeyValue(L.message280, repo.name('region', region)),
+                            if (issue) KeyValue(L.message281, location.text),
                             KeyValue(
                               L.message257,
                               repo.name(
@@ -493,10 +491,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                               fa(current.items('attachments').length),
                             ),
                             if (repo
-                                    .get(
-                                      'service',
-                                      current.text('serviceId'),
-                                    )!
+                                    .get('service', current.text('serviceId'))!
                                     .number('fee') >
                                 0)
                               OutlinedButton.icon(
@@ -572,6 +567,13 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
                       child: const Text(L.message586),
                     ),
                     const Text(L.message587),
+                    const SizedBox(height: 16),
+                    AssistantAskCta(
+                      intent: 'fill_form',
+                      contextId: current.text('serviceId').isNotEmpty
+                          ? current.text('serviceId')
+                          : widget.serviceId,
+                    ),
                   ],
                 ),
               ),

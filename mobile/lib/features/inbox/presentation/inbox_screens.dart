@@ -239,7 +239,9 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
       return PageFrame(
         title: c.title,
         subtitle: fa(c.id),
-        assistant: false,
+        assistantIntent: 'track_case',
+        assistantContextId: c.id,
+        assistantContextRoute: '/inbox/${c.id}',
         children: [
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -378,15 +380,6 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
             onPressed: () => copyId(context, c.id),
             icon: const Icon(Symbols.content_copy_rounded),
             label: const Text(L.message301),
-          ),
-          FilledButton.icon(
-            onPressed: () => context.openAssistant(
-              intent: 'track_case',
-              contextId: c.id,
-              contextRoute: '/inbox/${c.id}',
-            ),
-            icon: const Icon(Symbols.auto_awesome_rounded),
-            label: const Text(L.message302),
           ),
         ],
       );

@@ -10,6 +10,22 @@ const shellLocations = {'/home', '/wallet', '/services', '/inbox', '/area'};
 bool isShellLocation(String location) =>
     shellLocations.contains(Uri.tryParse(location)?.path ?? location);
 
+/// Service or case id encoded in a detail path, if any.
+String assistantContextIdFromLocation(String location) {
+  final path = Uri.tryParse(location)?.path ?? location;
+  final parts = path.split('/').where((part) => part.isNotEmpty).toList();
+  if (parts.length >= 2 && parts.first == 'services') {
+    final id = parts[1];
+    if (id.startsWith('SRV-')) return id;
+  }
+  if (parts.length >= 2 &&
+      parts.first == 'inbox' &&
+      parts[1].startsWith('CASE-')) {
+    return parts[1];
+  }
+  return '';
+}
+
 /// [GoRouterState.of] needs a live page association on the current [ModalRoute].
 /// That association can be missing while a route is leaving the stack, so
 /// widgets that only need the location should tolerate a null result.

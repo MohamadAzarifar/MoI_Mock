@@ -77,15 +77,35 @@ class PersonalizationHint extends StatelessWidget {
 /// instead — [PageFrame] omits this CTA on shell locations.
 /// Tap opens the assistant — do not duplicate with mid-page promo cards.
 class AssistantAskCta extends StatelessWidget {
-  const AssistantAskCta({super.key, this.onPressed});
+  const AssistantAskCta({
+    super.key,
+    this.onPressed,
+    this.intent = '',
+    this.contextId = '',
+    this.contextRoute = '',
+  });
   final VoidCallback? onPressed;
+  final String intent, contextId, contextRoute;
 
   @override
   Widget build(BuildContext context) {
+    final routeState = maybeGoRouterState(context);
+    final resolvedRoute = contextRoute.isNotEmpty
+        ? contextRoute
+        : routeState?.uri.toString() ?? '';
+    final resolvedId = contextId.isNotEmpty
+        ? contextId
+        : assistantContextIdFromLocation(
+            resolvedRoute.isNotEmpty
+                ? resolvedRoute
+                : routeState?.matchedLocation ?? '',
+          );
     final open =
         onPressed ??
         () => context.openAssistant(
-          contextRoute: maybeGoRouterState(context)?.uri.toString() ?? '',
+          intent: intent,
+          contextId: resolvedId,
+          contextRoute: resolvedRoute,
         );
 
     return Column(
@@ -150,6 +170,9 @@ class PageFrame extends StatelessWidget {
     this.actions = const [],
     this.scrollKey,
     this.assistant = true,
+    this.assistantIntent = '',
+    this.assistantContextId = '',
+    this.assistantContextRoute = '',
     this.padding,
     this.childSpacing = Brand.spaceLg,
     this.texture,
@@ -163,6 +186,7 @@ class PageFrame extends StatelessWidget {
   /// When true, append [AssistantAskCta] on detail routes. Shell tabs already
   /// show همرات in [FloatingShellAppBar], so the footer is skipped there.
   final bool assistant;
+  final String assistantIntent, assistantContextId, assistantContextRoute;
   final EdgeInsetsGeometry? padding;
   final double childSpacing;
   final PageTextureKind? texture;
@@ -251,7 +275,14 @@ class PageFrame extends StatelessWidget {
                 child is EdgeToEdgeWidget ? child : inset(child),
                 SizedBox(height: childSpacing),
               ],
-              if (showAsk) inset(const AssistantAskCta()),
+              if (showAsk)
+                inset(
+                  AssistantAskCta(
+                    intent: assistantIntent,
+                    contextId: assistantContextId,
+                    contextRoute: assistantContextRoute,
+                  ),
+                ),
             ],
           ),
         ),

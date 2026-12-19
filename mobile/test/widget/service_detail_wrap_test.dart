@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moi/core/design_system/assistant_presence.dart';
 import 'package:moi/core/localization/catalog.dart';
 import '../helpers.dart';
 
@@ -29,6 +30,9 @@ void main() {
       expect(find.text(L.message844), findsOneWidget);
       expect(find.text(L.message845), findsOneWidget);
       expect(find.byKey(const Key('start-service')), findsOneWidget);
+      expect(find.text(L.message542), findsNothing);
+      await reveal(tester, find.text(L.message002));
+      expect(find.byType(AssistantPresence), findsWidgets);
     } finally {
       await unmountApp(tester, repo);
     }

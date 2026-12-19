@@ -2,7 +2,6 @@ import '../../../core/localization/catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:go_router/go_router.dart';
-import '../../../app/navigation.dart';
 import '../../../core/design_system/components.dart';
 import '../../../domain/rules/rules.dart';
 
@@ -97,12 +96,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ],
             ),
           ],
-          if (results.isEmpty)
-            EmptyState(
-              message: L.message374,
-              action: L.message002,
-              onAction: () => context.openAssistant(),
-            ),
+          if (results.isEmpty) const EmptyState(message: L.message374),
           for (final e in results)
             InfoCard(
               key: ValueKey('search-${e.kind}-${e.id}'),
