@@ -149,4 +149,22 @@ void main() {
     expect(button.onPressed, isNull);
     await unmountApp(tester, repo);
   });
+  testWidgets('submitting an application reaches the receipt', (tester) async {
+    final repo = await mountApp(tester, route: '/services/SRV-016/apply');
+    await tapText(tester, 'شرایط خدمت را خوانده‌ام.');
+    await tester.enterText(find.byKey(const Key('field-title')), 'عنوان درخواست');
+    await tapKey(tester, 'next-step');
+    await tester.enterText(
+      find.byKey(const Key('field-description')),
+      'شرح کامل درخواست اطلاعات محلی',
+    );
+    await tapKey(tester, 'next-step');
+    await tapKey(tester, 'next-step');
+    await tester.tap(find.byKey(const Key('confirm-draft')));
+    await settle(tester);
+    await tapKey(tester, 'submit-draft');
+    expect(tester.takeException(), isNull);
+    expect(find.text('درخواست ثبت شد'), findsOneWidget);
+    await unmountApp(tester, repo);
+  });
 }

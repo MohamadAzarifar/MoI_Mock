@@ -10,6 +10,25 @@ const shellLocations = {'/home', '/wallet', '/services', '/inbox', '/area'};
 bool isShellLocation(String location) =>
     shellLocations.contains(Uri.tryParse(location)?.path ?? location);
 
+/// [GoRouterState.of] needs a live page association on the current [ModalRoute].
+/// That association can be missing while a route is leaving the stack, so
+/// widgets that only need the location should tolerate a null result.
+GoRouterState? maybeGoRouterState(BuildContext context) {
+  try {
+    return GoRouterState.of(context);
+  } on GoError {
+    final router = GoRouter.maybeOf(context);
+    if (router == null) return null;
+    try {
+      return router.state;
+    } on GoError {
+      return null;
+    } on StateError {
+      return null;
+    }
+  }
+}
+
 extension AppNavigation on BuildContext {
   /// Opens [location] with [go] for shell tabs and [push] for detail routes.
   ///

@@ -85,7 +85,7 @@ class AssistantAskCta extends StatelessWidget {
     final open =
         onPressed ??
         () => context.openAssistant(
-          contextRoute: GoRouterState.of(context).uri.toString(),
+          contextRoute: maybeGoRouterState(context)?.uri.toString() ?? '',
         );
 
     return Column(
@@ -170,9 +170,9 @@ class PageFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final navClearance = FloatingNavInset.of(context);
     final appBarClearance = FloatingAppBarInset.of(context);
+    final location = maybeGoRouterState(context)?.matchedLocation;
     final showAsk =
-        assistant &&
-        !isShellLocation(GoRouterState.of(context).matchedLocation);
+        assistant && location != null && !isShellLocation(location);
     final defaultPadding = EdgeInsetsDirectional.fromSTEB(
       Brand.spaceLg,
       20 + appBarClearance,
