@@ -45,7 +45,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   String? conversationId, error;
   bool busy = false;
   bool restoring = false;
-  bool contextChipDismissed = false;
   String failedInput = '';
 
   ScrollController get scroll => widget.scrollController ?? _ownedScroll!;
@@ -87,7 +86,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       if (!mounted) return;
       setState(() {
         conversationId = c.id;
-        contextChipDismissed = false;
       });
       if (widget.intent.isNotEmpty && !force) {
         await send(switch (widget.intent) {
@@ -183,14 +181,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     );
   }
 
-  void _openContext(String route) {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(route);
-    }
-  }
-
   Widget actionCard(Map<String, dynamic> card, DemoRepository repo) {
     final kind = card['kind'] as String;
     if (kind == 'prompt') {
@@ -249,9 +239,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         .where((e) => e.text('conversationId') == conversationId)
         .toList();
     final appBarClearance = FloatingAppBarInset.of(context);
-    final contextRoute = conversation?.text('contextRoute') ?? '';
-    final showContextChip =
-        contextRoute.isNotEmpty && !contextChipDismissed;
     final canSend = !busy && input.text.trim().isNotEmpty;
     final iconColor = scheme.onSurfaceVariant;
     final bottomSafe = MediaQuery.paddingOf(context).bottom;
@@ -450,26 +437,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                 ],
               ),
             ),
-            if (showContextChip)
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: InputChip(
-                    avatar: Icon(
-                      Symbols.link_rounded,
-                      size: 18,
-                      color: iconColor,
-                      weight: 400,
-                    ),
-                    label: const Text(L.message136),
-                    onPressed: () => _openContext(contextRoute),
-                    onDeleted: () =>
-                        setState(() => contextChipDismissed = true),
-                    deleteIconColor: iconColor,
-                  ),
-                ),
-              ),
             Padding(
               padding: EdgeInsets.fromLTRB(12, 0, 12, 12 + bottomSafe),
               child: DecoratedBox(

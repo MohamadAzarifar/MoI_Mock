@@ -29,6 +29,7 @@ void main() {
       );
       expect(find.textContaining(L.message854), findsOneWidget);
       expect(find.text(L.message855), findsOneWidget);
+      expect(find.text(L.message136), findsNothing);
     } finally {
       await unmountApp(tester, repo);
     }
