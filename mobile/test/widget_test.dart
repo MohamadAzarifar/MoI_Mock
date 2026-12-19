@@ -23,6 +23,15 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('اخبار و اطلاعیه‌ها'), findsWidgets);
+      expect(find.text('نیازمند اقدام'), findsWidgets);
+      expect(
+        find.text(
+          'تکمیل تمایز نام‌های پیشنهادی و توضیح دقیق‌تر شیوه اجرای فعالیت‌های فرهنگ شهروندی',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('تکمیل اطلاعات لازم است'), findsNothing);
+      expect(find.text('ادامه'), findsWidgets);
       expect(find.byType(FloatingPillNavBar), findsOneWidget);
       for (var i = 0; i < 5; i++) {
         expect(find.byKey(Key('nav-$i')), findsOneWidget);

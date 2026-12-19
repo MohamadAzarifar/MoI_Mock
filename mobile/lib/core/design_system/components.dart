@@ -159,6 +159,7 @@ class PageFrame extends StatelessWidget {
   final Widget? subtitleWidget;
   final List<Widget> children, actions;
   final String? scrollKey;
+
   /// When true, append [AssistantAskCta] on detail routes. Shell tabs already
   /// show همرات in [FloatingShellAppBar], so the footer is skipped there.
   final bool assistant;
@@ -283,7 +284,8 @@ class DetailNavigationController extends ChangeNotifier {
   }
 }
 
-class DetailNavigationScope extends InheritedNotifier<DetailNavigationController> {
+class DetailNavigationScope
+    extends InheritedNotifier<DetailNavigationController> {
   const DetailNavigationScope({
     super.key,
     required DetailNavigationController controller,
@@ -771,11 +773,7 @@ class DomainTile extends StatelessWidget {
         ),
       );
     }
-    return Semantics(
-      button: true,
-      label: semanticLabel ?? title,
-      child: tile,
-    );
+    return Semantics(button: true, label: semanticLabel ?? title, child: tile);
   }
 }
 
@@ -841,8 +839,8 @@ class AlertBanner extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       icon: Symbols.shield_rounded,
-      color: expired ? tokens.warning : tokens.danger,
-      borderColor: (expired ? tokens.warning : tokens.danger).withValues(
+      color: expired ? tokens.warningText : tokens.danger,
+      borderColor: (expired ? tokens.warningText : tokens.danger).withValues(
         alpha: .45,
       ),
       onTap: onTap,
@@ -850,120 +848,103 @@ class AlertBanner extends StatelessWidget {
   }
 }
 
+IconData statusIcon(String status) => switch (status) {
+  'draft' => Symbols.edit_note_rounded,
+  'submitted' => Symbols.task_alt_rounded,
+  'routed' => Symbols.alt_route_rounded,
+  'underReview' => Symbols.hourglass_top_rounded,
+  'actionRequired' => Symbols.error_rounded,
+  'resolved' ||
+  'completed' ||
+  'success' ||
+  'confirmed' => Symbols.check_circle_rounded,
+  'closed' => Symbols.lock_rounded,
+  'cancelled' => Symbols.cancel_rounded,
+  'rescheduled' => Symbols.event_repeat_rounded,
+  'failed' => Symbols.error_rounded,
+  'pending' => Symbols.schedule_rounded,
+  'active' => Symbols.check_circle_rounded,
+  'full' => Symbols.block_rounded,
+  'frozen' => Symbols.ac_unit_rounded,
+  'refunded' => Symbols.undo_rounded,
+  _ => Symbols.info_rounded,
+};
+
+({Color foreground, Color background}) statusTone(
+  BrandTokens tokens,
+  String status,
+) => switch (status) {
+  'actionRequired' => (
+    foreground: tokens.onWarningContainer,
+    background: tokens.warningContainer,
+  ),
+  'resolved' || 'completed' || 'success' || 'confirmed' || 'active' => (
+    foreground: tokens.onSuccessContainer,
+    background: tokens.successContainer,
+  ),
+  'failed' || 'cancelled' => (
+    foreground: tokens.onDangerContainer,
+    background: tokens.dangerContainer,
+  ),
+  _ => (
+    foreground: tokens.onNeutralContainer,
+    background: tokens.neutralContainer,
+  ),
+};
+
+IconData caseLeadingIcon(DemoRepository repo, Entity entity) {
+  return switch (entity.text('caseType')) {
+    'localIssue' => Symbols.report_rounded,
+    'suggestion' => Symbols.lightbulb_rounded,
+    'ngoRegister' => Symbols.groups_rounded,
+    'incidentDemo' => Symbols.warning_rounded,
+    _ => switch (repo
+        .get('service', entity.text('serviceId'))
+        ?.text('domain')) {
+      'civic' || 'ngo' => Symbols.groups_rounded,
+      'area' => Symbols.location_on_rounded,
+      'news' => Symbols.newspaper_rounded,
+      'public' => Symbols.account_balance_rounded,
+      'elections' => Symbols.how_to_vote_rounded,
+      'councils' => Symbols.account_balance_rounded,
+      _ => Symbols.assignment_rounded,
+    },
+  };
+}
+
+/// Read-only status badge. Material chips stay reserved for filters and actions.
 class StatusChip extends StatelessWidget {
   const StatusChip(this.status, {super.key});
   final String status;
   @override
-  Widget build(BuildContext context) => Chip(
-    avatar: Icon(
-      status == 'actionRequired'
-          ? Symbols.error_rounded
-          : status == 'resolved' || status == 'success'
-          ? Symbols.check_circle_rounded
-          : Symbols.timelapse_rounded,
-      size: 17,
-    ),
-    label: Text(statusLabel(status)),
-    visualDensity: VisualDensity.compact,
-  );
-}
-
-/// Act duty: status-first case row. Tap opens the case in inbox.
-class CaseCard extends ConsumerWidget {
-  const CaseCard(this.entity, {super.key});
-  final Entity entity;
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final repo = ref.watch(repositoryProvider);
+  Widget build(BuildContext context) {
     final tokens =
         Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
-    final urgent = entity.status == 'actionRequired';
+    final tone = statusTone(tokens, status);
+    final label = statusLabel(status);
     return Semantics(
-      button: true,
-      label: entity.title,
-      child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-          side: BorderSide(
-            color: urgent
-                ? tokens.warning.withValues(alpha: .55)
-                : Theme.of(
-                    context,
-                  ).colorScheme.outlineVariant.withValues(alpha: .5),
-            width: urgent ? 1.2 : 1,
+      label: label,
+      child: ExcludeSemantics(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: tone.background,
+            borderRadius: BorderRadius.circular(Brand.radiusSm),
           ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-          onTap: () => context.push('/inbox/${entity.id}'),
           child: Padding(
-            padding: const EdgeInsets.all(Brand.spaceLg),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: (urgent ? tokens.warning : Brand.primary)
-                        .withValues(alpha: .1),
-                    borderRadius: BorderRadius.circular(Brand.radiusMd),
-                  ),
-                  child: Icon(
-                    Symbols.folder_rounded,
-                    color: urgent ? tokens.warning : Brand.primary,
+                Icon(statusIcon(status), size: 14, color: tone.foreground),
+                const SizedBox(width: 4),
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: tone.foreground,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
                   ),
                 ),
-                const SizedBox(width: Brand.spaceMd),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        entity.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 6),
-                      StatusChip(entity.status),
-                      const SizedBox(height: 6),
-                      Text(
-                        '${repo.name('authority', entity.text('authorityId'))} · ${displayDate(entity.text('updatedAt'))}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        fa(entity.id),
-                        style: Theme.of(context).textTheme.labelSmall
-                            ?.copyWith(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                            ),
-                      ),
-                      if (urgent) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          L.message006,
-                          style: TextStyle(
-                            color: tokens.warning,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                const NavChevron(),
               ],
             ),
           ),
@@ -973,7 +954,156 @@ class CaseCard extends ConsumerWidget {
   }
 }
 
-/// Act duty: same silhouette as [CaseCard] for unfinished drafts.
+class _ActCardShell extends StatelessWidget {
+  const _ActCardShell({
+    required this.semanticLabel,
+    required this.onTap,
+    required this.icon,
+    required this.iconColor,
+    required this.child,
+    this.urgent = false,
+    this.trailing,
+  });
+
+  final String semanticLabel;
+  final VoidCallback onTap;
+  final IconData icon;
+  final Color iconColor;
+  final Widget child;
+  final bool urgent;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens =
+        Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: ExcludeSemantics(
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Brand.radiusLg),
+            side: BorderSide(
+              color: scheme.outlineVariant.withValues(alpha: .5),
+            ),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: urgent
+                    ? BorderDirectional(
+                        start: BorderSide(color: tokens.warningText, width: 3),
+                      )
+                    : null,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(Brand.spaceMd),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: iconColor.withValues(alpha: .12),
+                        borderRadius: BorderRadius.circular(Brand.radiusMd),
+                      ),
+                      child: Icon(icon, color: iconColor),
+                    ),
+                    const SizedBox(width: Brand.spaceMd),
+                    Expanded(child: child),
+                    if (trailing != null) ...[
+                      const SizedBox(width: Brand.spaceSm),
+                      trailing!,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Act duty: title-first case row. Tap opens the case in inbox.
+class CaseCard extends ConsumerWidget {
+  const CaseCard(this.entity, {super.key});
+  final Entity entity;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final repo = ref.watch(repositoryProvider);
+    final tokens =
+        Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
+    final urgent = entity.status == 'actionRequired';
+    final action = entity.text('actionDescription');
+    final nextAction = urgent ? (action.isEmpty ? L.message006 : action) : '';
+    final authority = repo.name('authority', entity.text('authorityId'));
+    final meta =
+        '$authority · ${displayDate(entity.text('updatedAt'))} · ${fa(entity.id)}';
+    final iconColor = urgent
+        ? tokens.warningText
+        : Theme.of(context).colorScheme.primary;
+    final semantic = [
+      entity.title,
+      statusLabel(entity.status),
+      if (nextAction.isNotEmpty) nextAction,
+      meta,
+    ].join('، ');
+    return _ActCardShell(
+      semanticLabel: semantic,
+      onTap: () => context.push('/inbox/${entity.id}'),
+      icon: caseLeadingIcon(repo, entity),
+      iconColor: iconColor,
+      urgent: urgent,
+      trailing: const NavChevron(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            entity.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: Brand.spaceXs),
+          StatusChip(entity.status),
+          if (nextAction.isNotEmpty) ...[
+            const SizedBox(height: Brand.spaceXs),
+            Text(
+              nextAction,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: tokens.warningText,
+                fontWeight: FontWeight.w600,
+                height: 1.35,
+              ),
+            ),
+          ],
+          const SizedBox(height: Brand.spaceXs),
+          Text(
+            meta,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Act duty: compact resume row for unfinished drafts and pending payments.
 /// Tap resumes the application (or payment) flow.
 class DraftCard extends StatelessWidget {
   const DraftCard({
@@ -985,6 +1115,8 @@ class DraftCard extends StatelessWidget {
     this.icon = Symbols.edit_note_rounded,
     this.semanticLabel,
     this.accent,
+    this.showStatus = true,
+    this.actionLabel,
   });
 
   final String title;
@@ -994,76 +1126,61 @@ class DraftCard extends StatelessWidget {
   final VoidCallback onTap;
   final String? semanticLabel;
   final Color? accent;
+  final bool showStatus;
+  final String? actionLabel;
 
   @override
   Widget build(BuildContext context) {
-    final tokens =
-        Theme.of(context).extension<BrandTokens>() ?? BrandTokens.light;
-    final color = accent ?? tokens.warning;
-    return Semantics(
-      button: true,
-      label: semanticLabel ?? title,
-      child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-          side: BorderSide(
-            color: color.withValues(alpha: .55),
-            width: 1.2,
-          ),
+    final scheme = Theme.of(context).colorScheme;
+    final color = accent ?? scheme.primary;
+    final action = actionLabel ?? L.message579;
+    final semantic =
+        semanticLabel ??
+        [
+          title,
+          if (showStatus) statusLabel(status),
+          ?subtitle,
+          action,
+        ].join('، ');
+    return _ActCardShell(
+      semanticLabel: semantic,
+      onTap: onTap,
+      icon: icon,
+      iconColor: color,
+      trailing: Text(
+        action,
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: color,
+          fontWeight: FontWeight.w700,
         ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(Brand.radiusLg),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(Brand.spaceLg),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: .1),
-                    borderRadius: BorderRadius.circular(Brand.radiusMd),
-                  ),
-                  child: Icon(icon, color: color),
-                ),
-                const SizedBox(width: Brand.spaceMd),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 6),
-                      StatusChip(status),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          subtitle!,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
-                              ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                const NavChevron(),
-              ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          if (showStatus) ...[
+            const SizedBox(height: Brand.spaceXs),
+            StatusChip(status),
+          ],
+          if (subtitle != null) ...[
+            const SizedBox(height: Brand.spaceXs),
+            Text(
+              subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          ),
-        ),
+          ],
+        ],
       ),
     );
   }

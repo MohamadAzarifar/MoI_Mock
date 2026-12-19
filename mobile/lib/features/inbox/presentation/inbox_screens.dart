@@ -42,9 +42,9 @@ class _InboxScreenState extends State<InboxScreen> {
             children: [
               Text(
                 L.message715,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: Brand.spaceSm),
               ChoiceStrip(
@@ -175,8 +175,7 @@ class _InboxScreenState extends State<InboxScreen> {
                       'oldest': L.message691,
                     },
                     selected: newest ? 'newest' : 'oldest',
-                    onSelected: (v) =>
-                        setState(() => newest = v == 'newest'),
+                    onSelected: (v) => setState(() => newest = v == 'newest'),
                   ),
                 ),
               ],
@@ -257,8 +256,15 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
               title: L.message283,
               subtitle: c.text('actionDescription'),
               icon: Symbols.error_rounded,
-              color: Brand.warning,
-              borderColor: Brand.warning.withValues(alpha: .45),
+              color:
+                  (Theme.of(context).extension<BrandTokens>() ??
+                          BrandTokens.light)
+                      .warningText,
+              borderColor:
+                  (Theme.of(context).extension<BrandTokens>() ??
+                          BrandTokens.light)
+                      .warningText
+                      .withValues(alpha: .45),
               child: Form(
                 key: form,
                 child: Column(
@@ -307,7 +313,9 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
               isFirst: i == 0,
               isLast: i == events.length - 1,
               accent: events[i].status == 'actionRequired'
-                  ? Brand.warning
+                  ? (Theme.of(context).extension<BrandTokens>() ??
+                            BrandTokens.light)
+                        .warningText
                   : events[i].status == 'resolved'
                   ? Brand.success
                   : null,

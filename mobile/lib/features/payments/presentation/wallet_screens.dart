@@ -118,6 +118,8 @@ class _WalletScreenState extends State<WalletScreen> {
                 ),
                 status: 'pending',
                 icon: Symbols.payments_rounded,
+                accent: Brand.teal,
+                actionLabel: L.message770,
                 onTap: () => context.push('/payments/${d.id}'),
               ),
           ],

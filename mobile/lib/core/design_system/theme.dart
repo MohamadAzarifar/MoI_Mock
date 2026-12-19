@@ -27,6 +27,7 @@ abstract final class Brand {
       systemNavigationBarContrastEnforced: false,
     );
   }
+
   static const spaceXs = 4.0;
   static const spaceSm = 8.0;
   static const spaceMd = 12.0;
@@ -45,15 +46,37 @@ class BrandTokens extends ThemeExtension<BrandTokens> {
     required this.warning,
     required this.danger,
     required this.ink,
+    required this.warningText,
+    required this.warningContainer,
+    required this.onWarningContainer,
+    required this.successContainer,
+    required this.onSuccessContainer,
+    required this.dangerContainer,
+    required this.onDangerContainer,
+    required this.neutralContainer,
+    required this.onNeutralContainer,
   });
 
   final Color success, warning, danger, ink;
+  final Color warningText, warningContainer, onWarningContainer;
+  final Color successContainer, onSuccessContainer;
+  final Color dangerContainer, onDangerContainer;
+  final Color neutralContainer, onNeutralContainer;
 
   static const light = BrandTokens(
     success: Brand.success,
     warning: Brand.warning,
     danger: Brand.danger,
     ink: Brand.ink,
+    warningText: Color(0xFF92400E),
+    warningContainer: Color(0xFFFFF3C4),
+    onWarningContainer: Color(0xFF78350F),
+    successContainer: Color(0xFFDCFCE7),
+    onSuccessContainer: Color(0xFF166534),
+    dangerContainer: Color(0xFFFEE2E2),
+    onDangerContainer: Color(0xFFB91C1C),
+    neutralContainer: Color(0xFFE8EEF2),
+    onNeutralContainer: Color(0xFF023047),
   );
 
   static const dark = BrandTokens(
@@ -61,6 +84,15 @@ class BrandTokens extends ThemeExtension<BrandTokens> {
     warning: Color(0xFFFFB703),
     danger: Color(0xFFF87171),
     ink: Color(0xFFE8EEF7),
+    warningText: Color(0xFFFFD56A),
+    warningContainer: Color(0xFF3A2F0B),
+    onWarningContainer: Color(0xFFFFE08A),
+    successContainer: Color(0xFF14532D),
+    onSuccessContainer: Color(0xFFBBF7D0),
+    dangerContainer: Color(0xFF7F1D1D),
+    onDangerContainer: Color(0xFFFECACA),
+    neutralContainer: Color(0xFF1E3A47),
+    onNeutralContainer: Color(0xFFE8EEF7),
   );
 
   @override
@@ -69,11 +101,29 @@ class BrandTokens extends ThemeExtension<BrandTokens> {
     Color? warning,
     Color? danger,
     Color? ink,
+    Color? warningText,
+    Color? warningContainer,
+    Color? onWarningContainer,
+    Color? successContainer,
+    Color? onSuccessContainer,
+    Color? dangerContainer,
+    Color? onDangerContainer,
+    Color? neutralContainer,
+    Color? onNeutralContainer,
   }) => BrandTokens(
     success: success ?? this.success,
     warning: warning ?? this.warning,
     danger: danger ?? this.danger,
     ink: ink ?? this.ink,
+    warningText: warningText ?? this.warningText,
+    warningContainer: warningContainer ?? this.warningContainer,
+    onWarningContainer: onWarningContainer ?? this.onWarningContainer,
+    successContainer: successContainer ?? this.successContainer,
+    onSuccessContainer: onSuccessContainer ?? this.onSuccessContainer,
+    dangerContainer: dangerContainer ?? this.dangerContainer,
+    onDangerContainer: onDangerContainer ?? this.onDangerContainer,
+    neutralContainer: neutralContainer ?? this.neutralContainer,
+    onNeutralContainer: onNeutralContainer ?? this.onNeutralContainer,
   );
 
   @override
@@ -84,20 +134,53 @@ class BrandTokens extends ThemeExtension<BrandTokens> {
       warning: Color.lerp(warning, other.warning, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       ink: Color.lerp(ink, other.ink, t)!,
+      warningText: Color.lerp(warningText, other.warningText, t)!,
+      warningContainer: Color.lerp(
+        warningContainer,
+        other.warningContainer,
+        t,
+      )!,
+      onWarningContainer: Color.lerp(
+        onWarningContainer,
+        other.onWarningContainer,
+        t,
+      )!,
+      successContainer: Color.lerp(
+        successContainer,
+        other.successContainer,
+        t,
+      )!,
+      onSuccessContainer: Color.lerp(
+        onSuccessContainer,
+        other.onSuccessContainer,
+        t,
+      )!,
+      dangerContainer: Color.lerp(dangerContainer, other.dangerContainer, t)!,
+      onDangerContainer: Color.lerp(
+        onDangerContainer,
+        other.onDangerContainer,
+        t,
+      )!,
+      neutralContainer: Color.lerp(
+        neutralContainer,
+        other.neutralContainer,
+        t,
+      )!,
+      onNeutralContainer: Color.lerp(
+        onNeutralContainer,
+        other.onNeutralContainer,
+        t,
+      )!,
     );
   }
 }
 
 ThemeData appTheme({bool dark = false, bool highContrast = false}) {
-  final scheme =
-      ColorScheme.fromSeed(
-        seedColor: Brand.primary,
-        brightness: dark ? Brightness.dark : Brightness.light,
-        contrastLevel: highContrast ? 1 : 0,
-      ).copyWith(
-        primary: dark ? Brand.sky : Brand.primary,
-        secondary: Brand.teal,
-      );
+  final scheme = ColorScheme.fromSeed(
+    seedColor: Brand.primary,
+    brightness: dark ? Brightness.dark : Brightness.light,
+    contrastLevel: highContrast ? 1 : 0,
+  ).copyWith(primary: dark ? Brand.sky : Brand.primary, secondary: Brand.teal);
   final scaffoldBackground = dark ? Brand.pageDark : Brand.page;
   final overlay = Brand.systemOverlay(dark: dark);
   return ThemeData(

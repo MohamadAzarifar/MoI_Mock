@@ -37,7 +37,9 @@ class HomeScreen extends StatelessWidget {
           .toList();
       final news = sortedNews(repo.all('news')).take(2).toList();
       final banners = repo.all('banner').toList()
-        ..sort((a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')));
+        ..sort(
+          (a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')),
+        );
       final today = DateTime.now();
       final weather = mockWeatherFor(repo.regionId, today);
       return PageFrame(
@@ -79,6 +81,7 @@ class HomeScreen extends StatelessWidget {
               (d) => DraftCard(
                 title: d.title.isEmpty ? L.message692 : d.title,
                 subtitle: displayDate(d.text('updatedAt'), time: true),
+                showStatus: false,
                 onTap: () => context.push(
                   '/services/${d.text('serviceId')}/apply?draftId=${d.id}',
                 ),
