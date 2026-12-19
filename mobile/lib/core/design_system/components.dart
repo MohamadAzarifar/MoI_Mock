@@ -276,13 +276,35 @@ class PageFrame extends StatelessWidget {
 /// Optional leave interceptor for detail routes (wizard back/home/system back).
 class DetailNavigationController extends ChangeNotifier {
   Future<bool> Function()? _willLeave;
+  bool _notifyScheduled = false;
+  bool _disposed = false;
 
   Future<bool> Function()? get willLeave => _willLeave;
 
   set willLeave(Future<bool> Function()? value) {
-    if (identical(_willLeave, value)) return;
+    final guardedChanged = (_willLeave == null) != (value == null);
     _willLeave = value;
-    notifyListeners();
+    // Guards attach from didChangeDependencies/didUpdateWidget, which run
+    // while ancestors are still building. Notify after this frame so the
+    // ListenableBuilder that toggles PopScope.canPop can rebuild safely.
+    if (!guardedChanged || _disposed) return;
+    _scheduleNotify();
+  }
+
+  void _scheduleNotify() {
+    if (_notifyScheduled) return;
+    _notifyScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _notifyScheduled = false;
+      if (_disposed) return;
+      notifyListeners();
+    });
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }
 
@@ -318,13 +340,15 @@ class DetailLeaveGuard extends StatefulWidget {
 class _DetailLeaveGuardState extends State<DetailLeaveGuard> {
   DetailNavigationController? _controller;
 
+  bool _owns(DetailNavigationController controller) =>
+      controller.willLeave == widget.onWillLeave;
+
   void _attach(DetailNavigationController? next) {
     if (identical(_controller, next)) {
       _controller?.willLeave = widget.onWillLeave;
       return;
     }
-    if (_controller != null &&
-        identical(_controller!.willLeave, widget.onWillLeave)) {
+    if (_controller != null && _owns(_controller!)) {
       _controller!.willLeave = null;
     }
     _controller = next;
@@ -345,8 +369,7 @@ class _DetailLeaveGuardState extends State<DetailLeaveGuard> {
 
   @override
   void dispose() {
-    if (_controller != null &&
-        identical(_controller!.willLeave, widget.onWillLeave)) {
+    if (_controller != null && _owns(_controller!)) {
       _controller!.willLeave = null;
     }
     super.dispose();

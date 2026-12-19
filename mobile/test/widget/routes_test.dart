@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moi/core/design_system/components.dart';
+import 'package:moi/core/localization/catalog.dart';
+import 'package:moi/features/services/presentation/ngo_register_screen.dart';
 import '../helpers.dart';
 
 void main() {
@@ -8,6 +10,7 @@ void main() {
     '/home',
     '/services',
     '/services/SRV-002',
+    '/services/SRV-002/apply',
     '/inbox',
     '/inbox/CASE-DEMO-000218',
     '/area',
@@ -165,6 +168,25 @@ void main() {
     await tapKey(tester, 'submit-draft');
     expect(tester.takeException(), isNull);
     expect(find.text('درخواست ثبت شد'), findsOneWidget);
+    await unmountApp(tester, repo);
+  });
+  testWidgets('NGO apply leave guard attaches without a build exception', (
+    tester,
+  ) async {
+    final repo = await mountApp(tester, route: '/services/SRV-002/apply');
+    expect(tester.takeException(), isNull);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(NgoRegisterScreen), findsOneWidget);
+
+    await tester.tap(find.byTooltip(L.message004));
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.text(L.message772), findsOneWidget);
+
+    await tester.tap(find.text(L.message774));
+    await settle(tester);
+    expect(find.byType(NgoRegisterScreen), findsOneWidget);
     await unmountApp(tester, repo);
   });
 }
