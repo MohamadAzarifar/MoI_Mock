@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="درگاه یکپارچه خدمات شهروندی — نمونه آفلاین کشور.دیجیتال">
   <meta name="theme-color" content="#023047">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
 
   <!-- iOS / installable web app -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -36,16 +36,142 @@
 
   <title>کشور.دیجیتال</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+    html, body { background: #023047; }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="intro">
+    <a class="skip-link" href="#enter">پرش به ورود</a>
+    <header class="site-header">
+      <a class="brand" href="#top" id="top">
+        <img src="icons/Icon-192.png" alt="" width="44" height="44">
+        <span>
+          <strong>کشور.دیجیتال</strong>
+          <span>درگاه یکپارچه خدمات شهروندی</span>
+        </span>
+      </a>
+      <button class="header-cta" type="button" data-enter-app>ورود به نمونه</button>
+    </header>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">نمونه آفلاین · اثبات مفهوم</p>
+          <h1 id="hero-title">کشور.دیجیتال</h1>
+          <p class="lead">
+            یک نقطه ورود برای کشف، دریافت و پیگیری خدمات شهروندی، زندگی محلی،
+            مشارکت و راهنمایی همرات. داده‌ها ساختگی‌اند و همه عملیات داخل همین دستگاه انجام می‌شود.
+          </p>
+          <div class="hero-actions">
+            <button class="btn" id="enter" type="button" data-enter-app>ورود به نمونه</button>
+            <a class="ghost" href="#domains">قلمروهای خدمت</a>
+          </div>
+          <p class="hero-note">پس از ورود، برنامه دریافت می‌شود. اینترنت برای کار با نمونه لازم نیست.</p>
+        </div>
+
+        <figure class="hero-visual">
+          <svg viewBox="0 0 100 100" role="img" aria-label="نقشه شماتیک ایران">
+            <defs>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="1.6" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <path d="M 4.10 0.89 L 5.77 3.28 L 7.32 5.14 L 13.24 5.94 L 15.99 3.15 L 22.40 2.67 L 20.71 6.46 L 24.67 9.02 L 30.74 15.71 L 41.85 21.54 L 50.98 20.16 L 55.11 15.86 L 57.68 12.33 L 63.76 11.08 L 68.34 10.20 L 71.25 12.76 L 75.05 14.23 L 79.35 15.34 L 80.69 17.94 L 88.95 21.88 L 89.01 25.22 L 89.26 28.02 L 88.70 31.56 L 87.38 35.06 L 85.53 40.57 L 85.80 46.07 L 88.63 56.57 L 90.97 62.25 L 90.20 72.23 L 93.42 76.71 L 97.18 84.59 L 100.00 86.01 L 97.07 89.23 L 94.70 90.34 L 91.62 94.97 L 90.61 99.13 L 85.11 97.49 L 83.85 97.88 L 78.19 97.71 L 73.98 96.44 L 70.94 95.32 L 68.15 92.82 L 67.13 86.79 L 65.84 85.80 L 61.48 86.68 L 57.97 88.67 L 52.61 88.81 L 46.50 85.81 L 41.64 81.25 L 37.66 78.37 L 35.64 73.38 L 34.54 71.56 L 31.75 66.84 L 28.33 65.39 L 26.57 64.83 L 26.96 63.22 L 25.55 63.55 L 24.06 66.06 L 22.72 65.25 L 18.98 56.85 L 18.03 51.59 L 16.25 49.73 L 10.74 45.24 L 9.76 42.79 L 7.61 39.64 L 7.69 36.90 L 8.58 34.60 L 9.62 32.15 L 10.84 30.65 L 11.20 27.57 L 9.76 26.78 L 6.76 25.67 L 5.31 22.37 L 4.53 19.44 L 4.06 17.07 L 2.55 13.54 L 1.15 12.08 L 1.42 9.44 L 0.83 5.67 L 0.03 2.78 L 2.30 0.50 L 4.10 0.89 Z"
+                  fill="none" stroke="#8ECAE6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+          </svg>
+          <figcaption>
+            <strong>کشور.دیجیتال</strong>
+            <span>تجربه‌ای یکپارچه برای زندگی شهروندی</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="domains" aria-labelledby="domains-title">
+        <h2 id="domains-title">شش قلمرو در یک تجربه</h2>
+        <p>خدمت، محله، مشارکت، بحران، امور عمومی و همرات در یک کارتابل و یک مسیر پیگیری جمع شده‌اند.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>خدمات من</h3>
+            <p>کشف، ثبت و پیگیری درخواست‌ها با یک پرونده برای هر کار.</p>
+          </article>
+          <article class="card">
+            <h3>منطقه من</h3>
+            <p>مراکز، پروژه‌ها و اطلاعیه‌های محدوده انتخابی، بدون نیاز به موقعیت زنده.</p>
+          </article>
+          <article class="card">
+            <h3>مشارکت شهروندی</h3>
+            <p>گزارش مسئله، پیشنهاد، نظرسنجی و داوطلبی برای محله بهتر.</p>
+          </article>
+          <article class="card">
+            <h3>امنیت و بحران</h3>
+            <p>هشدار تمرینی، اسکان نمونه و راهنمای مسیرهای معتبر امدادی.</p>
+          </article>
+          <article class="card">
+            <h3>امور عمومی کشور</h3>
+            <p>راهنمای انتخابات، تشکل‌ها، اتباع و تقسیمات نمونه.</p>
+          </article>
+          <article class="card">
+            <h3>همرات</h3>
+            <p>راهنمای محلی و قطعی برای پیدا کردن خدمت، پیش‌نویس و پیگیری.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-title">
+        <h2 id="how-title">نمونه چگونه کار می‌کند</h2>
+        <p>ورود رمز یا اتصال به سامانه واقعی ندارد. سه اسلاید معرفی و دو شخصیت نمونه، مسیر نمایش را شروع می‌کنند.</p>
+        <div class="steps">
+          <article class="step">
+            <h3>خدمت را پیدا کنید</h3>
+            <p>خدمات و اطلاعات منطقه‌تان را در یک تجربه ساده پیدا کنید.</p>
+          </article>
+          <article class="step">
+            <h3>پرونده را دنبال کنید</h3>
+            <p>هر درخواست یک پرونده دارد؛ مراحل رسیدگی را یکجا ببینید.</p>
+          </article>
+          <article class="step">
+            <h3>با تأیید خودتان پیش بروید</h3>
+            <p>نیازتان را بگویید، پیش‌نویس را بررسی کنید و با تأیید خودتان پیش بروید.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      رابط، فرم‌ها و ذخیره‌سازی محلی کار می‌کنند. همرات یک موتور قطعی محلی است.
+      این برنامه اتصال بیرونی برای پرداخت، احراز هویت یا امدادرسانی ندارد.
+      اطلاعات شخصی واقعی وارد نکنید.
+    </footer>
+  </div>
+
+  <div id="app-loading" class="app-loading" hidden aria-live="polite" aria-busy="true">
+    <div class="loader-panel">
+      <img src="icons/Icon-192.png" alt="" width="92" height="92">
+      <h2>کشور.دیجیتال</h2>
+      <p>درگاه یکپارچه خدمات شهروندی</p>
+      <div class="progress" aria-hidden="true"><span id="load-progress"></span></div>
+      <div class="loader-status" id="load-status">در حال آماده‌سازی…</div>
+      <div class="loader-error" id="load-error">
+        <p>بارگذاری کامل نشد. اتصال یا فایل‌های برنامه را بررسی کنید.</p>
+        <button class="btn" id="load-retry" type="button">تلاش دوباره</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="padding:24px;color:#fff">برای مشاهده معرفی و اجرای نمونه، جاوااسکریپت را فعال کنید.</p>
+  </noscript>
+
+  <!--
+    Flutter starts only after the visitor chooses «ورود به نمونه».
+    landing.js injects flutter_bootstrap.js at that point.
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="landing.js"></script>
 </body>
 </html>

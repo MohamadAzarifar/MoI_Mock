@@ -48,7 +48,8 @@ class _BootstrapState extends State<Bootstrap> {
     );
     try {
       await repository.initialize();
-      final remaining = _splashMinDuration - DateTime.now().difference(started);
+      final minDuration = kIsWeb ? Duration.zero : _splashMinDuration;
+      final remaining = minDuration - DateTime.now().difference(started);
       if (remaining > Duration.zero) {
         await Future<void>.delayed(remaining);
       }
