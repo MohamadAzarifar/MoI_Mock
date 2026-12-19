@@ -4977,6 +4977,162 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'خدمات عمومی'**
   String get message825;
+
+  /// Service detail identifier label
+  ///
+  /// In fa, this message translates to:
+  /// **'شناسه خدمت'**
+  String get message826;
+
+  /// Service detail responsible authority label
+  ///
+  /// In fa, this message translates to:
+  /// **'مرجع مسئول'**
+  String get message827;
+
+  /// Service detail eligibility and prerequisites heading
+  ///
+  /// In fa, this message translates to:
+  /// **'شرایط اولیه'**
+  String get message828;
+
+  /// Service detail required documents heading
+  ///
+  /// In fa, this message translates to:
+  /// **'مدارک'**
+  String get message829;
+
+  /// Service detail empty documents message
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این خدمت پیوست جداگانه‌ای لازم نیست.'**
+  String get message830;
+
+  /// Demo service label shown with sample fees
+  ///
+  /// In fa, this message translates to:
+  /// **'خدمت تمرینی'**
+  String get message831;
+
+  /// Service detail sample fee disclaimer
+  ///
+  /// In fa, this message translates to:
+  /// **'این هزینه نمایشی است و پرداخت واقعی انجام نمی‌شود.'**
+  String get message832;
+
+  /// Service detail delivery mode label
+  ///
+  /// In fa, this message translates to:
+  /// **'نوع ارائه'**
+  String get message833;
+
+  /// Integrated or federated service demo notice
+  ///
+  /// In fa, this message translates to:
+  /// **'در نسخه واقعی این مرحله به سامانه مرجع وصل می‌شود. اینجا همه مراحل روی همین دستگاه شبیه‌سازی می‌شوند.'**
+  String get message834;
+
+  /// Service detail page purpose
+  ///
+  /// In fa, this message translates to:
+  /// **'این صفحه جزئیات خدمت است. مشخصات را ببینید، شرایط را بخوانید و اگر آماده بودید کار را شروع کنید.'**
+  String get message835;
+
+  /// Service detail next step for application services
+  ///
+  /// In fa, this message translates to:
+  /// **'با زدن دکمه زیر وارد فرم می‌شوید. بعد از ثبت، وضعیت را در کارتابل پیگیری می‌کنید.'**
+  String get message836;
+
+  /// Service detail next step for linked services
+  ///
+  /// In fa, this message translates to:
+  /// **'با زدن دکمه زیر وارد صفحه مربوط می‌شوید و کار را همان‌جا ادامه می‌دهید.'**
+  String get message837;
+
+  /// Service detail requirements helper
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش از شروع این موارد را آماده کنید.'**
+  String get message838;
+
+  /// Service detail CTA for guide services
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده راهنما'**
+  String get message839;
+
+  /// Service detail CTA for map services
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده نقشه'**
+  String get message840;
+
+  /// Service detail CTA that opens the inbox
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده کارتابل'**
+  String get message841;
+
+  /// Service detail CTA for other linked destinations
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه در صفحه مرتبط'**
+  String get message842;
+
+  /// Application path step 1
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی شرایط'**
+  String get message843;
+
+  /// Application path step 3
+  ///
+  /// In fa, this message translates to:
+  /// **'بازبینی و تأیید'**
+  String get message844;
+
+  /// Application path step 4
+  ///
+  /// In fa, this message translates to:
+  /// **'رسید و پیگیری'**
+  String get message845;
+
+  /// Appointment path step 1
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب مرکز'**
+  String get message846;
+
+  /// Appointment path step 2
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب زمان'**
+  String get message847;
+
+  /// Appointment path step 3
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید نوبت'**
+  String get message848;
+
+  /// Appointment path step 4
+  ///
+  /// In fa, this message translates to:
+  /// **'پیگیری در نوبت‌های من'**
+  String get message849;
+
+  /// Guide path step 1
+  ///
+  /// In fa, this message translates to:
+  /// **'مطالعه توضیحات'**
+  String get message850;
+
+  /// Guide path step 2
+  ///
+  /// In fa, this message translates to:
+  /// **'در صورت نیاز اقدام مرتبط'**
+  String get message851;
 }
 
 class _AppLocalizationsDelegate

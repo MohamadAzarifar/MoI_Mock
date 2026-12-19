@@ -294,64 +294,298 @@ class ServiceDetailScreen extends StatelessWidget {
       if (e == null) {
         return const PageFrame(title: L.message528, children: [EmptyState()]);
       }
-      final target = e.text('target') == 'apply'
-          ? '/services/$id/apply'
-          : e.text('target');
+      final rawTarget = e.text('target');
+      final target = rawTarget == 'apply' ? '/services/$id/apply' : rawTarget;
+      final isApply = rawTarget == 'apply';
+      final fee = e.number('fee');
+      final documents = [
+        for (final item in e.items('documents'))
+          if ('$item' != 'بدون پیوست در نسخه') '$item',
+      ];
+      final description = e.text('description');
+      final showDescription = !_isBoilerplateDescription(e.title, description);
+      final remoteDelivery =
+          e.text('deliveryMode') == 'integrated' ||
+          e.text('deliveryMode') == 'federated';
       return PageFrame(
         title: e.title,
         subtitle: fa(e.id),
+        childSpacing: Brand.spaceXl,
         children: [
-          InfoCard(
-            title: repo.name('authority', e.text('authorityId')),
-            subtitle: e.text('description'),
-            icon: Symbols.assignment_rounded,
-            subtitleMaxLines: null,
-          ),
-          KeyValue(L.message531, e.text('audience')),
-          KeyValue(L.message532, e.text('duration')),
-          KeyValue(
-            L.message533,
-            e.number('fee') == 0
-                ? L.message534
-                : L.message190(fa(e.number('fee'))),
-          ),
-          const SectionTitle(L.message535),
-          for (final requirement in [
-            ...e.items('requirements'),
-            ...e.items('documents'),
-          ])
-            Text('• $requirement'),
-          const InfoCard(
-            title: L.message536,
-            subtitle: L.message537,
-            icon: Symbols.route_rounded,
-            subtitleMaxLines: null,
-          ),
-          ExpansionTile(
-            key: PageStorageKey('service-faq-$id'),
-            title: const Text(L.message538),
-            children: const [
-              Padding(padding: EdgeInsets.all(16), child: Text(L.message539)),
+          if (showDescription)
+            Text(
+              description,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(height: 1.5),
+            ),
+          Wrap(
+            spacing: Brand.spaceSm,
+            runSpacing: Brand.spaceSm,
+            children: [
+              _ServiceMetaChip(
+                icon: Symbols.apartment_rounded,
+                label: repo.name('authority', e.text('authorityId')),
+              ),
+              _ServiceMetaChip(
+                icon: Symbols.schedule_rounded,
+                label: _durationValue(e.text('duration')),
+              ),
+              _ServiceMetaChip(
+                icon: Symbols.payments_rounded,
+                label: fee == 0 ? L.message534 : L.message190(faAmount(fee)),
+              ),
+              _ServiceMetaChip(
+                icon: Symbols.person_rounded,
+                label: e.text('audience'),
+              ),
+              if (fee > 0)
+                const _ServiceMetaChip(
+                  icon: Symbols.science_rounded,
+                  label: L.message831,
+                ),
             ],
           ),
-          FilledButton(
-            key: const Key('start-service'),
-            onPressed: () => context.push(target),
-            child: Text(
-              e.text('target') == 'apply' ? L.message540 : L.message541,
-            ),
+          if (remoteDelivery) const DemoLabel(text: L.message834),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FilledButton(
+                key: const Key('start-service'),
+                onPressed: () => context.push(target),
+                child: Text(_serviceCta(rawTarget)),
+              ),
+              if (isApply) ...[
+                const SizedBox(height: Brand.spaceMd),
+                OutlinedButton.icon(
+                  onPressed: () => context.openAssistant(
+                    intent: 'fill_form',
+                    contextId: id,
+                    contextRoute: '/services/$id',
+                  ),
+                  icon: const Icon(Symbols.auto_awesome_rounded),
+                  label: const Text(L.message542),
+                ),
+              ],
+            ],
           ),
-          OutlinedButton.icon(
-            onPressed: () => context.openAssistant(
-              intent: 'fill_form',
-              contextId: id,
-              contextRoute: '/services/$id',
+          _ServiceSection(
+            title: L.message828,
+            children: [
+              for (final requirement in e.items('requirements'))
+                _ServiceCheckItem('$requirement'),
+            ],
+          ),
+          if (documents.isNotEmpty)
+            _ServiceSection(
+              title: L.message829,
+              children: [
+                for (final document in documents) _ServiceCheckItem(document),
+              ],
             ),
-            icon: const Icon(Symbols.auto_awesome_rounded),
-            label: const Text(L.message542),
+          _ServiceSection(
+            title: L.message536,
+            children: [_ServicePath(steps: _serviceSteps(rawTarget))],
+          ),
+          Card(
+            child: ExpansionTile(
+              key: PageStorageKey('service-faq-$id'),
+              title: const Text(L.message538),
+              children: const [
+                Padding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(L.message539),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       );
     },
+  );
+}
+
+String _durationValue(String raw) =>
+    raw.replaceFirst(RegExp(r'^زمان تقریبی:\s*'), '');
+
+bool _isBoilerplateDescription(String title, String description) {
+  final cleaned = description
+      .replaceAll('؛ مسیر قابل پیگیری .', '')
+      .replaceAll('؛ مسیر قابل پیگیری.', '')
+      .trim();
+  return cleaned.isEmpty || cleaned == title;
+}
+
+String _serviceCta(String target) {
+  if (target == 'apply') return L.message540;
+  if (target.startsWith('/appointments')) return L.message108;
+  if (target == '/news' || target.startsWith('/public/')) return L.message839;
+  if (target.startsWith('/area/map')) return L.message840;
+  if (target == '/inbox') return L.message841;
+  if (target.contains('/new')) return L.message540;
+  return L.message842;
+}
+
+List<String> _serviceSteps(String target) {
+  if (target.startsWith('/appointments')) {
+    return const [L.message846, L.message847, L.message848, L.message849];
+  }
+  if (target == '/news' ||
+      target.startsWith('/public/') ||
+      target.startsWith('/area/map') ||
+      target == '/inbox' ||
+      target.startsWith('/area')) {
+    return const [L.message850, L.message851];
+  }
+  return const [L.message843, L.message283, L.message844, L.message845];
+}
+
+class _ServiceSection extends StatelessWidget {
+  const _ServiceSection({required this.title, required this.children});
+  final String title;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SectionTitle(title),
+      const SizedBox(height: Brand.spaceMd),
+      for (final (index, child) in children.indexed) ...[
+        child,
+        if (index < children.length - 1) const SizedBox(height: Brand.spaceSm),
+      ],
+    ],
+  );
+}
+
+class _ServiceMetaChip extends StatelessWidget {
+  const _ServiceMetaChip({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 12, 8),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(Brand.radiusMd),
+        border: Border.all(color: scheme.outlineVariant.withValues(alpha: .6)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: scheme.primary),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ServicePath extends StatelessWidget {
+  const _ServicePath({required this.steps});
+  final List<String> steps;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final (index, step) in steps.indexed)
+          _ServicePathStep(
+            index: index + 1,
+            label: step,
+            isLast: index == steps.length - 1,
+          ),
+      ],
+    );
+  }
+}
+
+class _ServicePathStep extends StatelessWidget {
+  const _ServicePathStep({
+    required this.index,
+    required this.label,
+    required this.isLast,
+  });
+  final int index;
+  final String label;
+  final bool isLast;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 28,
+          child: Column(
+            children: [
+              CircleAvatar(
+                radius: 14,
+                backgroundColor: scheme.primary.withValues(alpha: .12),
+                foregroundColor: scheme.primary,
+                child: Text(
+                  fa(index),
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              if (!isLast)
+                Container(
+                  width: 2,
+                  height: 18,
+                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  color: scheme.primary.withValues(alpha: .28),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(width: Brand.spaceMd),
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(top: 4, bottom: isLast ? 0 : 10),
+            child: Text(
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(height: 1.4),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ServiceCheckItem extends StatelessWidget {
+  const _ServiceCheckItem(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(
+        Symbols.check_circle_rounded,
+        size: 20,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+      const SizedBox(width: Brand.spaceSm),
+      Expanded(
+        child: Text(
+          text,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
+        ),
+      ),
+    ],
   );
 }

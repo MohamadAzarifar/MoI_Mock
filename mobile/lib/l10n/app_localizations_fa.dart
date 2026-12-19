@@ -2581,4 +2581,86 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message825 => 'خدمات عمومی';
+
+  @override
+  String get message826 => 'شناسه خدمت';
+
+  @override
+  String get message827 => 'مرجع مسئول';
+
+  @override
+  String get message828 => 'شرایط اولیه';
+
+  @override
+  String get message829 => 'مدارک';
+
+  @override
+  String get message830 => 'برای این خدمت پیوست جداگانه‌ای لازم نیست.';
+
+  @override
+  String get message831 => 'خدمت تمرینی';
+
+  @override
+  String get message832 => 'این هزینه نمایشی است و پرداخت واقعی انجام نمی‌شود.';
+
+  @override
+  String get message833 => 'نوع ارائه';
+
+  @override
+  String get message834 =>
+      'در نسخه واقعی این مرحله به سامانه مرجع وصل می‌شود. اینجا همه مراحل روی همین دستگاه شبیه‌سازی می‌شوند.';
+
+  @override
+  String get message835 =>
+      'این صفحه جزئیات خدمت است. مشخصات را ببینید، شرایط را بخوانید و اگر آماده بودید کار را شروع کنید.';
+
+  @override
+  String get message836 =>
+      'با زدن دکمه زیر وارد فرم می‌شوید. بعد از ثبت، وضعیت را در کارتابل پیگیری می‌کنید.';
+
+  @override
+  String get message837 =>
+      'با زدن دکمه زیر وارد صفحه مربوط می‌شوید و کار را همان‌جا ادامه می‌دهید.';
+
+  @override
+  String get message838 => 'پیش از شروع این موارد را آماده کنید.';
+
+  @override
+  String get message839 => 'مشاهده راهنما';
+
+  @override
+  String get message840 => 'مشاهده نقشه';
+
+  @override
+  String get message841 => 'مشاهده کارتابل';
+
+  @override
+  String get message842 => 'ادامه در صفحه مرتبط';
+
+  @override
+  String get message843 => 'بررسی شرایط';
+
+  @override
+  String get message844 => 'بازبینی و تأیید';
+
+  @override
+  String get message845 => 'رسید و پیگیری';
+
+  @override
+  String get message846 => 'انتخاب مرکز';
+
+  @override
+  String get message847 => 'انتخاب زمان';
+
+  @override
+  String get message848 => 'تأیید نوبت';
+
+  @override
+  String get message849 => 'پیگیری در نوبت‌های من';
+
+  @override
+  String get message850 => 'مطالعه توضیحات';
+
+  @override
+  String get message851 => 'در صورت نیاز اقدام مرتبط';
 }

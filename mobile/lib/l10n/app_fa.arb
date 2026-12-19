@@ -3493,5 +3493,109 @@
   "message825": "خدمات عمومی",
   "@message825": {
     "description": "Services tab public services section title"
+  },
+  "message826": "شناسه خدمت",
+  "@message826": {
+    "description": "Service detail identifier label"
+  },
+  "message827": "مرجع مسئول",
+  "@message827": {
+    "description": "Service detail responsible authority label"
+  },
+  "message828": "شرایط اولیه",
+  "@message828": {
+    "description": "Service detail eligibility and prerequisites heading"
+  },
+  "message829": "مدارک",
+  "@message829": {
+    "description": "Service detail required documents heading"
+  },
+  "message830": "برای این خدمت پیوست جداگانه‌ای لازم نیست.",
+  "@message830": {
+    "description": "Service detail empty documents message"
+  },
+  "message831": "خدمت تمرینی",
+  "@message831": {
+    "description": "Demo service label shown with sample fees"
+  },
+  "message832": "این هزینه نمایشی است و پرداخت واقعی انجام نمی‌شود.",
+  "@message832": {
+    "description": "Service detail sample fee disclaimer"
+  },
+  "message833": "نوع ارائه",
+  "@message833": {
+    "description": "Service detail delivery mode label"
+  },
+  "message834": "در نسخه واقعی این مرحله به سامانه مرجع وصل می‌شود. اینجا همه مراحل روی همین دستگاه شبیه‌سازی می‌شوند.",
+  "@message834": {
+    "description": "Integrated or federated service demo notice"
+  },
+  "message835": "این صفحه جزئیات خدمت است. مشخصات را ببینید، شرایط را بخوانید و اگر آماده بودید کار را شروع کنید.",
+  "@message835": {
+    "description": "Service detail page purpose"
+  },
+  "message836": "با زدن دکمه زیر وارد فرم می‌شوید. بعد از ثبت، وضعیت را در کارتابل پیگیری می‌کنید.",
+  "@message836": {
+    "description": "Service detail next step for application services"
+  },
+  "message837": "با زدن دکمه زیر وارد صفحه مربوط می‌شوید و کار را همان‌جا ادامه می‌دهید.",
+  "@message837": {
+    "description": "Service detail next step for linked services"
+  },
+  "message838": "پیش از شروع این موارد را آماده کنید.",
+  "@message838": {
+    "description": "Service detail requirements helper"
+  },
+  "message839": "مشاهده راهنما",
+  "@message839": {
+    "description": "Service detail CTA for guide services"
+  },
+  "message840": "مشاهده نقشه",
+  "@message840": {
+    "description": "Service detail CTA for map services"
+  },
+  "message841": "مشاهده کارتابل",
+  "@message841": {
+    "description": "Service detail CTA that opens the inbox"
+  },
+  "message842": "ادامه در صفحه مرتبط",
+  "@message842": {
+    "description": "Service detail CTA for other linked destinations"
+  },
+  "message843": "بررسی شرایط",
+  "@message843": {
+    "description": "Application path step 1"
+  },
+  "message844": "بازبینی و تأیید",
+  "@message844": {
+    "description": "Application path step 3"
+  },
+  "message845": "رسید و پیگیری",
+  "@message845": {
+    "description": "Application path step 4"
+  },
+  "message846": "انتخاب مرکز",
+  "@message846": {
+    "description": "Appointment path step 1"
+  },
+  "message847": "انتخاب زمان",
+  "@message847": {
+    "description": "Appointment path step 2"
+  },
+  "message848": "تأیید نوبت",
+  "@message848": {
+    "description": "Appointment path step 3"
+  },
+  "message849": "پیگیری در نوبت‌های من",
+  "@message849": {
+    "description": "Appointment path step 4"
+  },
+  "message850": "مطالعه توضیحات",
+  "@message850": {
+    "description": "Guide path step 1"
+  },
+  "message851": "در صورت نیاز اقدام مرتبط",
+  "@message851": {
+    "description": "Guide path step 2"
   }
 }
