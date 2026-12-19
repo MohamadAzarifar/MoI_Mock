@@ -5133,6 +5133,96 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'در صورت نیاز اقدام مرتبط'**
   String get message851;
+
+  /// Hamrat fill-form intro with service title
+  ///
+  /// In fa, this message translates to:
+  /// **'مسیر واقعی خدمت «{p0}» را بررسی کردم.'**
+  String message852(Object p0);
+
+  /// Hamrat lists the real service steps
+  ///
+  /// In fa, this message translates to:
+  /// **'مراحل این خدمت:\n{p0}'**
+  String message853(Object p0);
+
+  /// Hamrat asks the user how to fill the current service
+  ///
+  /// In fa, this message translates to:
+  /// **'چطور می‌خواهید ادامه دهیم؟'**
+  String get message854;
+
+  /// Hamrat fill approach: apply suggested values
+  ///
+  /// In fa, this message translates to:
+  /// **'مقادیر پیشنهادی را اعمال کن'**
+  String get message855;
+
+  /// Hamrat fill approach: ask field by field
+  ///
+  /// In fa, this message translates to:
+  /// **'فیلدها را یکی‌یکی بپرس'**
+  String get message856;
+
+  /// Hamrat fill approach: open the real service form
+  ///
+  /// In fa, this message translates to:
+  /// **'فرم خود خدمت را باز کن'**
+  String get message857;
+
+  /// Hamrat explains a non-form service path
+  ///
+  /// In fa, this message translates to:
+  /// **'این خدمت فرم درخواست ندارد. مسیر واقعی آن این است:\n{p0}'**
+  String message858(Object p0);
+
+  /// Hamrat shows suggested field values
+  ///
+  /// In fa, this message translates to:
+  /// **'مقادیر پیشنهادی بر اساس فرم واقعی این خدمت:\n{p0}'**
+  String message859(Object p0);
+
+  /// Accept Hamrat suggested draft values
+  ///
+  /// In fa, this message translates to:
+  /// **'این مقادیر را در پیش‌نویس بگذار'**
+  String get message860;
+
+  /// Suggested value chip label
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار پیشنهادی: {p0}'**
+  String message861(Object p0);
+
+  /// Hamrat created a service-specific draft for review
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نویس با فیلدهای واقعی همین خدمت ساخته شد. آن را در فرم اصلی بازبینی کنید؛ ثبت فقط پس از تأیید شما انجام می‌شود.'**
+  String get message862;
+
+  /// Hamrat asks which service to fill
+  ///
+  /// In fa, this message translates to:
+  /// **'نام خدمت را بنویسید یا یکی از خدمات را انتخاب کنید.'**
+  String get message863;
+
+  /// Hamrat asks for one real form field
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار «{p0}» را بنویسید یا پیشنهاد را انتخاب کنید.'**
+  String message864(Object p0);
+
+  /// Hamrat asks for a lookup field choice
+  ///
+  /// In fa, this message translates to:
+  /// **'یکی از گزینه‌های همین فیلد را انتخاب کنید.'**
+  String get message865;
+
+  /// Suggested field line
+  ///
+  /// In fa, this message translates to:
+  /// **'{p0}: {p1}'**
+  String message866(Object p0, Object p1);
 }
 
 class _AppLocalizationsDelegate

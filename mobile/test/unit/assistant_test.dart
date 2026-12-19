@@ -5,6 +5,7 @@ import 'package:moi/domain/rules/rules.dart';
 import 'repository_test.dart' as fixtures;
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late DemoRepository repo;
   late LocalAssistantEngine engine;
   setUp(() async {
@@ -26,7 +27,10 @@ void main() {
       );
       var result = await engine.handleTurn(c.id, 'کشف خدمت');
       expect(result.text('state'), 'clarifying');
-      result = await engine.handleTurn(c.id, 'صدور مجوز پروانه تأسیس سمن ملی و استانی');
+      result = await engine.handleTurn(
+        c.id,
+        'صدور مجوز پروانه تأسیس سمن ملی و استانی',
+      );
       expect(result.text('intent'), 'discover_service');
       final message = repo.all('message').last;
       expect((message.items('cards').first as Map)['id'], 'SRV-002');
@@ -35,25 +39,81 @@ void main() {
   test(
     'AJ-02 respects refusal and uses shared validation before creating draft',
     () async {
-      final c = await engine.startConversation(contextId: 'SRV-002');
-      await engine.handleTurn(c.id, 'فرم را تکمیل کن');
-      await engine.handleTurn(c.id, '@consent:no');
-      expect(repo.get('conversation', c.id)!.flag('profileConsent'), false);
-      await engine.handleTurn(c.id, '@region:TEH-CITY-D02');
+      final c = await engine.startConversation(contextId: 'SRV-015');
+      var result = await engine.handleTurn(c.id, 'فرم را تکمیل کن');
+      expect(result.text('state'), 'awaiting_fill_approach');
+      expect(result.text('serviceId'), 'SRV-015');
+      await engine.handleTurn(c.id, '@fill:ask');
       await engine.handleTurn(c.id, 'عنوان درخواست');
       final invalid = await engine.handleTurn(c.id, 'کوتاه');
       expect(invalid.text('state'), 'collecting_description');
-      final result = await engine.handleTurn(
-        c.id,
-        'درخواست اطلاعات درباره خدمات محله دارم.',
-      );
+      await engine.handleTurn(c.id, 'درخواست اطلاعات درباره خدمات محله دارم.');
+      await engine.handleTurn(c.id, '@consent:no');
+      expect(repo.get('conversation', c.id)!.flag('profileConsent'), false);
+      result = await engine.handleTurn(c.id, '@region:TEH-CITY-D02');
       final d = repo.get('draft', result.text('pendingDraftId'))!;
       expect(d.regionId, 'TEH-CITY-D02');
       expect(d.flag('profileConsent'), false);
+      expect(d.text('caseType'), 'assistedApplication');
       expect(repo.draftErrors(d), isEmpty);
       expect(d.status, 'draft');
     },
   );
+  test(
+    'SRV-002 fill uses the NGO wizard and can apply suggested sample values',
+    () async {
+      final c = await engine.startConversation(contextId: 'SRV-002');
+      var result = await engine.handleTurn(c.id, 'فرم را تکمیل کن');
+      expect(result.text('state'), 'awaiting_fill_approach');
+      expect(result.text('fillKind'), 'ngo');
+      result = await engine.handleTurn(c.id, '@fill:suggest');
+      expect(result.text('state'), 'awaiting_fill_suggestions');
+      result = await engine.handleTurn(c.id, '@fill:accept');
+      final d = repo.get('draft', result.text('pendingDraftId'))!;
+      expect(d.text('caseType'), 'ngoRegister');
+      expect(d.text('serviceId'), 'SRV-002');
+      expect(d.object('ngoValues')['ngoName1'], isNotEmpty);
+      expect(repo.draftErrors(d), isEmpty);
+    },
+  );
+  test(
+    'non-form services explain the real path instead of a default form',
+    () async {
+      final c = await engine.startConversation(contextId: 'SRV-003');
+      final result = await engine.handleTurn(c.id, 'فرم را تکمیل کن');
+      expect(result.text('serviceId'), 'SRV-003');
+      expect(result.text('fillKind'), '');
+      expect(
+        repo.all('message').last.text('text'),
+        contains('فرم درخواست ندارد'),
+      );
+    },
+  );
+  test('issue fill follows the civic report form', () async {
+    final c = await engine.startConversation(contextId: 'SRV-001');
+    var result = await engine.handleTurn(c.id, 'فرم را تکمیل کن');
+    expect(result.text('fillKind'), 'issue');
+    result = await engine.handleTurn(c.id, '@fill:suggest');
+    result = await engine.handleTurn(c.id, '@fill:accept');
+    final d = repo.get('draft', result.text('pendingDraftId'))!;
+    expect(d.text('caseType'), 'localIssue');
+    expect(d.text('location'), isNotEmpty);
+    expect(repo.draftErrors(d), isEmpty);
+  });
+  test('fill form without a service asks which service to use', () async {
+    final c = await engine.startConversation();
+    final result = await engine.handleTurn(c.id, 'فرم را تکمیل کن');
+    expect(result.text('state'), 'clarifying');
+    expect(repo.all('message').last.items('cards'), isNotEmpty);
+  });
+  test('NGO ask path starts with the first real wizard field', () async {
+    final c = await engine.startConversation(contextId: 'SRV-002');
+    await engine.handleTurn(c.id, 'فرم را تکمیل کن');
+    final result = await engine.handleTurn(c.id, '@fill:ask');
+    expect(result.text('state'), 'collecting_ngo_field');
+    final accepted = await engine.handleTurn(c.id, '@ngofield:organization');
+    expect(accepted.object('ngoValues')['organization'], isNotNull);
+  });
   test(
     'AJ-03 reads latest authorized case and never guesses among several',
     () async {

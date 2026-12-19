@@ -3597,5 +3597,87 @@
   "message851": "در صورت نیاز اقدام مرتبط",
   "@message851": {
     "description": "Guide path step 2"
+  },
+  "message852": "مسیر واقعی خدمت «{p0}» را بررسی کردم.",
+  "@message852": {
+    "description": "Hamrat fill-form intro with service title",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "message853": "مراحل این خدمت:\n{p0}",
+  "@message853": {
+    "description": "Hamrat lists the real service steps",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "message854": "چطور می‌خواهید ادامه دهیم؟",
+  "@message854": {
+    "description": "Hamrat asks the user how to fill the current service"
+  },
+  "message855": "مقادیر پیشنهادی را اعمال کن",
+  "@message855": {
+    "description": "Hamrat fill approach: apply suggested values"
+  },
+  "message856": "فیلدها را یکی‌یکی بپرس",
+  "@message856": {
+    "description": "Hamrat fill approach: ask field by field"
+  },
+  "message857": "فرم خود خدمت را باز کن",
+  "@message857": {
+    "description": "Hamrat fill approach: open the real service form"
+  },
+  "message858": "این خدمت فرم درخواست ندارد. مسیر واقعی آن این است:\n{p0}",
+  "@message858": {
+    "description": "Hamrat explains a non-form service path",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "message859": "مقادیر پیشنهادی بر اساس فرم واقعی این خدمت:\n{p0}",
+  "@message859": {
+    "description": "Hamrat shows suggested field values",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "message860": "این مقادیر را در پیش‌نویس بگذار",
+  "@message860": {
+    "description": "Accept Hamrat suggested draft values"
+  },
+  "message861": "مقدار پیشنهادی: {p0}",
+  "@message861": {
+    "description": "Suggested value chip label",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "message862": "پیش‌نویس با فیلدهای واقعی همین خدمت ساخته شد. آن را در فرم اصلی بازبینی کنید؛ ثبت فقط پس از تأیید شما انجام می‌شود.",
+  "@message862": {
+    "description": "Hamrat created a service-specific draft for review"
+  },
+  "message863": "نام خدمت را بنویسید یا یکی از خدمات را انتخاب کنید.",
+  "@message863": {
+    "description": "Hamrat asks which service to fill"
+  },
+  "message864": "مقدار «{p0}» را بنویسید یا پیشنهاد را انتخاب کنید.",
+  "@message864": {
+    "description": "Hamrat asks for one real form field",
+    "placeholders": {
+      "p0": {}
+    }
+  },
+  "message865": "یکی از گزینه‌های همین فیلد را انتخاب کنید.",
+  "@message865": {
+    "description": "Hamrat asks for a lookup field choice"
+  },
+  "message866": "{p0}: {p1}",
+  "@message866": {
+    "description": "Suggested field line",
+    "placeholders": {
+      "p0": {},
+      "p1": {}
+    }
   }
 }

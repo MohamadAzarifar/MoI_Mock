@@ -2663,4 +2663,65 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get message851 => 'در صورت نیاز اقدام مرتبط';
+
+  @override
+  String message852(Object p0) {
+    return 'مسیر واقعی خدمت «$p0» را بررسی کردم.';
+  }
+
+  @override
+  String message853(Object p0) {
+    return 'مراحل این خدمت:\n$p0';
+  }
+
+  @override
+  String get message854 => 'چطور می‌خواهید ادامه دهیم؟';
+
+  @override
+  String get message855 => 'مقادیر پیشنهادی را اعمال کن';
+
+  @override
+  String get message856 => 'فیلدها را یکی‌یکی بپرس';
+
+  @override
+  String get message857 => 'فرم خود خدمت را باز کن';
+
+  @override
+  String message858(Object p0) {
+    return 'این خدمت فرم درخواست ندارد. مسیر واقعی آن این است:\n$p0';
+  }
+
+  @override
+  String message859(Object p0) {
+    return 'مقادیر پیشنهادی بر اساس فرم واقعی این خدمت:\n$p0';
+  }
+
+  @override
+  String get message860 => 'این مقادیر را در پیش‌نویس بگذار';
+
+  @override
+  String message861(Object p0) {
+    return 'مقدار پیشنهادی: $p0';
+  }
+
+  @override
+  String get message862 =>
+      'پیش‌نویس با فیلدهای واقعی همین خدمت ساخته شد. آن را در فرم اصلی بازبینی کنید؛ ثبت فقط پس از تأیید شما انجام می‌شود.';
+
+  @override
+  String get message863 =>
+      'نام خدمت را بنویسید یا یکی از خدمات را انتخاب کنید.';
+
+  @override
+  String message864(Object p0) {
+    return 'مقدار «$p0» را بنویسید یا پیشنهاد را انتخاب کنید.';
+  }
+
+  @override
+  String get message865 => 'یکی از گزینه‌های همین فیلد را انتخاب کنید.';
+
+  @override
+  String message866(Object p0, Object p1) {
+    return '$p0: $p1';
+  }
 }

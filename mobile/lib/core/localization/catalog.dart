@@ -840,4 +840,19 @@ abstract final class L {
   static const message849 = "پیگیری در نوبت‌های من";
   static const message850 = "مطالعه توضیحات";
   static const message851 = "در صورت نیاز اقدام مرتبط";
+  static String message852(Object? p0) => ["مسیر واقعی خدمت «", p0, "» را بررسی کردم."].join();
+  static String message853(Object? p0) => ["مراحل این خدمت:\n", p0, ""].join();
+  static const message854 = "چطور می‌خواهید ادامه دهیم؟";
+  static const message855 = "مقادیر پیشنهادی را اعمال کن";
+  static const message856 = "فیلدها را یکی‌یکی بپرس";
+  static const message857 = "فرم خود خدمت را باز کن";
+  static String message858(Object? p0) => ["این خدمت فرم درخواست ندارد. مسیر واقعی آن این است:\n", p0, ""].join();
+  static String message859(Object? p0) => ["مقادیر پیشنهادی بر اساس فرم واقعی این خدمت:\n", p0, ""].join();
+  static const message860 = "این مقادیر را در پیش‌نویس بگذار";
+  static String message861(Object? p0) => ["مقدار پیشنهادی: ", p0, ""].join();
+  static const message862 = "پیش‌نویس با فیلدهای واقعی همین خدمت ساخته شد. آن را در فرم اصلی بازبینی کنید؛ ثبت فقط پس از تأیید شما انجام می‌شود.";
+  static const message863 = "نام خدمت را بنویسید یا یکی از خدمات را انتخاب کنید.";
+  static String message864(Object? p0) => ["مقدار «", p0, "» را بنویسید یا پیشنهاد را انتخاب کنید."].join();
+  static const message865 = "یکی از گزینه‌های همین فیلد را انتخاب کنید.";
+  static String message866(Object? p0, Object? p1) => ["", p0, ": ", p1, ""].join();
 }

@@ -23,7 +23,12 @@ void main() {
 
       await openFooterHamrat(tester);
       expect(repo.all('conversation').last.text('contextId'), 'SRV-015');
-      expect(find.text(L.message071), findsOneWidget);
+      expect(
+        repo.all('conversation').last.text('state'),
+        'awaiting_fill_approach',
+      );
+      expect(find.textContaining(L.message854), findsOneWidget);
+      expect(find.text(L.message855), findsOneWidget);
     } finally {
       await unmountApp(tester, repo);
     }
@@ -60,7 +65,12 @@ void main() {
 
       await openFooterHamrat(tester);
       expect(repo.all('conversation').last.text('contextId'), 'SRV-016');
-      expect(find.text(L.message071), findsOneWidget);
+      expect(
+        repo.all('conversation').last.text('state'),
+        'awaiting_fill_approach',
+      );
+      expect(find.textContaining(L.message854), findsOneWidget);
+      expect(find.text(L.message855), findsOneWidget);
     } finally {
       await unmountApp(tester, repo);
     }
@@ -76,7 +86,10 @@ void main() {
 
       await openFooterHamrat(tester);
       expect(repo.all('conversation').last.text('contextId'), 'SRV-002');
-      expect(find.text(L.message071), findsOneWidget);
+      expect(repo.all('conversation').last.text('fillKind'), 'ngo');
+      expect(find.textContaining(L.message854), findsOneWidget);
+      expect(find.text(L.message855), findsOneWidget);
+      expect(find.textContaining(L.message745), findsWidgets);
     } finally {
       await unmountApp(tester, repo);
     }

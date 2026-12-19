@@ -295,7 +295,6 @@ class ServiceDetailScreen extends StatelessWidget {
       }
       final rawTarget = e.text('target');
       final target = rawTarget == 'apply' ? '/services/$id/apply' : rawTarget;
-      final isApply = rawTarget == 'apply';
       final fee = e.number('fee');
       final documents = [
         for (final item in e.items('documents'))
@@ -310,7 +309,7 @@ class ServiceDetailScreen extends StatelessWidget {
         title: e.title,
         subtitle: fa(e.id),
         childSpacing: Brand.spaceXl,
-        assistantIntent: isApply ? 'fill_form' : '',
+        assistantIntent: 'fill_form',
         assistantContextId: id,
         assistantContextRoute: '/services/$id',
         children: [

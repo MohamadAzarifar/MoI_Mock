@@ -4,11 +4,13 @@ import '../../../domain/entities/entity.dart';
 import '../../../domain/repositories/contracts.dart';
 import '../../../domain/rules/rules.dart';
 import '../../../core/localization/formatters.dart';
+import 'assistant_form_fill.dart';
 
 /// Deterministic local dialogue engine. It can create drafts, never submit them.
 class LocalAssistantEngine implements AssistantEngine {
   LocalAssistantEngine(this.repository);
   final DemoRepository repository;
+  AssistantFormFill get formFill => AssistantFormFill(this);
   @override
   Future<Entity> startConversation({
     String contextRoute = '',
@@ -92,16 +94,6 @@ class LocalAssistantEngine implements AssistantEngine {
     return 'unsupported';
   }
 
-  String? _validate(String serviceId, String fieldId, String value) {
-    final service = repository.get('service', serviceId)!;
-    final schema = repository.get('schema', service.text('schemaId'))!;
-    final definition = Map<String, dynamic>.from(
-      schema.items('fields').firstWhere((e) => (e as Map)['id'] == fieldId)
-          as Map,
-    );
-    return validateField(Entity('field', fieldId, definition), value);
-  }
-
   String _category(String q) => q.contains(L.message047)
       ? 'lighting'
       : q.contains(L.message048)
@@ -114,17 +106,6 @@ class LocalAssistantEngine implements AssistantEngine {
       .where((e) => e.text('level') == 'urbanDistrict')
       .map((r) => prompt(r.title, '@region:${r.id}'))
       .toList();
-  Future<Entity> _profileConsent(Entity c, String serviceId) => respond(
-    c,
-    L.message071,
-    state: 'awaiting_profile_consent',
-    intent: 'fill_form',
-    values: {'serviceId': serviceId},
-    cards: [
-      prompt(L.message072, '@consent:yes'),
-      prompt(L.message073, '@consent:no'),
-    ],
-  );
   Future<Entity> _track(Entity c, String id) async {
     final candidate = repository.caseById(id);
     if (candidate == null) {
@@ -160,8 +141,12 @@ class LocalAssistantEngine implements AssistantEngine {
     final q = normalizePersian(text);
     if (text == '@reject') return respond(c, L.message078, state: 'rejected');
     if (text.startsWith('@case:')) return _track(c, text.substring(6));
-    if (text.startsWith('@service:')) {
-      return _profileConsent(c, text.substring(9));
+    if (text.startsWith('@service:') &&
+        (c.text('intent') == 'fill_form' || c.text('intent').isEmpty)) {
+      return formFill.start(c, text);
+    }
+    if (formFill.handles(c, text)) {
+      return formFill.handle(c, text);
     }
     if (c.text('state') == 'awaiting_profile_consent') {
       if (!text.startsWith('@consent:')) {
@@ -176,6 +161,21 @@ class LocalAssistantEngine implements AssistantEngine {
         );
       }
       final consent = text == '@consent:yes';
+      if (c.text('intent') == 'fill_form' && c.text('fillKind').isNotEmpty) {
+        if (consent) {
+          return formFill.finishSimpleDraft(
+            c.copy({'profileConsent': true, 'regionId': repository.regionId}),
+            regionId: repository.regionId,
+          );
+        }
+        return respond(
+          c,
+          L.message082,
+          state: 'collecting_region',
+          values: {'profileConsent': false},
+          cards: regions(),
+        );
+      }
       return respond(
         c,
         consent ? L.message081 : L.message082,
@@ -221,11 +221,9 @@ class LocalAssistantEngine implements AssistantEngine {
         );
       }
       if (c.text('intent') == 'fill_form') {
-        return respond(
-          c,
-          L.message081,
-          state: 'collecting_title',
-          values: {'regionId': region},
+        return formFill.finishSimpleDraft(
+          c.copy({'regionId': region, 'profileConsent': false}),
+          regionId: region,
         );
       }
       return respond(
@@ -239,49 +237,6 @@ class LocalAssistantEngine implements AssistantEngine {
             .take(5)
             .map((e) => link('service', e.id, '/services/${e.id}'))
             .toList(),
-      );
-    }
-    if (c.text('intent') == 'fill_form' &&
-        c.text('state') == 'collecting_title') {
-      final error = _validate(c.text('serviceId', 'SRV-002'), 'title', text);
-      if (error != null) return respond(c, error, state: 'collecting_title');
-      return respond(
-        c,
-        L.message090,
-        state: 'collecting_description',
-        values: {'draftTitle': text},
-      );
-    }
-    if (c.text('intent') == 'fill_form' &&
-        c.text('state') == 'collecting_description') {
-      final error = _validate(
-        c.text('serviceId', 'SRV-002'),
-        'description',
-        text,
-      );
-      if (error != null) {
-        return respond(c, error, state: 'collecting_description');
-      }
-      final d = await repository.createDraft(
-        serviceId: c.text('serviceId', 'SRV-002'),
-        caseType: 'assistedApplication',
-        values: {
-          'title': c.text('draftTitle'),
-          'description': text,
-          'regionId': c.text('regionId'),
-          'profileConsent': c.flag('profileConsent'),
-          'step': 3,
-        },
-      );
-      return respond(
-        c,
-        L.message091,
-        state: 'awaiting_review',
-        values: {'pendingDraftId': d.id},
-        cards: [
-          link('draft', d.id, '/assistant/drafts/${d.id}'),
-          prompt(L.message092, '@reject'),
-        ],
       );
     }
     if (c.text('intent') == 'report_local_issue' &&
@@ -353,20 +308,7 @@ class LocalAssistantEngine implements AssistantEngine {
       );
     }
     if (intent == 'fill_form') {
-      final contextService = repository.get('service', c.text('contextId'));
-      if (contextService != null && contextService.text('target') == 'apply') {
-        return _profileConsent(c, contextService.id);
-      }
-      return respond(
-        c,
-        L.message102,
-        intent: intent,
-        state: 'clarifying',
-        cards: [
-          for (final id in ['SRV-002', 'SRV-015'])
-            prompt(repository.name('service', id), '@service:$id'),
-        ],
-      );
+      return formFill.start(c, text);
     }
     if (intent == 'discover_service') {
       final matches = repository
@@ -475,7 +417,16 @@ class LocalAssistantEngine implements AssistantEngine {
           '@consent:no': L.message124,
           '@reject': L.message125,
           '@refresh': L.message126,
+          '@fill:suggest': L.message855,
+          '@fill:ask': L.message856,
+          '@fill:open': L.message857,
+          '@fill:accept': L.message860,
         }[command] ??
-        L.message127;
+        (command.startsWith('@suggest:') ||
+                command.startsWith('@ngofield:') ||
+                command.startsWith('@ngoopt:') ||
+                command.startsWith('@category:')
+            ? L.message861('')
+            : L.message127);
   }
 }
