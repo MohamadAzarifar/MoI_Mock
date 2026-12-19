@@ -171,8 +171,7 @@ class PageFrame extends StatelessWidget {
     final navClearance = FloatingNavInset.of(context);
     final appBarClearance = FloatingAppBarInset.of(context);
     final location = maybeGoRouterState(context)?.matchedLocation;
-    final showAsk =
-        assistant && location != null && !isShellLocation(location);
+    final showAsk = assistant && location != null && !isShellLocation(location);
     final defaultPadding = EdgeInsetsDirectional.fromSTEB(
       Brand.spaceLg,
       20 + appBarClearance,
@@ -229,6 +228,9 @@ class PageFrame extends StatelessWidget {
                                       fontWeight: FontWeight.w700,
                                     ),
                               ),
+                            if (hasTitle &&
+                                (subtitleWidget != null || subtitle != null))
+                              const SizedBox(height: Brand.spaceSm),
                             if (subtitleWidget != null)
                               DefaultTextStyle.merge(
                                 style: subtitleStyle,
@@ -517,6 +519,7 @@ class InfoCard extends StatelessWidget {
     this.color,
     this.borderColor,
     this.semanticLabel,
+    this.subtitleMaxLines = 1,
   });
   final String title;
   final String? subtitle;
@@ -525,6 +528,10 @@ class InfoCard extends StatelessWidget {
   final Widget? trailing, child;
   final Color? color, borderColor;
   final String? semanticLabel;
+
+  /// List cards keep a one-line subtitle. Pass `null` on detail screens so the
+  /// full copy can wrap.
+  final int? subtitleMaxLines;
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -571,8 +578,10 @@ class InfoCard extends StatelessWidget {
                           const SizedBox(height: Brand.spaceXs),
                           Text(
                             subtitle!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            maxLines: subtitleMaxLines,
+                            overflow: subtitleMaxLines == null
+                                ? TextOverflow.visible
+                                : TextOverflow.ellipsis,
                             style: Theme.of(
                               context,
                             ).textTheme.bodySmall?.copyWith(height: 1.4),

@@ -59,8 +59,7 @@ class ServicesScreen extends StatelessWidget {
       final banners = [
         for (final banner
             in (repo.all('banner').toList()..sort(
-              (a, b) =>
-                  a.number('sortOrder').compareTo(b.number('sortOrder')),
+              (a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')),
             )))
           banner.id == 'BANNER-001'
               ? banner.copy({
@@ -68,11 +67,7 @@ class ServicesScreen extends StatelessWidget {
                   'subtitle':
                       'ثبت درخواست و پیگیری صدور پروانه تأسیس سازمان مردم‌نهاد',
                   'destination': '/services/SRV-002',
-                  'details': [
-                    'هویت سمن',
-                    'موضوع فعالیت',
-                    'پیگیری آنلاین',
-                  ],
+                  'details': ['هویت سمن', 'موضوع فعالیت', 'پیگیری آنلاین'],
                 })
               : banner,
       ];
@@ -237,8 +232,7 @@ class _ServiceCategoryScreenState extends State<ServiceCategoryScreen> {
         final items = repo
             .all('service')
             .where(
-              (e) =>
-                  e.text('domain') == widget.domain && repo.servesRegion(e),
+              (e) => e.text('domain') == widget.domain && repo.servesRegion(e),
             )
             .toList();
         items.sort(
@@ -311,6 +305,7 @@ class ServiceDetailScreen extends StatelessWidget {
             title: repo.name('authority', e.text('authorityId')),
             subtitle: e.text('description'),
             icon: Symbols.assignment_rounded,
+            subtitleMaxLines: null,
           ),
           KeyValue(L.message531, e.text('audience')),
           KeyValue(L.message532, e.text('duration')),
@@ -330,6 +325,7 @@ class ServiceDetailScreen extends StatelessWidget {
             title: L.message536,
             subtitle: L.message537,
             icon: Symbols.route_rounded,
+            subtitleMaxLines: null,
           ),
           ExpansionTile(
             key: PageStorageKey('service-faq-$id'),
