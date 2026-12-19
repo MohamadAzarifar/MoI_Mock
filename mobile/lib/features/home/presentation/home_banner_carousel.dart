@@ -35,10 +35,12 @@ IconData _bannerIcon(String destination) {
   if (destination.contains('wallet') || destination.contains('payment')) {
     return Symbols.account_balance_wallet_rounded;
   }
+  if (destination.contains('SRV-002') || destination.contains('ngo')) {
+    return Symbols.groups_rounded;
+  }
   if (destination.contains('religiousMinorities')) {
     return Symbols.church_rounded;
   }
-  if (destination.contains('ngo')) return Symbols.groups_rounded;
   return Symbols.campaign_rounded;
 }
 

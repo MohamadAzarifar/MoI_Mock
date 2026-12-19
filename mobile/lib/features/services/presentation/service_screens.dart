@@ -56,10 +56,26 @@ class ServicesScreen extends StatelessWidget {
   Widget build(BuildContext context) => RepositoryGate(
     kind: 'banner',
     builder: (repo) {
-      final banners = repo.all('banner').toList()
-        ..sort(
-          (a, b) => a.number('sortOrder').compareTo(b.number('sortOrder')),
-        );
+      final banners = [
+        for (final banner
+            in (repo.all('banner').toList()..sort(
+              (a, b) =>
+                  a.number('sortOrder').compareTo(b.number('sortOrder')),
+            )))
+          banner.id == 'BANNER-001'
+              ? banner.copy({
+                  'title': 'صدور مجوز پروانه تأسیس سمن ملی',
+                  'subtitle':
+                      'ثبت درخواست و پیگیری صدور پروانه تأسیس سازمان مردم‌نهاد',
+                  'destination': '/services/SRV-002',
+                  'details': [
+                    'هویت سمن',
+                    'موضوع فعالیت',
+                    'پیگیری آنلاین',
+                  ],
+                })
+              : banner,
+      ];
       final electionAds = repo.get('service', 'SRV-070');
       final finance = [
         for (final id in const ['SRV-066', 'SRV-067', 'SRV-068', 'SRV-069'])
